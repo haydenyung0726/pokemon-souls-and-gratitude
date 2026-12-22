@@ -1388,9 +1388,11 @@ var OFFICIAL_HAT_SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEMAAABDCAYA
    Anchors sit ON TOP of the head: brim resting on the head/crest top,
    hat fully visible in the front layer like Santa Pikachu's — never sunk
    INTO the head/crest/flames and never floating with a gap. Every species
-   was verified one at a time in individual composites (Dec 22). */
+   was verified one at a time in individual composites (Dec 22). Chien-Pao
+   (1002) sits higher, further back and smaller [.72,.14,.15] so the brim
+   clears its eyes and both sword fangs stay fully visible. */
 var COSTUME_HAT_ANCHORS={'144':[.39,.205,.19],'378':[.52,.12,.23],'646':[.21,.395,.18],
- '1002':[.75,.195,.18],'1003':[.70,.225,.20],'1024':[.27,.225,.18],'460':[.50,.175,.22],
+ '1002':[.72,.14,.15],'1003':[.70,.225,.20],'1024':[.27,.225,.18],'460':[.50,.175,.22],
  'regional/144-galar.webp':[.50,.14,.17],'regional/145-galar.webp':[.61,.145,.18],
  'regional/146-galar.webp':[.31,.355,.16],'25':[.50,.24,.30],'133':[.50,.26,.26]};
 /* Small 3D Christmas scarves — ONLY for costume species with a suitable
@@ -3397,6 +3399,17 @@ function xmasNearPoint(){
 }
 function ensureChristmasNearby(){
  if(!xmasActive()||!running||currentBattle||traveling)return;
+ /* Recycle guaranteed near-player spawns left far behind: without this,
+    every area the player walks away from keeps its 3 event Pokémon and
+    fresh ones spawn at the new spot, so event Pokémon pile up in a trail
+    all over the map. Far ones (>1600px, uncaught) despawn; the guarantee
+    below then respawns near the player. Map-wide featured spawns
+    ('xmas-<n>-<i>') are untouched. */
+ wilds=wilds.filter(function(w){
+   if(String(w.id).indexOf('xmas-near-')!==0||w.caught||w.santaPending||w===nearWild)return true;
+   var rdx=w.x-player.x,rdy=w.y-player.y;
+   return rdx*rdx+rdy*rdy<=1600*1600;
+ });
  var eventNear=0,costumeNear=0,R=950;
  for(var n=lowerBoundX(wilds,player.x-R);n<wilds.length&&wilds[n].x<=player.x+R;n++){
    var w=wilds[n];
@@ -4068,6 +4081,18 @@ function renderChristmasResearch(){
    Each post pops up once per device after the world loads; players can re-read
    everything anytime with the NEWS button in the ☰ menu. */
 var NEWS_POSTS=[
+ {
+  id:'chienpao-hat-density-2026-v8',
+  kind:'update',
+  title:"WHAT'S NEW",
+  subtitle:'Chien-Pao can see again + event Pokémon stop piling up!',
+  date:'22 December 2026',
+  intro:'Two quick fixes, Trainer:',
+  sections:[
+   {icon:'🎅',title:'Chien-Pao hat fixed',body:'Costume Chien-Pao\'s Santa hat was pulled down over its eyes. It now sits <b>higher, further back on its head, and a little smaller</b> — brim above the eyes, face and both <b>sword fangs fully visible</b>. Every other costume hat was re-checked too: no other species had its eyes covered.'},
+   {icon:'🎄',title:'Why so many Pokémon? Fixed',body:'The Christmas guarantee (always <b>1 costume + 3 event Pokémon near you</b>) was leaving the old event Pokémon behind every time you walked away, then spawning fresh ones — so they <b>piled up in a trail</b> across the map. Now far-away guaranteed spawns <b>despawn and recycle</b> near you instead. The guarantee stays, the flood goes.'}
+  ]
+ },
  {
   id:'mega-scarf-scene-2026-v7',
   kind:'update',
