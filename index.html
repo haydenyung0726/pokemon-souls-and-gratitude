@@ -2444,8 +2444,8 @@ function traceRoad(road,offset){
    roughly 10 seconds of walking), and every main road still gets at least
    one label so names never vanish. Dark pill + white text reads on snow
    and grass alike. Same helper for the normal map and the snow map, so
-   labels can never go missing in one of them again. Building
-   (Blk/Residence) labels are drawn separately and unchanged. */
+   labels can never go missing in one of them again. Random house /
+   building (Blk/Residence) labels were removed entirely on Dec 22. */
 function drawRoadLabels(){
  var zoom=CAMERA_ZOOM,spacingScale=zoom<0.45?1.7:1;
  roadData.forEach(function(road,roadIndex){
@@ -2528,7 +2528,7 @@ function ensureBallImage(type){
 function lowerBoundX(list,x){var lo=0,hi=list.length;while(lo<hi){var mid=(lo+hi)>>1;if(list[mid].x<x)lo=mid+1;else hi=mid}return lo}
 function drawItems(camX,camY){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';var maxX=camX+viewW/CAMERA_ZOOM+30;for(var n=lowerBoundX(items,camX-30);n<items.length&&items[n].x<=maxX;n++){var i=items[n];if(i.taken||i.y<camY-30||i.y>camY+viewH/CAMERA_ZOOM+30)continue;var img=ensureBallImage(i.type);if(!img)continue;var bobY=Math.sin(performance.now()/460+i.x*.045+i.y*.03)*2.6,shScale=1-Math.abs(bobY)*.05;ctx.save();ctx.translate(i.x,i.y);ctx.scale(markerBoost,markerBoost);ctx.fillStyle='rgba(6,26,24,.3)';ctx.beginPath();ctx.ellipse(1.5,11,10*shScale,3.6*shScale,0,0,Math.PI*2);ctx.fill();ctx.shadowColor={poke:'#d94736',great:'#3177bd',ultra:'#d5b23b',net:'#42aac4',safari:'#87905a',quick:'#4f87c8',beast:'#32bdc7',master:'#874fa7',premier:'#f2f2f2',christmas:'#c62828'}[i.type];ctx.shadowBlur=touchDevice?0:7;ctx.drawImage(img,-13,-13+bobY,26,26);ctx.restore()}}
 function collectItemAt(clientX,clientY){if(!running||currentBattle)return;var rect=canvas.getBoundingClientRect(),worldX=(clientX-rect.left)*(viewW/rect.width)/CAMERA_ZOOM+cameraX,worldY=(clientY-rect.top)*(viewH/rect.height)/CAMERA_ZOOM+cameraY,best=null,dist=34;for(var i=lowerBoundX(items,worldX-dist);i<items.length&&items[i].x<=worldX+dist;i++){var it=items[i];if(it.taken)continue;var d=Math.hypot(it.x-worldX,it.y-worldY);if(d<dist){best=it;dist=d}}if(best){best.taken=true;inventory[best.type]++;spawnParticles(best.x,best.y,'sparkle',10);addFloatText(best.x,best.y-18,'+1 '+ballDefs[best.type].name,'#ffffff');toast('Collected '+ballDefs[best.type].name+'!');renderInventory()}}
-function drawCityCoverage(p,camX,camY){var grid=168,startX=Math.floor((camX-170)/grid)*grid,endX=camX+viewW+170,startY=Math.floor((camY-170)/grid)*grid,endY=camY+viewH+170;ctx.save();for(var x=startX;x<endX;x+=grid){for(var y=startY;y<endY;y+=grid){var gx=Math.floor(x/grid),gy=Math.floor(y/grid),mx=x/MAP_SCALE,my=y/MAP_SCALE,nx=(mx-4800)/4700,ny=(my-2680)/1780;if(nx*nx+ny*ny>1||my<760||my>4420)continue;var h=Math.abs(Math.sin((gx+1)*12.9898+(gy+1)*78.233)*43758.5453)%1;if(h<.34)continue;var w=32+Math.floor(h*31),height=38+Math.floor(((h*19)%1)*70),ox=((h*137)%1-.5)*66,oy=((h*83)%1-.5)*56;if(!isSingaporeLandWorld(x+ox,y+oy,62))continue;var isHdb=h>.67,buildingIndex=Math.abs(gx*37+gy*53),buildingLabel=isHdb?hdbStreets[buildingIndex%hdbStreets.length]+' Blk '+(100+buildingIndex%899):'Residence '+(1+buildingIndex%999);ctx.save();ctx.translate(x+ox,y+oy);ctx.fillStyle='rgba(9,29,29,.28)';ctx.beginPath();ctx.moveTo(-w*.45,3);ctx.lineTo(w*.72+17,3);ctx.lineTo(w*.52+28,19);ctx.lineTo(-w*.52+9,19);ctx.closePath();ctx.fill();var facade=isHdb?p.hdb:p.condo,side=isHdb?'#747f7c':'#547681';ctx.fillStyle=facade;ctx.fillRect(-w/2,-height,w,height);ctx.fillStyle=side;ctx.beginPath();ctx.moveTo(w/2,-height);ctx.lineTo(w/2+11,-height-9);ctx.lineTo(w/2+11,-9);ctx.lineTo(w/2,0);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(244,247,239,.78)';ctx.beginPath();ctx.moveTo(-w/2,-height);ctx.lineTo(-w/2+11,-height-9);ctx.lineTo(w/2+11,-height-9);ctx.lineTo(w/2,-height);ctx.closePath();ctx.fill();ctx.fillStyle='#46666b';for(var by=-height+9;by<-7;by+=13){for(var bx=-w/2+6;bx<w/2-4;bx+=12){ctx.fillRect(bx,by,6,6);if(((bx+by+buildingIndex)%4)===0){ctx.fillStyle='rgba(255,218,129,.72)';ctx.fillRect(bx+1,by+1,4,4);ctx.fillStyle='#46666b'}}}ctx.fillStyle='#697571';ctx.fillRect(-8,-height-12,16,6);ctx.fillStyle='rgba(235,243,237,.76)';ctx.fillRect(-5,-height-15,10,3);if(h>.78){ctx.fillStyle='#bb604e';ctx.fillRect(-w/2-2,-height*.46,w+4,4)}ctx.font='750 8.5px "Azeret Mono"';var lw=ctx.measureText(buildingLabel).width+8;ctx.fillStyle='rgba(13,30,31,.88)';ctx.beginPath();ctx.roundRect(-lw/2,5,lw,15,3);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(buildingLabel,0,12.5);ctx.restore()}}ctx.restore()}
+function drawCityCoverage(p,camX,camY){var grid=168,startX=Math.floor((camX-170)/grid)*grid,endX=camX+viewW+170,startY=Math.floor((camY-170)/grid)*grid,endY=camY+viewH+170;ctx.save();for(var x=startX;x<endX;x+=grid){for(var y=startY;y<endY;y+=grid){var gx=Math.floor(x/grid),gy=Math.floor(y/grid),mx=x/MAP_SCALE,my=y/MAP_SCALE,nx=(mx-4800)/4700,ny=(my-2680)/1780;if(nx*nx+ny*ny>1||my<760||my>4420)continue;var h=Math.abs(Math.sin((gx+1)*12.9898+(gy+1)*78.233)*43758.5453)%1;if(h<.34)continue;var w=32+Math.floor(h*31),height=38+Math.floor(((h*19)%1)*70),ox=((h*137)%1-.5)*66,oy=((h*83)%1-.5)*56;if(!isSingaporeLandWorld(x+ox,y+oy,62))continue;var isHdb=h>.67,buildingIndex=Math.abs(gx*37+gy*53);ctx.save();ctx.translate(x+ox,y+oy);ctx.fillStyle='rgba(9,29,29,.28)';ctx.beginPath();ctx.moveTo(-w*.45,3);ctx.lineTo(w*.72+17,3);ctx.lineTo(w*.52+28,19);ctx.lineTo(-w*.52+9,19);ctx.closePath();ctx.fill();var facade=isHdb?p.hdb:p.condo,side=isHdb?'#747f7c':'#547681';ctx.fillStyle=facade;ctx.fillRect(-w/2,-height,w,height);ctx.fillStyle=side;ctx.beginPath();ctx.moveTo(w/2,-height);ctx.lineTo(w/2+11,-height-9);ctx.lineTo(w/2+11,-9);ctx.lineTo(w/2,0);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(244,247,239,.78)';ctx.beginPath();ctx.moveTo(-w/2,-height);ctx.lineTo(-w/2+11,-height-9);ctx.lineTo(w/2+11,-height-9);ctx.lineTo(w/2,-height);ctx.closePath();ctx.fill();ctx.fillStyle='#46666b';for(var by=-height+9;by<-7;by+=13){for(var bx=-w/2+6;bx<w/2-4;bx+=12){ctx.fillRect(bx,by,6,6);if(((bx+by+buildingIndex)%4)===0){ctx.fillStyle='rgba(255,218,129,.72)';ctx.fillRect(bx+1,by+1,4,4);ctx.fillStyle='#46666b'}}}ctx.fillStyle='#697571';ctx.fillRect(-8,-height-12,16,6);ctx.fillStyle='rgba(235,243,237,.76)';ctx.fillRect(-5,-height-15,10,3);if(h>.78){ctx.fillStyle='#bb604e';ctx.fillRect(-w/2-2,-height*.46,w+4,4)}ctx.restore()}}ctx.restore()}
 function drawWaterBodiesAndUbin(p){if(regionId!=='sg')return;
  function project(points){return points.map(function(q){var pt=geoToMap(q[0],q[1]);return[pt.x,pt.y]})}
  function polygon(points,fill,stroke,width){var pts=project(points);ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=width||4;ctx.stroke();return pts}
@@ -2568,8 +2568,8 @@ function drawCityCoverageAerial(p,camX,camY){
   var central=mx>4700&&mx<6500&&my>2900,buildingIndex=Math.abs(gx*37+gy*53),isHdb=!central&&(seed>.57||near.road.kind==='minor'),w=32+Math.floor(seed*30),d=20+Math.floor(((seed*19)%1)*23),angle=near.angle;
   if(near.road.kind==='expressway'){w+=12;d+=4}
   /* Flat map (Hayden, Dec 22): 3D extrusion reverted completely - buildings
-     are flat footprints again, no tilt. Snow roofs at Christmas, and many
-     blocks carry Blk / Residence labels. */
+     are flat footprints again, no tilt. Snow roofs at Christmas. No random
+     Blk / Residence house labels (removed Dec 22). */
   var xmasB=(typeof xmasActive==='function'&&xmasActive());
   var ca=Math.cos(angle),sa=Math.sin(angle),corners=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(function(c){return[bx+c[0]*ca-c[1]*sa,by+c[0]*sa+c[1]*ca]});
   function poly(pts){ctx.beginPath();pts.forEach(function(pt,i){if(i===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1])});ctx.closePath()}
@@ -2580,12 +2580,10 @@ function drawCityCoverageAerial(p,camX,camY){
   var inner=corners.map(function(c){return[bx+(c[0]-bx)*.78,by+(c[1]-by)*.78]});
   ctx.fillStyle=xmasB?'rgba(190,214,230,.5)':isHdb?'rgba(185,99,80,.4)':'rgba(75,119,131,.38)';poly(inner);ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.75)';poly([[bx-w*.16,by-d*.14],[bx-w*.02,by-d*.14],[bx-w*.02,by+d*.1],[bx-w*.16,by+d*.1]]);ctx.fill();
-  if(CAMERA_ZOOM>=0.8&&buildingIndex%2===0){
-   var buildingLabel=isHdb?hdbStreets[buildingIndex%hdbStreets.length]+' Blk '+(100+buildingIndex%899):'Residence '+(1+buildingIndex%999);
-   ctx.font='850 10px "Nunito Sans"';var blw=ctx.measureText(buildingLabel).width+10,bly=by+d/2+12;
-   ctx.fillStyle='rgba(13,30,31,.88)';ctx.beginPath();ctx.roundRect(bx-blw/2,bly-8,blw,16,4);ctx.fill();
-   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(buildingLabel,bx,bly);
-  }
+  /* No house/building labels at all (Hayden, Dec 22): the random
+     "Bukit Timah Road Blk 119" / "Residence 392" pills are gone.
+     Buildings stay as plain footprints; only roads, towns, stations
+     and real named places carry labels. */
  }}ctx.restore()
 }
 var mapLabelBoxes=[];
@@ -3032,7 +3030,7 @@ var tutorialSteps=[
 {s:'Getting started',t:'Use the action command',d:'Space, Enter, or a tap all interact with a nearby wild Pokémon, MRT station, or teleport machine.',c:'Move close enough for the nearby prompt to appear, then press the action command.'},
 {s:'Explore Singapore',t:'Understand the island scale',d:'Singapore is presented at a large game scale. Walking from one end to the other takes about 15–20 minutes, so routes and transit matter.',c:'Use roads for local exploring and MRT for long journeys.'},
 {s:'Explore Singapore',t:'Let the camera guide you',d:'The camera stays centred on your trainer while keeping nearby streets, buildings, drops, and Pokémon visible.',c:'Move toward the edge of the current view to reveal the next part of the map.'},
-{s:'Explore Singapore',t:'Follow roads and labels',d:'Major roads, smaller streets, towns, parks, buildings, and landmarks are labelled to help you recognise each area.',c:'Pick a named road or landmark and use it as your next destination.'},
+{s:'Explore Singapore',t:'Follow roads and labels',d:'Major roads, smaller streets, towns, parks, and landmarks are labelled to help you recognise each area.',c:'Pick a named road or landmark and use it as your next destination.'},
 {s:'Explore Singapore',t:'Check the expedition goal',d:'The lower-left quest panel tracks your overall catch progress against the complete roster of species and special forms.',c:'Open Your Pokémon whenever you want a detailed count.'},
 {s:'Explore Singapore',t:'Collect glowing ball drops',d:'Ball drops are scattered along the map. Walking close to one collects it automatically and adds it to your inventory.',c:'Route past several drops before starting a difficult battle.'},
 {s:'Explore Singapore',t:'Recognise transit points',d:'MRT stations are labelled by line, while cyan teleport machines provide fast travel from additional locations.',c:'Approach a station or machine until the travel prompt appears.'},
@@ -4844,6 +4842,18 @@ function renderChristmasResearch(){
    Each post pops up once per device after the world loads; players can re-read
    everything anytime with the NEWS button in the ☰ menu. */
 var NEWS_POSTS=[
+ {
+  id:'2026-12-22-no-random-house-labels',
+  kind:'update',
+  title:"WHAT'S NEW",
+  subtitle:'Random house labels are GONE! 🏠🚫',
+  date:'22 December 2026',
+  intro:'No more randomahh houses, Trainer:',
+  sections:[
+   {icon:'🏠',title:'House / building labels removed entirely',body:'Those made-up pills under random houses — like <b>“Bukit Timah Road Blk 119”</b>, <b>“Residence 392”</b> and <b>“Punggol Road Blk 267”</b> sitting nowhere near those roads — are <b>completely gone</b>, on the normal map <b>and</b> the Christmas snow map. The buildings themselves are still there (snowy roofs and all), they just have <b>no labels</b> anymore.'},
+   {icon:'🛣',title:'Real labels stay',body:'<b>Road names, town names, MRT/MTR stations and real named places</b> (malls, parks, landmarks) still show exactly as before — only the random house labels were removed.'}
+  ]
+ },
  {
   id:'2026-12-22-road-junctions',
   kind:'update',
