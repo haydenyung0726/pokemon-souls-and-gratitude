@@ -1003,46 +1003,19 @@ var hdbStreets=['Pan-Island Expressway','Bukit Batok Road','Bukit Timah Road','B
 neighbourhoods.forEach(function(c,n){for(var i=0;i<18;i++){var a=i/18*Math.PI*2,r=125+(i%5)*82,block=101+n*50+i;landmarkData.push({name:hdbStreets[n]+' Blk '+block,kind:'HDB',x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r,label:false})}for(var j=0;j<4;j++){var ca=j/4*Math.PI*2;landmarkData.push({name:'Condo '+(n+1)+String.fromCharCode(65+j),kind:'Condo',x:c.x+Math.cos(ca)*430,y:c.y+Math.sin(ca)*310,label:false})}landmarkData.push({name:'Neighbourhood Hawker '+(n+1),kind:'Hawker',x:c.x+90,y:c.y+40,label:true});if(n%2===0)landmarkData.push({name:'Community Park '+(n+1),kind:'Park',x:c.x+175,y:c.y-80,label:false})});
 landmarkData.forEach(function(l){l.x*=MAP_SCALE;l.y*=MAP_SCALE});
 var roadData=[
- {name:'Pan-Island Expressway',kind:'expressway',points:[[500,2860],[980,2710],[1470,2515],[1940,2470],[2480,2580],[3100,2700],[3670,2660],[4190,2550],[4550,2520],[5040,2630],[5480,2805],[5880,2900],[6350,2830],[6900,2630],[7400,2500],[7900,2530],[8440,2670],[9000,2820]],label:[4540,2570]},
- {name:'Ayer Rajah Expressway',kind:'expressway',points:[[420,3510],[930,3475],[1550,3510],[2140,3580],[2720,3670],[3320,3740],[3920,3830],[4510,3920],[5100,3960],[5550,3940],[5900,3900]],label:[3540,3780]},
- {name:'Central Expressway',kind:'expressway',points:[[4120,820],[4230,1110],[4410,1420],[4510,1570],[4610,1920],[4760,2300],[4920,2630],[5200,2980],[5450,3310],[5750,3700]],label:[4780,2290]},
- {name:'Seletar Expressway',kind:'expressway',points:[[2830,1020],[3320,950],[3880,920],[4400,970],[4920,1080],[5330,1180],[5750,1280],[6140,1370],[6500,1480]],label:[4690,1050]},
- {name:'Tampines Expressway',kind:'expressway',points:[[6480,1450],[6900,1530],[7350,1670],[7790,1800],[8220,1910],[8690,2030],[9180,2200]],label:[8020,1870]},
- {name:'Kallang–Paya Lebar Expressway',kind:'expressway',points:[[6520,1510],[6480,1840],[6450,2190],[6480,2520],[6550,2850],[6500,3170],[6350,3460]],label:[6510,2550]},
- {name:'East Coast Parkway',kind:'expressway',points:[[1200,3600],[1780,3510],[2400,3440],[3000,3400],[3650,3420],[4300,3480],[5000,3550],[5650,3590],[6250,3610],[6900,3600],[7480,3510],[8040,3360],[8600,3200]],label:[7030,3540]},
  {name:'Bukit Timah Road',kind:'arterial',points:[[2800,1200],[2970,1520],[3150,1810],[3350,2100],[3650,2360],[4010,2600],[4380,2820],[4720,3030],[5050,3240],[5400,3450]],label:[3540,2160]},
- {name:'Woodlands Road',kind:'arterial',points:[[2700,900],[2770,1190],[2870,1500],[2970,1810],[3100,2150],[3240,2490],[3400,2800]],label:[3020,1940]},
- {name:'Lim Chu Kang Road',kind:'arterial',points:[[1420,1150],[1500,1420],[1580,1680],[1650,1900],[1740,2280],[1880,2700]],label:[1690,2030]},
- {name:'Punggol Road',kind:'arterial',points:[[6750,1200],[6680,1450],[6600,1690],[6540,1900],[6480,2190],[6400,2500]],label:[6570,1820]},
  {name:'Yio Chu Kang Road',kind:'arterial',points:[[4300,1960],[4820,1980],[5360,2020],[5900,2050],[6460,2100],[7000,2170],[7550,2260]],label:[5850,2050]},
  {name:'Orchard Road',kind:'street',points:[[4860,3250],[5120,3290],[5420,3360],[5720,3420],[6020,3500]],label:[5520,3390]},
  {name:'Scotts Road',kind:'street',points:[[5430,3429],[5420,3360],[5450,3275],[5485,3200]],label:[5455,3305]},
- {name:'Paterson Road',kind:'street',points:[[5345,3531],[5380,3445],[5420,3360],[5370,3290],[5300,3235]],label:[5348,3430]},
- {name:'Grange Road',kind:'street',points:[[5403,3592],[5415,3475],[5420,3360],[5320,3395],[5200,3475]],label:[5310,3515]},
- {name:'Cairnhill Road',kind:'street',points:[[5544,3508],[5515,3435],[5500,3380],[5535,3330],[5590,3290]],label:[5540,3390]},
- {name:'Bideford Road',kind:'street',points:[[5524,3491],[5480,3420],[5420,3360],[5480,3320],[5545,3305]],label:[5515,3370]},
- {name:'Killiney Road',kind:'street',points:[[5562,3635],[5575,3520],[5600,3402],[5650,3425],[5710,3480]],label:[5630,3520]},
- {name:'Somerset Road',kind:'street',points:[[5564,3578],[5540,3480],[5520,3390],[5600,3405],[5700,3455]],label:[5600,3475]},
  {name:'Tanglin Road',kind:'street',points:[[5110,3525],[5150,3410],[5200,3305],[5320,3320],[5420,3360]],label:[5200,3380]},
  {name:'Thomson Road',kind:'arterial',points:[[4300,1080],[4350,1330],[4470,1820],[4670,2240],[4900,2600],[5170,2940],[5480,3260]],label:[4690,2140]},
  {name:'Upper Serangoon Road',kind:'arterial',points:[[5800,1350],[5890,1680],[6010,2050],[6160,2410],[6300,2760],[6410,3110],[6500,3450]],label:[6080,2240]},
- {name:'Serangoon Road',kind:'arterial',points:[[5630,3500],[5700,3340],[5800,3150],[5910,2960],[6020,2780],[6110,2600],[6200,2440]],label:[5890,2980]},
- {name:'Geylang Road',kind:'arterial',points:[[5920,3480],[6280,3445],[6650,3400],[7040,3345],[7420,3290]],label:[6750,3370]},
- {name:'Marine Parade Road',kind:'arterial',points:[[6250,3700],[6660,3695],[7100,3680],[7580,3625],[8040,3540]],label:[7300,3660]},
- {name:'Changi Road',kind:'arterial',points:[[6500,3180],[6930,3120],[7350,3050],[7780,2990],[8200,2920],[8660,2850],[9100,2800]],label:[8060,2910]},
- {name:'Nicoll Highway',kind:'arterial',points:[[5600,3680],[5850,3590],[6150,3520],[6410,3490],[6670,3500]],label:[6200,3540]},
- {name:'Pasir Panjang Road',kind:'arterial',points:[[2500,3890],[2990,3920],[3500,3970],[3970,4040],[4450,4100],[4930,4095],[5400,4050]],label:[4200,4040]},
  {name:'Jalan Besar',kind:'street',points:[[5740,3260],[5780,3400],[5850,3540],[5890,3680],[5920,3820]],label:[5840,3540]},
  {name:'Bukit Batok Road',kind:'minor',points:[[2620,1540],[2730,1900],[2840,2260],[2970,2600],[3120,2910]],label:[2820,2230]},
- {name:'Mandai Road',kind:'arterial',points:[[2820,1430],[3320,1480],[3830,1530],[4310,1570],[4780,1590]],label:[3810,1530]},
  {name:'Upper Thomson Road',kind:'minor',points:[[4520,1010],[4590,1380],[4680,1740],[4790,2100],[4930,2460]],label:[4690,1790]},
  {name:'Ang Mo Kio Avenue 3',kind:'minor',points:[[4660,1860],[5200,1810],[5750,1840],[6250,1930],[6740,2050]],label:[5660,1845]},
  {name:'Braddell Road',kind:'minor',points:[[4650,2510],[5150,2520],[5660,2560],[6170,2620],[6660,2710]],label:[5640,2570]},
- {name:'Jurong Town Hall Road',kind:'arterial',points:[[2390,2660],[2510,2910],[2620,3200],[2700,3490]],label:[2570,3100]},
- {name:'Clementi Road',kind:'arterial',points:[[3450,2640],[3540,2940],[3650,3260],[3780,3570],[3910,3870]],label:[3650,3260]},
  {name:'Alexandra Road',kind:'minor',points:[[4320,3690],[4610,3740],[4900,3810],[5200,3900],[5480,3970]],label:[4900,3810]},
- {name:'Mountbatten Road',kind:'arterial',points:[[5960,3660],[6310,3590],[6700,3510],[7090,3440],[7460,3370]],label:[6700,3510]},
- {name:'Jalan Eunos',kind:'arterial',points:[[7090,2570],[7140,2820],[7200,3060],[7280,3310],[7380,3530]],label:[7200,3060]},
  {name:'Tampines Avenue 10',kind:'minor',points:[[7890,2130],[8050,2390],[8200,2630],[8380,2870],[8580,3090]],label:[8210,2630]},
  {name:'Sembawang Road',kind:'minor',points:[[5000,820],[5080,1110],[5200,1410],[5360,1710]],label:[5170,1370]},
  {name:'Airport Boulevard',kind:'arterial',points:[[8840,2670],[9040,2600],[9250,2460],[9460,2430],[9530,2540],[9440,2670],[9240,2720],[9060,2790]],label:[9260,2575]},
@@ -1059,9 +1032,9 @@ var roadJunctions=[
  {x:6350,y:3460,r:15},{x:3920,y:3830,r:15},{x:3100,y:2700,r:15},{x:6500,y:3180,r:12},
  {x:7200,y:3060,r:10},{x:3650,y:3260,r:10},{x:5660,y:2560,r:10}
 ];
-var roadInterchanges=[
- {x:4550,y:2520,a:-.25},{x:5200,y:2980,a:.62},{x:6500,y:1480,a:.15},{x:6350,y:3460,a:-.7},{x:3920,y:3830,a:.2}
-];
+/* Slip-road loops at the real expressway interchanges: PIE/BKE, PIE/CTE,
+   CTE/SLE, KPE/ECP/MCE, AYE/CTE, BKE/KJE (Gali Batu), PIE/KPE. */
+var roadInterchanges=[{x:4108,y:2796,a:-0.25},{x:6010,y:2994,a:0.62},{x:6037,y:1709,a:0.15},{x:6465,y:3647,a:-0.7},{x:5528,y:3904,a:0.2},{x:3894,y:1847,a:0.4},{x:6733,y:3113,a:-0.3}];
 var districts=[{name:'West',x:0,w:2500,color:'#8aba79'},{name:'North-West',x:2500,w:1800,color:'#73ab70'},{name:'Central',x:4300,w:1800,color:'#a5c97f'},{name:'North-East',x:6100,w:1500,color:'#81b77a'},{name:'East',x:7600,w:2000,color:'#90c286'}];
 var stationGeo={"Admiralty":[1.440585,103.800988],"Aljunied":[1.316433,103.882906],"Ang Mo Kio":[1.369347,103.849933],"Bakau":[1.388093,103.905439],"Bangkit":[1.380018,103.772649],"Bartley":[1.342828,103.879759],"Bayfront":[1.281874,103.85908],"Bayshore":[1.313122,103.94231],"Beauty World":[1.341223,103.775794],"Bedok":[1.32398,103.929984],"Bedok North":[1.334743,103.917978],"Bedok Reservoir":[1.336608,103.932235],"Bencoolen":[1.298864,103.850384],"Bendemeer":[1.313672,103.862978],"Bishan":[1.350839,103.848144],"Boon Keng":[1.319396,103.861687],"Boon Lay":[1.338604,103.706065],"Botanic Gardens":[1.32211,103.814983],"Braddell":[1.340472,103.846798],"Bras Basah":[1.296862,103.850667],"Bright Hill":[1.363308,103.832936],"Buangkok":[1.382878,103.893122],"Bugis":[1.300465,103.855706],"Bukit Batok":[1.349034,103.749567],"Bukit Brown":[1.333729,103.83069],"Bukit Gombak":[1.358762,103.751894],"Bukit Panjang":[1.379002,103.761535],"Buona Vista":[1.307183,103.790192],"Caldecott":[1.337675,103.83953],"Canberra":[1.443137,103.829712],"Cantonment":[1.272872,103.837062],"Cashew":[1.36937,103.764694],"Changi Airport":[1.357315,103.988365],"Cheng Lim":[1.396278,103.893797],"Chinatown":[1.28436,103.843427],"Chinese Garden":[1.342353,103.732597],"Choa Chu Kang":[1.385362,103.744341],"City Hall":[1.292936,103.852586],"Clarke Quay":[1.288386,103.846555],"Clementi":[1.314954,103.765299],"Commonwealth":[1.302439,103.798305],"Compassvale":[1.394493,103.900492],"Coral Edge":[1.393909,103.912581],"Cove":[1.399282,103.905962],"Dakota":[1.308383,103.888663],"Damai":[1.405235,103.908604],"Dhoby Ghaut":[1.298701,103.846115],"Dover":[1.311405,103.778638],"Downtown":[1.279446,103.85284],"Esplanade":[1.293322,103.855504],"Eunos":[1.319779,103.903252],"Expo":[1.33455,103.961548],"Fajar":[1.384521,103.770809],"Farmway":[1.39717,103.889305],"Farrer Park":[1.31236,103.854177],"Farrer Road":[1.317511,103.807586],"Fernvale":[1.391886,103.876309],"Fort Canning":[1.292479,103.844328],"Gardens by the Bay":[1.278487,103.867455],"Geylang Bahru":[1.321506,103.871901],"Great World":[1.293948,103.833721],"Gul Circle":[1.319505,103.660553],"HarbourFront":[1.265473,103.821443],"Havelock":[1.288505,103.833586],"Haw Par Villa":[1.282542,103.78181],"Hillview":[1.362345,103.767418],"Holland Village":[1.311835,103.796192],"Hougang":[1.371292,103.892381],"Hume":[1.354518,103.769099],"Jalan Besar":[1.305404,103.855477],"Jelapang":[1.386703,103.764503],"Joo Koon":[1.327717,103.678375],"Jurong East":[1.333153,103.742287],"Kadaloor":[1.399585,103.916487],"Kaki Bukit":[1.334967,103.90846],"Kallang":[1.311489,103.871387],"Kangkar":[1.383979,103.902174],"Katong Park":[1.297831,103.886179],"Keat Hong":[1.378603,103.749056],"Kembangan":[1.321038,103.912949],"Kent Ridge":[1.293496,103.784427],"Keppel":[1.269772,103.830031],"Khatib":[1.417383,103.83298],"King Albert Park":[1.335665,103.783807],"Kovan":[1.360179,103.885065],"Kranji":[1.425178,103.762165],"Kupang":[1.398213,103.881256],"Labrador Park":[1.272333,103.80294],"Lakeside":[1.344259,103.720949],"Lavender":[1.307357,103.862829],"Layar":[1.39208,103.88003],"Lentor":[1.385062,103.836469],"Little India":[1.3068,103.849647],"Lorong Chuan":[1.351612,103.864152],"MacPherson":[1.326345,103.890287],"Marina Bay":[1.276427,103.854598],"Marina South Pier":[1.271337,103.86286],"Marine Parade":[1.302612,103.904983],"Marine Terrace":[1.306665,103.915107],"Marsiling":[1.432514,103.774071],"Marymount":[1.348707,103.839423],"Mattar":[1.326877,103.883248],"Maxwell":[1.280533,103.843884],"Mayflower":[1.372087,103.836824],"Meridian":[1.396912,103.90895],"Mountbatten":[1.306202,103.882528],"Napier":[1.306782,103.818957],"Newton":[1.31232,103.837985],"Nibong":[1.41187,103.900314],"Nicoll Highway":[1.299767,103.863637],"Novena":[1.320441,103.843826],"Oasis":[1.402287,103.912727],"Orchard":[1.303981,103.832241],"Orchard Boulevard":[1.302422,103.823869],"Outram Park":[1.281405,103.839126],"Pasir Panjang":[1.276214,103.79135],"Pasir Ris":[1.372984,103.949268],"Paya Lebar":[1.318112,103.89306],"Pending":[1.376143,103.77127],"Petir":[1.37775,103.766669],"Phoenix":[1.378619,103.758034],"Pioneer":[1.337587,103.697322],"Potong Pasir":[1.33138,103.869056],"Prince Edward Road":[1.273157,103.847097],"Promenade":[1.293218,103.860999],"Punggol":[1.404547,103.902073],"Punggol Coast":[1.414927,103.910166],"Punggol Point":[1.416849,103.906651],"Queenstown":[1.294861,103.805884],"Raffles Place":[1.284126,103.851462],"Ranggung":[1.383885,103.897537],"Redhill":[1.289563,103.816817],"Renjong":[1.386724,103.890539],"Riviera":[1.394524,103.916166],"Rochor":[1.303916,103.852422],"Rumbia":[1.391468,103.905974],"Sam Kee":[1.409613,103.904832],"Samudera":[1.415902,103.902156],"Segar":[1.387772,103.769598],"Sembawang":[1.449051,103.820046],"Sengkang":[1.391695,103.895485],"Senja":[1.382692,103.762367],"Serangoon":[1.349708,103.873575],"Shenton Way":[1.277717,103.850368],"Siglap":[1.310009,103.930026],"Simei":[1.343203,103.953372],"Sixth Avenue":[1.330786,103.797246],"Somerset":[1.30026,103.839075],"Soo Teck":[1.405089,103.89721],"South View":[1.380298,103.745292],"Springleaf":[1.398161,103.818082],"Stadium":[1.302841,103.87535],"Stevens":[1.320066,103.826024],"Sumang":[1.408452,103.898558],"Tai Seng":[1.335433,103.888195],"Tampines":[1.353301,103.945149],"Tampines East":[1.356191,103.954634],"Tampines West":[1.345515,103.938437],"Tan Kah Kee":[1.325883,103.807322],"Tanah Merah":[1.327187,103.946346],"Tanjong Katong":[1.299319,103.897369],"Tanjong Pagar":[1.276521,103.845864],"Tanjong Rhu":[1.297265,103.873453],"Teck Lee":[1.412771,103.906578],"Teck Whye":[1.376685,103.753712],"Telok Ayer":[1.282289,103.848303],"Telok Blangah":[1.270753,103.809749],"Ten Mile Junction":[1.380289,103.760094],"Thanggam":[1.397318,103.875635],"Tiong Bahru":[1.286193,103.827019],"Toa Payoh":[1.332629,103.847502],"Tongkang":[1.389348,103.885844],"Tuas Crescent":[1.321027,103.649075],"Tuas Link":[1.340464,103.636879],"Tuas West Road":[1.329989,103.639614],"Ubi":[1.329957,103.899253],"Upper Changi":[1.341737,103.961472],"Upper Thomson":[1.354412,103.832938],"Woodlands":[1.436875,103.786485],"Woodlands North":[1.448292,103.785693],"Woodlands South":[1.42726,103.793851],"Woodleigh":[1.33919,103.870818],"Yew Tee":[1.397535,103.747405],"Yio Chu Kang":[1.381756,103.844947],"Yishun":[1.429443,103.835005],"one-north":[1.29976,103.787458]};
 function geoToMap(lat,lon){return{x:(170+(lon-103.6369324)/(103.9883212-103.6369324)*9410)*MAP_SCALE,y:(640+(1.449050821-lat)/(1.449050821-1.26547264)*3630)*MAP_SCALE}}
@@ -1231,7 +1204,11 @@ localGeoRoads=localGeoRoads.concat(sentosaRoadsGeo);
 localGeoRoads=Array.from(new Map(localGeoRoads.map(function(r){return[r.name,r]})).values());
 var preciseRoadNames=new Set(localGeoRoads.map(function(r){return r.name}));
 roadData=roadData.filter(function(r){return !preciseRoadNames.has(r.name)});
-localGeoRoads.push({name:'Bukit Timah Rd',kind:'arterial',points:[[1.3185,103.7988],[1.3245,103.8105],[1.3302,103.8224],[1.3349,103.8346]]},{name:'Thomson Rd',kind:'arterial',points:[[1.3283,103.8418],[1.3402,103.8374],[1.3561,103.8320],[1.3715,103.8281]]},{name:'Holland Rd',kind:'arterial',points:[[1.3110,103.7961],[1.3080,103.8100],[1.3042,103.8250],[1.3010,103.8382]]},{name:'Queensway',kind:'arterial',points:[[1.2943,103.8018],[1.2971,103.8153],[1.2990,103.8280],[1.3005,103.8395]]},{name:'Jalan Bukit Merah',kind:'street',points:[[1.2860,103.8165],[1.2850,103.8280],[1.2840,103.8390],[1.2852,103.8491]]},{name:'River Valley Rd',kind:'street',points:[[1.2920,103.8360],[1.2935,103.8433],[1.2951,103.8489],[1.2962,103.8558]]},{name:'Geylang Rd',kind:'arterial',points:[[1.3112,103.8647],[1.3123,103.8768],[1.3134,103.8889],[1.3168,103.9049]]},{name:'East Coast Rd',kind:'arterial',points:[[1.3058,103.8888],[1.3033,103.9049],[1.2997,103.9202],[1.2967,103.9343]]},{name:'Marine Parade Rd',kind:'arterial',points:[[1.3020,103.8971],[1.3023,103.9110],[1.3027,103.9253],[1.3019,103.9380]]},{name:'Yishun Ave 2',kind:'arterial',points:[[1.4165,103.8322],[1.4231,103.8350],[1.4300,103.8355],[1.4377,103.8356]]},{name:'Woodlands Ave 3',kind:'arterial',points:[[1.4300,103.7742],[1.4346,103.7887],[1.4377,103.8025],[1.4389,103.8150]]},{name:'Boon Lay Way',kind:'arterial',points:[[1.3350,103.7043],[1.3406,103.7138],[1.3452,103.7240],[1.3479,103.7350]]},{name:'Upper Serangoon Rd',kind:'arterial',points:[[1.3510,103.8698],[1.3617,103.8751],[1.3731,103.8812],[1.3865,103.8918]]},{name:'Balestier Rd',kind:'street',points:[[1.3240,103.8458],[1.3269,103.8526],[1.3291,103.8592],[1.3310,103.8647]]},{name:'Tampines Ave 5',kind:'arterial',points:[[1.3442,103.9300],[1.3483,103.9382],[1.3530,103.9448],[1.3575,103.9500]]},{name:'Punggol Way',kind:'arterial',points:[[1.3980,103.8989],[1.4052,103.9039],[1.4110,103.9080],[1.4154,103.9125]]});
+/* Geo-anchored main roads not in the verified set. (Duplicate stubs of
+   Bukit Timah/Thomson/Upper Serangoon/Holland/River Valley/Balestier/
+   East Coast/Yishun Ave 2/Woodlands Ave 3/Tampines Ave 5 were removed:
+   fuller geo versions already exist, so they drew as double roads.) */
+localGeoRoads.push({name:'Queensway',kind:'arterial',points:[[1.2943,103.8018],[1.2971,103.8153],[1.2990,103.8280],[1.3005,103.8395]]},{name:'Jalan Bukit Merah',kind:'street',points:[[1.2860,103.8165],[1.2850,103.8280],[1.2840,103.8390],[1.2852,103.8491]]},{name:'Geylang Road',kind:'arterial',points:[[1.3112,103.8647],[1.3123,103.8768],[1.3134,103.8889],[1.3168,103.9049]]},{name:'Marine Parade Road',kind:'arterial',points:[[1.3020,103.8971],[1.3023,103.9110],[1.3027,103.9253],[1.3019,103.9380]]},{name:'Boon Lay Way',kind:'arterial',points:[[1.3350,103.7043],[1.3406,103.7138],[1.3452,103.7240],[1.3479,103.7350]]},{name:'Punggol Way',kind:'arterial',points:[[1.4020,103.9000],[1.4040,103.9080],[1.4050,103.9160]]});
 
 /* More roads (Hayden, Dec 22): real Singapore roads that were missing from
    the network, geo-anchored like localGeoRoads. Names already present are
@@ -1260,8 +1237,7 @@ var extraGeoRoads=[
  {name:'Selegie Road',kind:'street',points:[[1.300,103.850],[1.304,103.849],[1.308,103.848]]},
  {name:'Upper Changi Road North',kind:'street',points:[[1.375,103.965],[1.382,103.975],[1.390,103.985]]},
  {name:'Changi Village Road',kind:'minor',points:[[1.388,103.985],[1.390,103.990],[1.392,103.994]]},
- {name:'East Coast Road',kind:'arterial',points:[[1.310,103.905],[1.312,103.918],[1.315,103.930]]},
- {name:'Tanjong Katong Road',kind:'street',points:[[1.305,103.895],[1.312,103.893],[1.320,103.892]]},
+  {name:'Tanjong Katong Road',kind:'street',points:[[1.305,103.895],[1.312,103.893],[1.320,103.892]]},
  {name:'MacPherson Road',kind:'street',points:[[1.328,103.882],[1.334,103.878],[1.340,103.875]]},
  {name:'Upper Paya Lebar Road',kind:'arterial',points:[[1.342,103.882],[1.348,103.888],[1.355,103.895]]},
  {name:'Hougang Avenue 3',kind:'street',points:[[1.372,103.888],[1.374,103.900],[1.376,103.912]]},
@@ -1290,10 +1266,43 @@ var extraGeoRoads=[
  {name:'Jurong East Street 21',kind:'minor',points:[[1.340,103.742],[1.345,103.740],[1.350,103.738]]},
  {name:'Bukit Batok Avenue 1',kind:'street',points:[[1.352,103.748],[1.358,103.752],[1.364,103.755]]},
  {name:'Choa Chu Kang Avenue 2',kind:'street',points:[[1.385,103.730],[1.392,103.735],[1.398,103.740]]},
- /* Main roads (Hayden, Dec 22): real expressways/arterials that were missing */
- {name:'Bukit Timah Expressway',kind:'expressway',points:[[1.378,103.764],[1.398,103.774],[1.420,103.782],[1.438,103.788]]},
- {name:'Kranji Expressway',kind:'expressway',points:[[1.348,103.705],[1.365,103.725],[1.376,103.748],[1.378,103.764]]},
- {name:'Marina Coastal Expressway',kind:'expressway',points:[[1.276,103.845],[1.282,103.860],[1.290,103.876]]},
+ /* Expressways (Hayden, Dec 22): ALL ten Singapore expressways geo-traced
+    against real geography, sharing identical interchange points where they
+    meet, so routes and junctions line up with the MRT stations. Fixes:
+    BKE was missing its PIE-to-Bukit-Panjang half, KJE ended on top of Bukit
+    Panjang MRT (it really passes north of the town to Gali Batu), ECP was
+    drawn across the whole south coast (it starts at Fort Road), and the
+    hand-drawn PIE/AYE/CTE/SLE/TPE/KPE sat up to ~2 km off their real lines. */
+ {name:'Pan-Island Expressway',kind:'expressway',points:[[1.318,103.645],[1.326,103.665],[1.334,103.690],[1.338,103.705],[1.337,103.728],[1.336,103.745],[1.330,103.760],[1.326,103.772],[1.340,103.784],[1.335,103.805],[1.333,103.822],[1.332,103.838],[1.330,103.855],[1.324,103.868],[1.324,103.882],[1.325,103.895],[1.330,103.908],[1.336,103.925],[1.343,103.945],[1.350,103.960],[1.355,103.972],[1.357,103.982]]},
+ {name:'Ayer Rajah Expressway',kind:'expressway',points:[[1.322,103.638],[1.318,103.645],[1.322,103.670],[1.328,103.695],[1.326,103.720],[1.318,103.745],[1.310,103.765],[1.302,103.788],[1.295,103.805],[1.288,103.822],[1.284,103.837],[1.278,103.845],[1.275,103.852]]},
+ {name:'Central Expressway',kind:'expressway',points:[[1.395,103.856],[1.382,103.852],[1.368,103.850],[1.352,103.850],[1.340,103.852],[1.330,103.855],[1.318,103.848],[1.305,103.845],[1.293,103.843],[1.284,103.837]]},
+ {name:'Seletar Expressway',kind:'expressway',points:[[1.424,103.794],[1.418,103.812],[1.410,103.830],[1.400,103.845],[1.395,103.856],[1.392,103.875],[1.393,103.895],[1.395,103.915]]},
+ {name:'Tampines Expressway',kind:'expressway',points:[[1.395,103.915],[1.388,103.922],[1.382,103.940],[1.375,103.955],[1.365,103.965],[1.355,103.972]]},
+ {name:'Kallang–Paya Lebar Expressway',kind:'expressway',points:[[1.388,103.922],[1.375,103.912],[1.360,103.903],[1.345,103.896],[1.335,103.888],[1.324,103.882],[1.312,103.878],[1.297,103.872]]},
+ {name:'East Coast Parkway',kind:'expressway',points:[[1.297,103.872],[1.300,103.888],[1.302,103.905],[1.308,103.922],[1.315,103.938],[1.325,103.955],[1.340,103.970],[1.357,103.982]]},
+ {name:'Bukit Timah Expressway',kind:'expressway',points:[[1.340,103.784],[1.352,103.778],[1.365,103.774],[1.378,103.773],[1.388,103.776],[1.400,103.780],[1.412,103.786],[1.424,103.794],[1.434,103.791],[1.442,103.780],[1.445,103.770]]},
+ {name:'Kranji Expressway',kind:'expressway',points:[[1.338,103.705],[1.352,103.712],[1.364,103.720],[1.372,103.730],[1.378,103.742],[1.384,103.755],[1.387,103.766],[1.388,103.776]]},
+ {name:'Marina Coastal Expressway',kind:'expressway',points:[[1.275,103.852],[1.278,103.860],[1.288,103.868],[1.297,103.872]]},
+ /* Main arterials geo-traced the same way (hand-drawn versions were offset
+    from the stations they serve). */
+ {name:'Woodlands Road',kind:'arterial',points:[[1.379,103.764],[1.395,103.750],[1.410,103.738],[1.425,103.730],[1.437,103.745],[1.443,103.765]]},
+ {name:'Lim Chu Kang Road',kind:'arterial',points:[[1.408,103.718],[1.425,103.712],[1.440,103.705]]},
+ {name:'Punggol Road',kind:'arterial',points:[[1.365,103.888],[1.380,103.895],[1.395,103.900],[1.408,103.903]]},
+ {name:'Serangoon Road',kind:'arterial',points:[[1.306,103.852],[1.315,103.860],[1.325,103.868],[1.335,103.872]]},
+ {name:'Changi Road',kind:'arterial',points:[[1.315,103.895],[1.320,103.915],[1.328,103.935],[1.338,103.955]]},
+ {name:'Nicoll Highway',kind:'arterial',points:[[1.293,103.852],[1.296,103.862],[1.300,103.872]]},
+ {name:'Pasir Panjang Road',kind:'arterial',points:[[1.272,103.790],[1.276,103.805],[1.280,103.820],[1.284,103.832]]},
+ {name:'Mandai Road',kind:'arterial',points:[[1.417,103.772],[1.412,103.790],[1.408,103.808],[1.405,103.825]]},
+ {name:'Jurong Town Hall Road',kind:'arterial',points:[[1.340,103.727],[1.330,103.733],[1.320,103.740]]},
+ {name:'Clementi Road',kind:'arterial',points:[[1.332,103.773],[1.320,103.768],[1.308,103.762]]},
+ {name:'Mountbatten Road',kind:'arterial',points:[[1.305,103.878],[1.303,103.892],[1.302,103.905]]},
+ {name:'Jalan Eunos',kind:'arterial',points:[[1.318,103.903],[1.330,103.906],[1.342,103.908]]},
+ {name:'Paterson Road',kind:'street',points:[[1.307,103.832],[1.302,103.832],[1.298,103.832]]},
+ {name:'Grange Road',kind:'street',points:[[1.307,103.832],[1.301,103.827],[1.296,103.822]]},
+ {name:'Cairnhill Road',kind:'street',points:[[1.307,103.835],[1.310,103.836],[1.312,103.837]]},
+ {name:'Bideford Road',kind:'street',points:[[1.305,103.838],[1.307,103.840],[1.308,103.842]]},
+ {name:'Killiney Road',kind:'street',points:[[1.300,103.838],[1.304,103.839],[1.307,103.840]]},
+ {name:'Somerset Road',kind:'street',points:[[1.300,103.840],[1.301,103.843],[1.302,103.845]]},
  {name:'West Coast Highway',kind:'arterial',points:[[1.293,103.762],[1.285,103.785],[1.275,103.805],[1.268,103.822]]},
  {name:'Upper Changi Road East',kind:'arterial',points:[[1.344,103.972],[1.356,103.982],[1.366,103.988]]},
  {name:'Old Choa Chu Kang Road',kind:'arterial',points:[[1.392,103.728],[1.408,103.720],[1.425,103.714]]},
@@ -2162,11 +2171,11 @@ if(staticMapValid){
  ctx.drawImage(staticMapCanvas,sx,sy,sw,sh,0,0,viewW,viewH);
 }else{
  drawSimpleMap(p);
-}ctx.save();ctx.scale(CAMERA_ZOOM,CAMERA_ZOOM);ctx.translate(-cameraX,-cameraY);drawChristmasDecor(cameraX,cameraY);drawItems(cameraX,cameraY);drawWilds(cameraX,cameraY);drawOutbreakRings();drawGyms();drawSneakFx();drawParticles();drawFloatTexts();var trBob=player.walk?Math.abs(Math.sin(player.walk))*1.7:0;ctx.save();ctx.translate(player.x,player.y-trBob);ctx.scale(markerBoost,markerBoost);ctx.translate(-player.x,-(player.y-trBob));drawTrainerAerial(player.x,player.y-trBob,p);ctx.restore();drawSpawnRoadLabel();if(buddy.hp>0){var buddySize=mapPokemonSize(buddy.dex)*1.04*markerBoost,bshR=buddySize*.36,bshG=ctx.createRadialGradient(buddy.x,buddy.y+buddySize*.37,1,buddy.x,buddy.y+buddySize*.37,bshR);ctx.fillStyle='rgba(5,24,22,.22)';ctx.beginPath();ctx.ellipse(buddy.x,buddy.y+buddySize*.38,bshR,Math.max(3,bshR*.26),0,0,Math.PI*2);ctx.fill();var bLoco=locoFor(buddy),bNow=performance.now(),bMoving=bNow-(buddy.movedAt||0)<150,bY=buddy.y+Math.sin(bNow*.002+buddy.dex*.73)*1.4;if(bLoco==='fly'||bLoco==='hover')bY=buddy.y-buddySize*.34+Math.sin(bNow*.0032+buddy.dex*1.3)*2.6;else if(bLoco==='swim')bY=buddy.y+Math.sin(bNow*.004+buddy.dex*1.7)*2.2;else if(bLoco==='hop')bY=buddy.y-(bMoving?Math.abs(Math.sin(buddy.phase||0))*buddySize*.16:1);else if(bLoco==='burrow')bY=buddy.y+buddySize*.13;else if(bMoving)bY=buddy.y-Math.abs(Math.sin(buddy.phase||0))*buddySize*.06;if(!drawOfficialCostume(buddy,buddySize,buddy.x,bY)){if(buddy.form)drawForm(buddy,buddySize,buddy.x,bY);else drawPokemonDex(buddy.dex,buddy.x,bY,buddySize,buddy.shiny);if(buddy.costume)drawCostumeOverlay(buddy,buddySize,buddy.x,bY);}}drawIncenseAura();drawSantaFlight();ctx.restore();drawAtmosphere();drawChristmasSnow();drawMiniMap(p)}
+}ctx.save();ctx.scale(CAMERA_ZOOM,CAMERA_ZOOM);ctx.translate(-cameraX,-cameraY);drawChristmasDecor(cameraX,cameraY);drawItems(cameraX,cameraY);drawWilds(cameraX,cameraY);drawOutbreakRings();drawGyms();drawTrafficLights(cameraX,cameraY);drawSneakFx();drawParticles();drawFloatTexts();var trBob=player.walk?Math.abs(Math.sin(player.walk))*1.7:0;ctx.save();ctx.translate(player.x,player.y-trBob);ctx.scale(markerBoost,markerBoost);ctx.translate(-player.x,-(player.y-trBob));drawTrainerAerial(player.x,player.y-trBob,p);ctx.restore();drawSpawnRoadLabel();if(buddy.hp>0){var buddySize=mapPokemonSize(buddy.dex)*1.04*markerBoost,bshR=buddySize*.36,bshG=ctx.createRadialGradient(buddy.x,buddy.y+buddySize*.37,1,buddy.x,buddy.y+buddySize*.37,bshR);ctx.fillStyle='rgba(5,24,22,.22)';ctx.beginPath();ctx.ellipse(buddy.x,buddy.y+buddySize*.38,bshR,Math.max(3,bshR*.26),0,0,Math.PI*2);ctx.fill();var bLoco=locoFor(buddy),bNow=performance.now(),bMoving=bNow-(buddy.movedAt||0)<150,bY=buddy.y+Math.sin(bNow*.002+buddy.dex*.73)*1.4;if(bLoco==='fly'||bLoco==='hover')bY=buddy.y-buddySize*.34+Math.sin(bNow*.0032+buddy.dex*1.3)*2.6;else if(bLoco==='swim')bY=buddy.y+Math.sin(bNow*.004+buddy.dex*1.7)*2.2;else if(bLoco==='hop')bY=buddy.y-(bMoving?Math.abs(Math.sin(buddy.phase||0))*buddySize*.16:1);else if(bLoco==='burrow')bY=buddy.y+buddySize*.13;else if(bMoving)bY=buddy.y-Math.abs(Math.sin(buddy.phase||0))*buddySize*.06;if(!drawOfficialCostume(buddy,buddySize,buddy.x,bY)){if(buddy.form)drawForm(buddy,buddySize,buddy.x,bY);else drawPokemonDex(buddy.dex,buddy.x,bY,buddySize,buddy.shiny);if(buddy.costume)drawCostumeOverlay(buddy,buddySize,buddy.x,bY);}}drawIncenseAura();drawSantaFlight();ctx.restore();drawAtmosphere();drawChristmasSnow();drawMiniMap(p)}
 function drawIncenseAura(){if(!research.incenseUntil||research.incenseUntil<Date.now())return;var now=performance.now();ctx.save();for(var ring=0;ring<2;ring++){var rr=52+ring*30+Math.sin(now*.0024+ring*2)*5;ctx.strokeStyle='rgba(244,114,182,'+(.5-ring*.16)+')';ctx.lineWidth=3-ring;ctx.setLineDash([12,9]);ctx.lineDashOffset=now*.03*(ring?-1:1);ctx.beginPath();ctx.ellipse(player.x,player.y+14,rr,rr*.38,0,0,Math.PI*2);ctx.stroke()}ctx.setLineDash([]);if(Math.random()<.3)spawnParticles(player.x+(Math.random()-.5)*70,player.y+4,'scent',1);ctx.restore()}
 function drawEnvironmentalDetail(p,camX,camY){ctx.save();var grid=82,startX=Math.floor((camX-120)/grid)*grid,endX=camX+viewW+120,startY=Math.floor((camY-120)/grid)*grid,endY=camY+viewH+120;for(var x=startX;x<endX;x+=grid){for(var y=startY;y<endY;y+=grid){var mx=x/MAP_SCALE,my=y/MAP_SCALE,nx=(mx-4800)/4700,ny=(my-2680)/1780;if(nx*nx+ny*ny>1||my<760||my>4420)continue;var seed=Math.abs(Math.sin((x/grid+11)*18.731+(y/grid+3)*7.917)*41837.133)%1;if(seed<.42)continue;var tx=x+(seed-.5)*42,ty=y+(seed-.5)*31,cr=8+seed*8;ctx.fillStyle=seed>.88?'rgba(26,74,42,.92)':'rgba(38,96,54,.9)';ctx.beginPath();ctx.arc(tx,ty,cr*.95,0,Math.PI*2);ctx.fill();ctx.fillStyle=seed>.88?'rgba(70,152,92,.95)':'rgba(104,176,112,.95)';ctx.beginPath();ctx.arc(tx-cr*.3,ty-cr*.3,cr*.55,0,Math.PI*2);ctx.fill()}}landmarkData.forEach(function(l){if(l.kind!=='Park'||l.x<camX-240||l.x>camX+viewW+240||l.y<camY-240||l.y>camY+viewH+240)return;for(var tr=0;tr<22;tr++){var ta=tr/22*Math.PI*2,rr=35+(tr%6)*18,px2=l.x+Math.cos(ta)*rr,py2=l.y+Math.sin(ta)*rr,pr=7+(tr%4)*2;ctx.fillStyle='rgba(38,100,56,.92)';ctx.beginPath();ctx.arc(px2,py2,pr,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(84,156,96,.95)';ctx.beginPath();ctx.arc(px2-pr*.3,py2-pr*.3,pr*.58,0,Math.PI*2);ctx.fill()}});var waters=regionId==='sg'?[[3850,1540,650,310],[5190,2320,380,235],[7420,2490,310,520],[3200,3560,460,190]]:[];waters.forEach(function(w){var wx=w[0]*MAP_SCALE,wy=w[1]*MAP_SCALE,rx=w[2]*MAP_SCALE*.34,ry=w[3]*MAP_SCALE*.34;if(wx+rx<camX||wx-rx>camX+viewW||wy+ry<camY||wy-ry>camY+viewH)return;var g=ctx.createLinearGradient(wx-rx,wy-ry,wx+rx,wy+ry);g.addColorStop(0,'rgba(71,138,151,.72)');g.addColorStop(1,'rgba(39,105,121,.78)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(wx,wy,rx,ry,-.18,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(220,244,239,.48)';ctx.lineWidth=3;ctx.stroke()});ctx.restore()}
 var atmosphereCache={w:0,h:0,sun:null,vignette:null};function drawAtmosphere(){ctx.save();var t=Date.now()/1000;if(atmosphereCache.w!==viewW||atmosphereCache.h!==viewH){var sunG=ctx.createLinearGradient(0,0,viewW*.75,viewH*.9);sunG.addColorStop(0,'rgba(255,240,196,.2)');sunG.addColorStop(.5,'rgba(255,240,196,.03)');sunG.addColorStop(1,'rgba(64,110,160,.06)');var vigG=ctx.createRadialGradient(viewW*.47,viewH*.42,Math.min(viewW,viewH)*.16,viewW*.5,viewH*.5,Math.max(viewW,viewH)*.74);vigG.addColorStop(0,'rgba(255,255,255,.03)');vigG.addColorStop(.76,'rgba(5,28,31,0)');vigG.addColorStop(1,'rgba(5,28,31,.31)');atmosphereCache={w:viewW,h:viewH,sun:sunG,vignette:vigG}}ctx.fillStyle=atmosphereCache.sun;ctx.fillRect(0,0,viewW,viewH);/* giant grey cloud-shadow ovals removed (Hayden, Dec 22) — they read as grey patches on the snow map */ctx.fillStyle=atmosphereCache.vignette;ctx.fillRect(0,0,viewW,viewH);ctx.restore()}
-function drawPedestrianRoadFurniture(){var u=1/MAP_SCALE;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';pedestrianRoadFeatures.forEach(function(f){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);if(f.kind==='footbridge'){
+function drawPedestrianRoadFurniture(){var u=1/MAP_SCALE;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';pedestrianRoadFeatures.forEach(function(f){if(f.kind!=='footbridge')return; /* junctions are drawn by drawRoadJunctions */ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);if(f.kind==='footbridge'){
  ctx.strokeStyle='rgba(20,35,38,.34)';ctx.lineWidth=11*u;ctx.beginPath();ctx.moveTo(-34*u,4*u);ctx.lineTo(34*u,4*u);ctx.stroke();
  ctx.strokeStyle='#d9e2dc';ctx.lineWidth=7*u;ctx.beginPath();ctx.moveTo(-34*u,0);ctx.lineTo(34*u,0);ctx.stroke();
  ctx.strokeStyle='#526c70';ctx.lineWidth=1.5*u;ctx.beginPath();ctx.moveTo(-34*u,-3*u);ctx.lineTo(34*u,-3*u);ctx.moveTo(-34*u,3*u);ctx.lineTo(34*u,3*u);ctx.stroke();
@@ -2180,6 +2189,241 @@ function drawPedestrianRoadFurniture(){var u=1/MAP_SCALE;ctx.save();ctx.lineCap=
  }ctx.restore()});ctx.restore()}
 function roadWidth(road){return road.kind==='expressway'?32:road.kind==='arterial'?22:road.kind==='street'?14:10}
 function roadVisibleAtZoom(road){return road.kind==='expressway'||road.kind==='arterial'||road.kind==='street'||(road.kind==='minor'&&CAMERA_ZOOM>=0.5)}
+
+/* Road junctions (Hayden, Dec 22): crossings used to be just two roads
+   drawn over each other — edge lines and centre dashes criss-crossed
+   through the middle, with no zebra crossing or traffic lights. Now every
+   real crossing of two non-expressway roads is detected from the road
+   geometry itself (so Singapore and Hong Kong both get them, wherever
+   roads actually meet), and drawn as a proper junction: a clean asphalt
+   apron with a pavement kerb ring covering the messy markings, a zebra
+   crossing + stop line on every arm, and — where main roads meet — traffic
+   lights on the corners (drawn live in drawTrafficLights so they cycle
+   red / amber / green). Expressway crossings stay grade-separated
+   interchanges with no zebra or lights, as in real life. */
+var junctionCache={roads:null,list:[]};
+function computeRoadJunctions(){
+ if(junctionCache.roads===roadData)return junctionCache.list;
+ var segs=[];
+ roadData.forEach(function(road,ri){
+  if(road.kind==='expressway')return;
+  for(var i=0;i<road.points.length-1;i++){
+   var a=road.points[i],b=road.points[i+1],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+   if(len<2)continue;
+   segs.push({ri:ri,kind:road.kind,w:roadWidth(road),ax:a[0],ay:a[1],dx:dx,dy:dy,len:len,ang:Math.atan2(dy,dx),
+    minX:Math.min(a[0],b[0]),maxX:Math.max(a[0],b[0]),minY:Math.min(a[1],b[1]),maxY:Math.max(a[1],b[1])});
+  }
+ });
+ var cell=70,grid={};
+ segs.forEach(function(sg,si){
+  for(var gx=Math.floor(sg.minX/cell);gx<=Math.floor(sg.maxX/cell);gx++)
+   for(var gy=Math.floor(sg.minY/cell);gy<=Math.floor(sg.maxY/cell);gy++){
+    var k=gx+','+gy;(grid[k]||(grid[k]=[])).push(si);
+   }
+ });
+ function armsFor(sg,param){
+  var arms=[];
+  if(param*sg.len>1.2)arms.push({ang:sg.ang+Math.PI,w:sg.w,kind:sg.kind});
+  if((1-param)*sg.len>1.2)arms.push({ang:sg.ang,w:sg.w,kind:sg.kind});
+  return arms;
+ }
+ var seen={},hits=[];
+ segs.forEach(function(sg,si){
+  var cand={};
+  for(var gx=Math.floor(sg.minX/cell);gx<=Math.floor(sg.maxX/cell);gx++)
+   for(var gy=Math.floor(sg.minY/cell);gy<=Math.floor(sg.maxY/cell);gy++){
+    var bucket=grid[gx+','+gy]||[];
+    for(var bi=0;bi<bucket.length;bi++)cand[bucket[bi]]=1;
+   }
+  Object.keys(cand).forEach(function(tk){
+   var ti=Number(tk);if(ti<=si)return;
+   var tg=segs[ti];if(tg.ri===sg.ri)return;
+   var key=si+'_'+ti;if(seen[key])return;seen[key]=1;
+   if(sg.maxX<tg.minX||tg.maxX<sg.minX||sg.maxY<tg.minY||tg.maxY<sg.minY)return;
+   var den=sg.dx*tg.dy-sg.dy*tg.dx;
+   if(Math.abs(den)/(sg.len*tg.len)<0.32)return; /* shallow merge, not a junction */
+   var qx=tg.ax-sg.ax,qy=tg.ay-sg.ay;
+   var u=(qx*tg.dy-qy*tg.dx)/den,v=(qy*sg.dx-qx*sg.dy)/den;
+   /* Centre-lines that stop just short of crossing still overlap on the
+      map (road width + smoothed curves), so allow a small extension. */
+   if(u<-3.5/sg.len||u>1+3.5/sg.len||v<-3.5/tg.len||v>1+3.5/tg.len)return;
+   u=Math.max(0,Math.min(1,u));v=Math.max(0,Math.min(1,v));
+   hits.push({x:sg.ax+u*sg.dx,y:sg.ay+u*sg.dy,arms:armsFor(sg,u).concat(armsFor(tg,v))});
+  });
+ });
+ /* T-junctions whose stem road stops a few map units short of the road it
+    meets: the surfaces still touch on the map, so treat the projection
+    point as the junction. */
+ roadData.forEach(function(road,ri){
+  if(road.kind==='expressway'||road.points.length<2)return;
+  [0,road.points.length-1].forEach(function(ei){
+   var ep=road.points[ei],np=road.points[ei===0?1:ei-1];
+   var dirAng=Math.atan2(np[1]-ep[1],np[0]-ep[0]);
+   var cand={};
+   for(var gx=Math.floor((ep[0]-4)/cell);gx<=Math.floor((ep[0]+4)/cell);gx++)
+    for(var gy=Math.floor((ep[1]-4)/cell);gy<=Math.floor((ep[1]+4)/cell);gy++){
+     var bucket=grid[gx+','+gy]||[];
+     for(var bi=0;bi<bucket.length;bi++)cand[bucket[bi]]=1;
+    }
+   Object.keys(cand).forEach(function(tk){
+    var tg=segs[Number(tk)];if(!tg||tg.ri===ri)return;
+    var t=((ep[0]-tg.ax)*tg.dx+(ep[1]-tg.ay)*tg.dy)/(tg.len*tg.len);
+    if(t<0||t>1)return;
+    var qx=tg.ax+tg.dx*t,qy=tg.ay+tg.dy*t;
+    if(Math.hypot(ep[0]-qx,ep[1]-qy)>3.2)return;
+    if(Math.abs(Math.sin(dirAng-tg.ang))<0.42)return; /* running alongside, not joining */
+    hits.push({x:qx,y:qy,arms:[{ang:Math.atan2(np[1]-qy,np[0]-qx),w:roadWidth(road),kind:road.kind}].concat(armsFor(tg,t))});
+   });
+  });
+ });
+ /* Merge hits that are really one junction (shared vertices, dual
+    carriageways, a bend right at the crossing) into a single junction. */
+ var clusters=[];
+ hits.forEach(function(h){
+  var found=null;
+  for(var ci=0;ci<clusters.length;ci++){
+   var c=clusters[ci];
+   if(Math.hypot(c.x-h.x,c.y-h.y)<3.6){found=c;break}
+  }
+  if(found){
+   found.x=(found.x*found.n+h.x)/(found.n+1);found.y=(found.y*found.n+h.y)/(found.n+1);found.n++;
+   found.arms=found.arms.concat(h.arms);
+  }else clusters.push({x:h.x,y:h.y,n:1,arms:h.arms.slice()});
+ });
+ var list=[];
+ clusters.forEach(function(c){
+  /* One arm per direction: keep the widest road pointing each way. */
+  var arms=[];
+  c.arms.forEach(function(arm){
+   var a=arm.ang;while(a>Math.PI)a-=Math.PI*2;while(a<=-Math.PI)a+=Math.PI*2;arm.ang=a;
+   for(var ai=0;ai<arms.length;ai++){
+    var d=Math.abs(arms[ai].ang-a);if(d>Math.PI)d=Math.PI*2-d;
+    if(d<0.3){if(arm.w>arms[ai].w)arms[ai]=arm;return}
+   }
+   arms.push(arm);
+  });
+  if(arms.length<3)return; /* two roads just continuing into each other */
+  arms.sort(function(p,q){return p.ang-q.ang});
+  if(arms.length>6)arms=arms.slice().sort(function(p,q){return q.w-p.w}).slice(0,6).sort(function(p,q){return p.ang-q.ang});
+  var maxW=0,maxKind='street',majorArms=0;
+  arms.forEach(function(arm){
+   if(arm.w>maxW){maxW=arm.w;maxKind=arm.kind}
+   if(arm.kind==='arterial'||arm.kind==='street')majorArms++;
+  });
+  var R=maxW*0.62+2;
+  arms.forEach(function(arm){
+   /* Zebra sits just clear of the road it crosses: further out when the
+      crossing road is wide or meets this arm at a shallow angle. */
+   var crossW=0,sinMin=1;
+   arms.forEach(function(other){
+    if(other===arm)return;
+    var d=Math.abs(other.ang-arm.ang);if(d>Math.PI)d=Math.PI*2-d;
+    if(d<0.6||d>Math.PI-0.6)return;
+    if(other.w>crossW)crossW=other.w;
+    sinMin=Math.min(sinMin,Math.sin(d));
+   });
+   if(!crossW)crossW=maxW;
+   arm.dInner=Math.min(30,(crossW/2+3)/Math.max(0.5,sinMin));
+   arm.depth=Math.max(6.5,Math.min(10,arm.w*0.44));
+  });
+  var signal=majorArms>=3,corners=[];
+  if(signal){
+   for(var gi=0;gi<arms.length;gi++){
+    var a0=arms[gi].ang,a1=arms[(gi+1)%arms.length].ang;
+    var gap=a1-a0;if(gap<=0)gap+=Math.PI*2;
+    if(gap<0.85||gap>2.9)continue; /* no room on an acute corner */
+    var bis=a0+gap/2,dist=R+6.5;
+    arms.forEach(function(arm){
+     var d=Math.abs(arm.ang-bis);while(d>Math.PI)d=Math.abs(d-Math.PI*2);
+     if(d<Math.PI/2)dist=Math.max(dist,(arm.w/2+3.4)/Math.max(0.35,Math.sin(d)));
+    });
+    if(dist>R+18)continue;
+    corners.push({dx:Math.cos(bis)*dist,dy:Math.sin(bis)*dist,gap:gap,
+     phase:((Math.round(bis/(Math.PI/2))%2)+2)%2});
+   }
+   corners.sort(function(p,q){return q.gap-p.gap});
+   corners=corners.slice(0,4);
+  }
+  list.push({x:c.x,y:c.y,arms:arms,R:R,maxW:maxW,maxKind:maxKind,signal:signal,corners:corners,
+   offset:((Math.abs(c.x*7+c.y*13)%97)/97)*9.6});
+ });
+ junctionCache={roads:roadData,list:list};
+ return list;
+}
+/* Static part of each junction (cached with the map): pavement kerb ring,
+   clean asphalt apron over the criss-crossed markings, zebra crossing and
+   stop line on every arm, and a pavement pad under each traffic light.
+   Called with ctx scaled by MAP_SCALE, like the road drawing around it. */
+function drawRoadJunctions(snow){
+ var u=1/MAP_SCALE;
+ var asphalt=snow
+  ?{arterial:'rgba(104,120,128,.98)',street:'rgba(114,129,136,.97)',minor:'rgba(124,138,144,.96)'}
+  :{arterial:'rgba(109,118,114,.98)',street:'rgba(124,130,126,.96)',minor:'rgba(137,143,136,.95)'};
+ var viewL=cameraX-180,viewR=cameraX+viewW/CAMERA_ZOOM+180,viewT=cameraY-180,viewB=cameraY+viewH/CAMERA_ZOOM+180;
+ computeRoadJunctions().forEach(function(j){
+  if(j.maxW<=10&&CAMERA_ZOOM<0.5)return; /* minor roads are hidden at this zoom */
+  var jwx=j.x*MAP_SCALE,jwy=j.y*MAP_SCALE;
+  if(jwx<viewL||jwx>viewR||jwy<viewT||jwy>viewB)return;
+  ctx.fillStyle=snow?'rgba(240,247,252,.98)':'rgba(216,221,207,.95)';
+  ctx.strokeStyle=snow?'rgba(148,176,196,.6)':'rgba(90,105,95,.4)';ctx.lineWidth=1.4*u;
+  ctx.beginPath();ctx.arc(j.x,j.y,(j.R+2.6)*u,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle=asphalt[j.maxKind]||asphalt.street;
+  ctx.beginPath();ctx.arc(j.x,j.y,j.R*u,0,Math.PI*2);ctx.fill();
+  j.corners.forEach(function(c){
+   ctx.fillStyle=snow?'rgba(240,247,252,.98)':'rgba(216,221,207,.95)';
+   ctx.beginPath();ctx.arc(j.x+c.dx*u,j.y+c.dy*u,4.4*u,0,Math.PI*2);ctx.fill();
+  });
+  j.arms.forEach(function(arm){
+   ctx.save();ctx.translate(j.x,j.y);ctx.rotate(arm.ang);
+   /* Blank the lane markings through the crossing so only the zebra shows. */
+   ctx.fillStyle=asphalt[arm.kind]||asphalt.street;
+   ctx.fillRect((arm.dInner-3)*u,-(arm.w-1.2)/2*u,(arm.depth+7.5)*u,(arm.w-1.2)*u);
+   ctx.fillStyle=snow?'rgba(255,255,255,.97)':'rgba(255,255,255,.93)';
+   var avail=arm.w-4,count=Math.max(2,Math.floor((avail+2.3)/5));
+   var total=count*2.7+(count-1)*2.3;
+   for(var zi=0;zi<count;zi++)
+    ctx.fillRect(arm.dInner*u,(-total/2+zi*5)*u,arm.depth*u,2.7*u);
+   /* Stop line behind the zebra, where traffic waits. */
+   ctx.fillRect((arm.dInner+arm.depth+2.6)*u,-(arm.w-3)/2*u,1.9*u,(arm.w-3)*u);
+   ctx.restore();
+  });
+ });
+}
+/* Traffic lights, drawn live (not in the static map cache) so they really
+   cycle: opposite corners share a phase, the other pair waits at red, with
+   amber in between. Lamp position (red top, green bottom) as well as colour
+   shows the state. World coordinates; ctx is already camera-transformed. */
+function drawTrafficLights(camX,camY){
+ if(CAMERA_ZOOM<0.5)return;
+ var vw=viewW/CAMERA_ZOOM,vh=viewH/CAMERA_ZOOM,now=performance.now()/1000;
+ ctx.save();ctx.lineCap='round';
+ computeRoadJunctions().forEach(function(j){
+  if(!j.signal||!j.corners.length)return;
+  var wx=j.x*MAP_SCALE,wy=j.y*MAP_SCALE;
+  if(wx<camX-100||wx>camX+vw+100||wy<camY-100||wy>camY+vh+100)return;
+  var t=(now+j.offset)%9.6;
+  j.corners.forEach(function(c){
+   var state=c.phase===0?(t<4?'green':t<4.8?'amber':'red'):(t<4.8?'red':t<8.8?'green':'amber');
+   var bx=wx+c.dx,by=wy+c.dy;
+   ctx.fillStyle='rgba(6,28,30,.28)';
+   ctx.beginPath();ctx.ellipse(bx,by+1.5,5.5,2.2,0,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#3c4a4d';ctx.lineWidth=2.4;
+   ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx,by-9);ctx.stroke();
+   var hw=7.2,hh=15.5,hx=bx-hw/2,hy=by-9-hh;
+   ctx.fillStyle='#223033';ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.1;
+   ctx.beginPath();ctx.roundRect(hx,hy,hw,hh,2.2);ctx.fill();ctx.stroke();
+   [['red','#ff4b3e','#5a2d2a',hy+3.4],['amber','#ffb02e','#5f4a26',hy+7.75],['green','#2fd65f','#26543a',hy+12.1]].forEach(function(lamp){
+    if(state===lamp[0]){
+     ctx.fillStyle=lamp[1];ctx.globalAlpha=.32;
+     ctx.beginPath();ctx.arc(bx,lamp[3],3.6,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=state===lamp[0]?lamp[1]:lamp[2];
+    ctx.beginPath();ctx.arc(bx,lamp[3],1.85,0,Math.PI*2);ctx.fill();
+   });
+  });
+ });
+ ctx.restore();
+}
 function traceRoad(road,offset){
  var pts=road.points,shifted=[];offset=offset||0;
  for(var i=0;i<pts.length;i++){
@@ -2254,15 +2498,7 @@ roadData.forEach(function(road){
   ctx.strokeStyle='rgba(255,255,255,.88)';ctx.lineWidth=(road.kind==='minor'?1.25:1.55)/MAP_SCALE;ctx.setLineDash(road.kind==='minor'?[8/MAP_SCALE,10/MAP_SCALE]:[12/MAP_SCALE,11/MAP_SCALE]);traceRoad(road,0);ctx.stroke();
  }
 });ctx.setLineDash([]);
-/* Junction aprons, stop bars, and zebra markings at the busiest crossings. */
-roadJunctions.forEach(function(j,index){
- ctx.save();ctx.translate(j.x,j.y);ctx.rotate((index%4)*Math.PI/9);
- ctx.fillStyle=index>5?'rgba(115,123,118,.98)':p.road;ctx.strokeStyle='rgba(45,61,61,.62)';ctx.lineWidth=3/MAP_SCALE;
- ctx.beginPath();ctx.arc(0,0,j.r/MAP_SCALE,0,Math.PI*2);ctx.fill();ctx.stroke();
- ctx.strokeStyle='rgba(255,255,255,.88)';ctx.lineWidth=1.35/MAP_SCALE;
- for(var z=-2;z<=2;z++){ctx.beginPath();ctx.moveTo(-10/MAP_SCALE+z*4/MAP_SCALE,-7/MAP_SCALE);ctx.lineTo(-10/MAP_SCALE+z*4/MAP_SCALE,7/MAP_SCALE);ctx.stroke()}
- ctx.restore();
-});
+drawRoadJunctions(false);
 drawPedestrianRoadFurniture();
 drawRoadLabels();
 ctx.restore();ctx.restore()}
@@ -4091,14 +4327,7 @@ function drawChristmasGroundSnow(camX,camY){
    ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=(road.kind==='minor'?1.4:1.8)/MAP_SCALE;ctx.setLineDash(road.kind==='minor'?[8/MAP_SCALE,10/MAP_SCALE]:[12/MAP_SCALE,11/MAP_SCALE]);traceRoad(road,0);ctx.stroke();
   }
  });ctx.setLineDash([]);
- roadJunctions.forEach(function(j,index){
-  ctx.save();ctx.translate(j.x,j.y);ctx.rotate((index%4)*Math.PI/9);
-  ctx.fillStyle='rgba(104,120,128,.98)';ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2/MAP_SCALE;
-  ctx.beginPath();ctx.arc(0,0,j.r/MAP_SCALE,0,Math.PI*2);ctx.fill();ctx.stroke();
-  ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.6/MAP_SCALE;
-  for(var z=-2;z<=2;z++){ctx.beginPath();ctx.moveTo(-10/MAP_SCALE+z*4/MAP_SCALE,-7/MAP_SCALE);ctx.lineTo(-10/MAP_SCALE+z*4/MAP_SCALE,7/MAP_SCALE);ctx.stroke()}
-  ctx.restore();
- });
+ drawRoadJunctions(true); /* zebra crossings + junction aprons on the snow too */
  drawPedestrianRoadFurniture();
  drawRoadLabels(); /* road labels ON the snow too (Hayden, Dec 22) */
  ctx.restore();
@@ -4610,6 +4839,19 @@ function renderChristmasResearch(){
    Each post pops up once per device after the world loads; players can re-read
    everything anytime with the NEWS button in the ☰ menu. */
 var NEWS_POSTS=[
+ {
+  id:'2026-12-22-road-junctions',
+  kind:'update',
+  title:"WHAT'S NEW",
+  subtitle:'Proper junctions, zebra crossings, traffic lights + accurate expressways! 🚦',
+  date:'22 December 2026',
+  intro:'Road crossings are fixed, Trainer — no more messy criss-cross lines where roads meet:',
+  sections:[
+   {icon:'🦓',title:'Zebra crossings on every junction',body:'Wherever two roads meet — in <b>Singapore and Hong Kong</b>, on the normal map <b>and</b> the Christmas snow map — the junction now has a <b>clean asphalt middle with a pavement kerb</b>, a <b>zebra crossing on every arm</b> of the junction, and a <b>stop line</b> behind each crossing. The edge lines and centre dashes no longer slash through the middle of the junction.'},
+   {icon:'🚦',title:'Traffic lights that really change',body:'Junctions where <b>main roads</b> meet now have <b>traffic lights on the corners</b>. They really cycle: <b>green for about 4 seconds, amber, then red</b> while the other direction goes — opposite corners share the same light, just like a real junction. Expressway crossings stay as flyover interchanges with no lights, also just like real life.'},
+   {icon:'🛣',title:'Expressways & main roads — accurate routes',body:'All <b>10 Singapore expressways</b> (PIE, AYE, CTE, SLE, TPE, KPE, ECP, BKE, KJE, MCE) were re-traced against <b>real geography</b>, meeting at their <b>real interchanges</b>. The <b>Kranji Expressway no longer ends on top of Bukit Panjang MRT</b> — it passes north of the town to the BKE at Gali Batu, and the <b>BKE now runs its full route</b> from the PIE at Bukit Timah to Woodlands Checkpoint. The ECP starts at Fort Road like the real one (not Jurong!), and main roads like <b>Nicoll Highway, Mandai Road, Changi Road and Woodlands Road</b> were corrected too. Duplicate double-drawn roads are gone.'}
+  ]
+ },
  {
   id:'2026-12-22-main-roads-labels-moltres-v2',
   kind:'update',
