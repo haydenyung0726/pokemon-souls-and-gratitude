@@ -3620,7 +3620,7 @@ function restoreResearch(data){
  research.mealUntil=boundedSaveNumber(data.mealUntil,0,0,4102444800000);
  research.stationTaskAt=boundedSaveNumber(data.stationTaskAt,0,0,4102444800000);
   var xd=data.xmas&&typeof data.xmas==='object'?data.xmas:{};
-  research.xmas={mewFinal:Math.floor(boundedSaveNumber(xd.mewFinal,0,0,1)),count:Math.floor(boundedSaveNumber(xd.count,0,0,999999)),claimed:(xd.claimed&&typeof xd.claimed==='object'&&!Array.isArray(xd.claimed))?xd.claimed:{},giftAt:(function(){var out={},src=(xd.giftAt&&typeof xd.giftAt==='object'&&!Array.isArray(xd.giftAt))?xd.giftAt:{};Object.keys(src).slice(0,500).forEach(function(k){var v=boundedSaveNumber(src[k],0,0,4102444800000);if(v>0)out[String(k).slice(0,80)]=v});return out})()};
+  research.xmas={mewFinal:Math.floor(boundedSaveNumber(xd.mewFinal,0,0,1)),shinyMew:Math.floor(boundedSaveNumber(xd.shinyMew,0,0,1)),count:Math.floor(boundedSaveNumber(xd.count,0,0,999999)),claimed:(xd.claimed&&typeof xd.claimed==='object'&&!Array.isArray(xd.claimed))?xd.claimed:{},giftAt:(function(){var out={},src=(xd.giftAt&&typeof xd.giftAt==='object'&&!Array.isArray(xd.giftAt))?xd.giftAt:{};Object.keys(src).slice(0,500).forEach(function(k){var v=boundedSaveNumber(src[k],0,0,4102444800000);if(v>0)out[String(k).slice(0,80)]=v});return out})()};
  if(research.mealUntil<Date.now()){research.mealKind='';research.mealUntil=0}
  if(Array.isArray(data.tasks)){
    research.tasks=data.tasks.slice(0,50).filter(function(t){
@@ -4711,6 +4711,10 @@ function xmasState(){
  /* Final tier changed to 75 → Costume Mew (replacing costume legendary):
     anyone who already claimed the old final tier gets it reopened for Mew. */
  if(!research.xmas.mewFinal){research.xmas.mewFinal=1;if(research.xmas.claimed[4])delete research.xmas.claimed[4]}
+ /* Final Mew is now GUARANTEED SHINY (Hayden, Dec 22): anyone who already
+    claimed the final tier before this change gets it reopened once, so
+    their end-of-pass Mew is shiny too. */
+ if(!research.xmas.shinyMew){research.xmas.shinyMew=1;if(research.xmas.claimed[4])delete research.xmas.claimed[4]}
  return research.xmas;
 }
 /* Station presents reset every 30 minutes (per station). Delibird and
@@ -4766,8 +4770,8 @@ var XMAS_RESEARCH=[
   encounter:{dex:225,name:'Costume Delibird',costume:'festive'}},
  {target:32,text:'Catch 32 featured Christmas Pokémon',reward:'Guaranteed Costume Abomasnow encounter + Christmas Ball ×15',balls:15,
   encounter:{dex:460,name:'Costume Abomasnow',costume:'festive'}},
- {target:75,text:'Catch 75 featured Christmas Pokémon',reward:'FINAL: Guaranteed Costume Mew encounter (🎄 MERRY MEW) + Rare Candy ×10',candy:10,
-  encounter:{dex:151,name:'Mew',costume:'merry'}}
+ {target:75,text:'Catch 75 featured Christmas Pokémon',reward:'FINAL: Guaranteed SHINY Costume Mew encounter (✨🎄 MERRY MEW) + Rare Candy ×10',candy:10,
+  encounter:{dex:151,name:'Mew',costume:'merry',shiny:true}}
 ];
 function xmasResearchClaimable(){
  if(!xmasActive()||typeof XMAS_RESEARCH==='undefined'||!XMAS_RESEARCH)return false;
@@ -4781,12 +4785,12 @@ function startChristmasResearchEncounter(spec){
  var w=makeWildNear(species,spot.x,spot.y,{level:spec.legend?40:35,temperament:'calm',reward:true});
  if(form){w.kind='form';w.form=true;w.path=form.path;w.region=form.region||'';w.formKind=formKindOf(form);w.type=form.type;w.types=form.types||form.type;w.stage=form.stage!=null?form.stage:2}
  w.xmas=true;w.costume=spec.costume||'';w.name=spec.name||w.name;
- w.shinyOdds=XMAS_SHINY_ODDS;w.shiny=null;
+ w.shinyOdds=XMAS_SHINY_ODDS;w.shiny=spec.shiny?true:null; /* spec.shiny = guaranteed shiny (final Mew) */
  w.ivs=xmasResearchIVs();
  w.cp=Math.round(wildPokemonCP(dex,w.stage,w.level,w.ivs)*1.25);
  $('researchOverlay').classList.add('hidden');
  beginBattle(w);
- toast('🎄 Guaranteed '+w.name+' encounter — 2★ or better, and it will not flee!');
+ toast(spec.shiny?'✨🎄 Guaranteed SHINY '+w.name+' encounter — 2★ or better, and it will not flee!':'🎄 Guaranteed '+w.name+' encounter — 2★ or better, and it will not flee!');
 }
 function claimChristmasResearch(index){
  var st=xmasState(),tier=XMAS_RESEARCH[index];
@@ -4809,7 +4813,7 @@ function renderChristmasResearch(){
  if(!box)return;
  if(!xmasActive()){box.innerHTML='';return}
  var st=xmasState();
- var html='<div class="xmas-research"><h3>🎄 Christmas Research — Wave 1</h3><p class="xmas-sub">🎄 Wave 1: Dec 22–24 · 🎁 Wave 2: Dec 25–27 · ⭐ Final Wave: Dec 28–29 · 🔄 Spawns restart every 30 minutes<br>Catch featured Pokémon (Delibird, costume Pikachu, Mimikyu, Ditto &amp; Mew with 🎁 DELICHU / 🎄 TREEIKYU / 🎄 TREEKACHU / 🎅 SANTA / 🚗 PORY-CAR / 🎄 MERRY MEW labels; costume Ditto hides disguised as your buddy with no label, Christmas Glaceon, costume legends &amp; friends) · '+st.count+' caught so far · Research Pokémon are guaranteed 2★ or better and will not flee · Finish before Wave 1 ends on Dec 24!</p>';
+ var html='<div class="xmas-research"><h3>🎄 Christmas Research — Wave 1</h3><p class="xmas-sub">🎄 Wave 1: Dec 22–24 · 🎁 Wave 2: Dec 25–27 · ⭐ Final Wave: Dec 28–29 · 🔄 Spawns restart every 30 minutes<br>Catch featured Pokémon (Delibird, costume Pikachu, Mimikyu, Ditto &amp; Mew with 🎁 DELICHU / 🎄 TREEIKYU / 🎄 TREEKACHU / 🎅 SANTA / 🚗 PORY-CAR / 🎄 MERRY MEW labels; costume Ditto hides disguised as your buddy with no label, Christmas Glaceon, costume legends &amp; friends) · '+st.count+' caught so far · Research Pokémon are guaranteed 2★ or better and will not flee · ✨ The FINAL Mew (Catch 75) is GUARANTEED SHINY! · Finish before Wave 1 ends on Dec 24!</p>';
  XMAS_RESEARCH.forEach(function(t,i){
    var done=st.count>=t.target,claimed=!!st.claimed[i];
    html+='<div class="xmas-task"><div class="xmas-task-text"><b>'+esc(t.text)+'</b> · '+Math.min(st.count,t.target)+' / '+t.target+'<small>Reward · '+esc(t.reward)+'</small></div>'+
@@ -4880,7 +4884,7 @@ var NEWS_POSTS=[
   ]
  },
  {
-  id:'christmas-2026-complete-v31',
+  id:'christmas-2026-complete-v32',
   kind:'event',
   title:'🎄 CHRISTMAS EVENT — WAVE 1',
   subtitle:'Wave 1: Dec 22–24 · Wave 2: Dec 25–27 · Final Wave: Dec 28–29 · ALL Christmas updates in ONE news — costumes, shiny Galarian birds, Delibird Ball, research, 30-minute spawn restarts & snow!',
@@ -4902,7 +4906,7 @@ var NEWS_POSTS=[
    {icon:'🎨',title:'ALL forms can be shiny now — 1 in 120',body:'<b>Alolan, Galarian, Hisuian and Paldean forms</b> (all 58), <b>Mega forms, Gigantamax forms and special forms</b> can now be <b>shiny in the wild at 1 in 120</b>, just like normal Pokémon, wearing their <b>real official shiny colours</b> on the map, in battle, in Storage and as your buddy — a shiny buddy that Mega Evolves or Gigantamaxes keeps its shiny colours too. Raid bosses stay <b>1 in 20</b> shiny and Christmas event Pokémon stay <b>1 in 30</b>. A few forms with no official shiny artwork yet (the newest ZA Megas, Arceus type forms, Koraidon and Miraidon modes) keep their normal art with the SHINY label and sparkles.'},
    {icon:'🧬',title:'Mega Evolution cinematic + battle backgrounds match your location',body:'Tap <b>Special Form</b> in a strong battle and watch: energy pillar, <b>DNA helix</b>, light burst — and your Pokémon <b>really changes into its Mega form</b> (Mega Gardevoir fixed, artwork built into the game). And the battlefield now matches where you are: <b>MRT/MTR station, hawker centre, park, bay, beach or Hong Kong</b> — with <b>snow still covering the floor</b> during Christmas.'},
    {icon:'●',title:'NEW: Delibird Ball (Christmas Ball)',body:'A brand-new ball designed for this event: the <b>Delibird Ball</b> — a glossy 3D Delibird ornament with a white feather crest, red cap, gold beak button and a little hanging loop. Its catch power is <b>×12 against Christmas-themed Pokémon</b> (event and costume Pokémon) and <b>×10 against everything else</b> — even stronger than a Safari Ball (×7) either way. Earn Christmas Balls from <b>Christmas Research, station gifts and Delibird presents</b>, then save them for costume legends!'},
-   {icon:'✉',title:'Christmas Research (Wave 1) — all 5 tiers, guaranteed 2★+',body:'Timed research in the <b>Research menu</b> for <b>Wave 1 (Dec 22–24)</b>: catch featured Christmas Pokémon to complete each tier, then claim the reward there. <b>Catch 5</b> → <b>Christmas Ball ×10 + Rare Candy ×3</b>. <b>Catch 12</b> → <b>event encounter</b> (costume Pikachu 🎁 DELICHU / 🎄 TREEKACHU / 🚗 PORY-CAR, costume Mimikyu 🎄 TREEIKYU, costume Ditto (disguised as your buddy), Christmas Glaceon, Alolan Ninetales, Winter Sawsbuck or Cryogonal) <b>+ Christmas Ball ×10</b>. <b>Catch 20</b> → <b>guaranteed Costume Delibird encounter + Christmas Ball ×10</b>. <b>Catch 32</b> → <b>guaranteed Costume Abomasnow encounter + Christmas Ball ×15</b>. <b>Catch 75</b> → <b>FINAL reward: guaranteed Costume Mew encounter (🎄 MERRY MEW) + Rare Candy ×10</b> — Mew replaces the costume legendary as the final prize, and if you already claimed the old final tier, it reopens so you can still earn Mew. Every research Pokémon <b>will not flee</b> and is <b>guaranteed 2★ or better</b> (IV total at least 30/45 — 3★ and even 4★ are possible). Spawns restart every 30 minutes, so fresh featured Pokémon keep appearing — finish all 75 before Wave 1 ends on Dec 24 and Wave 2 (Dec 25–27) begins!'},
+   {icon:'✉',title:'Christmas Research (Wave 1) — all 5 tiers, guaranteed 2★+',body:'Timed research in the <b>Research menu</b> for <b>Wave 1 (Dec 22–24)</b>: catch featured Christmas Pokémon to complete each tier, then claim the reward there. <b>Catch 5</b> → <b>Christmas Ball ×10 + Rare Candy ×3</b>. <b>Catch 12</b> → <b>event encounter</b> (costume Pikachu 🎁 DELICHU / 🎄 TREEKACHU / 🚗 PORY-CAR, costume Mimikyu 🎄 TREEIKYU, costume Ditto (disguised as your buddy), Christmas Glaceon, Alolan Ninetales, Winter Sawsbuck or Cryogonal) <b>+ Christmas Ball ×10</b>. <b>Catch 20</b> → <b>guaranteed Costume Delibird encounter + Christmas Ball ×10</b>. <b>Catch 32</b> → <b>guaranteed Costume Abomasnow encounter + Christmas Ball ×15</b>. <b>Catch 75</b> → <b>FINAL reward: guaranteed SHINY Costume Mew encounter (✨🎄 MERRY MEW) + Rare Candy ×10</b> — the Mew at the end of the pass is <b>always shiny</b> (blue Merry Mew, no luck needed!), and if you already claimed the final tier before this change, it reopens once so your Mew is shiny too. Every research Pokémon <b>will not flee</b> and is <b>guaranteed 2★ or better</b> (IV total at least 30/45 — 3★ and even 4★ are possible). Spawns restart every 30 minutes, so fresh featured Pokémon keep appearing — finish all 75 before Wave 1 ends on Dec 24 and Wave 2 (Dec 25–27) begins!'},
    {icon:'🎁',title:'Station presents every 30 minutes',body:'Walk up to any <b>MRT/MTR station</b> during the event to claim a Christmas gift — Christmas Balls, Great/Ultra/Net Balls, Potions, Revives, Rare Candy or Incense. Each station’s present <b>comes back 30 minutes after you claim it</b> (the gift box is bright when ready, faded while resetting), every gift has a <b>1-in-5 chance of bonus Christmas Balls</b>, and catching a <b>Delibird or the 🎁 DELICHU-label costume Pikachu</b> drops a present every time.'},
    {icon:'◆',title:'No event raids this time',body:'Gyms keep their <b>normal rotating raid bosses</b> for this event — no Christmas raid rotation. Raid catches are still <b>guaranteed 3★ or better</b>.'}
   ]
