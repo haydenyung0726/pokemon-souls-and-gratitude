@@ -265,7 +265,7 @@ button:active{transform:scale(.94)}
 .dmg-num{position:absolute;left:50%;top:16%;z-index:42;margin-left:-14px;font:900 clamp(1.25rem,4.2vw,1.9rem) "Azeret Mono",monospace;color:#fff;text-shadow:0 2px 0 rgba(20,30,30,.45),0 0 16px rgba(255,94,58,.75);pointer-events:none;animation:dmgRise 1.05s cubic-bezier(.2,.7,.3,1) both}
 .dmg-num.huge{font-size:clamp(1.8rem,6vw,2.7rem);color:#ffd75b;text-shadow:0 3px 0 rgba(90,40,0,.5),0 0 26px rgba(255,170,30,.95)}
 .dmg-num.hurt{color:#ff9d8a;text-shadow:0 2px 0 rgba(40,10,10,.45),0 0 14px rgba(255,70,50,.7)}
-.dmg-num.copy{color:#ffb3d9;font-size:clamp(1.3rem,4.6vw,2.1rem);letter-spacing:.12em;text-shadow:0 2px 0 rgba(60,10,40,.55),0 0 20px rgba(255,95,162,.9)}.dmg-num.miss{color:#dfe9e6;font-size:clamp(1rem,3.4vw,1.4rem);letter-spacing:.14em;text-shadow:0 2px 0 rgba(20,30,30,.5)}
+.dmg-num.heal{color:#7dffb0;font-size:clamp(1.2rem,4.2vw,1.9rem);letter-spacing:.06em;text-shadow:0 2px 0 rgba(4,40,18,.6),0 0 18px rgba(46,255,140,.85)}.dmg-num.copy{color:#ffb3d9;font-size:clamp(1.3rem,4.6vw,2.1rem);letter-spacing:.12em;text-shadow:0 2px 0 rgba(60,10,40,.55),0 0 20px rgba(255,95,162,.9)}.dmg-num.miss{color:#dfe9e6;font-size:clamp(1rem,3.4vw,1.4rem);letter-spacing:.14em;text-shadow:0 2px 0 rgba(20,30,30,.5)}
 @keyframes dmgRise{0%{opacity:0;transform:translate(-50%,10px) scale(.4)}16%{opacity:1;transform:translate(-50%,-4px) scale(1.3)}30%{transform:translate(-50%,-10px) scale(1)}100%{opacity:0;transform:translate(-50%,-64px) scale(.92)}}
 .impact-burst{position:absolute;left:50%;top:36%;width:1px;height:1px;z-index:41;pointer-events:none}
 .impact-burst i{position:absolute;left:-2px;top:-2px;width:5px;height:30px;border-radius:5px;background:linear-gradient(#fff8d6,#ffb03a 65%,transparent);transform-origin:50% 0;animation:impactRay .5s cubic-bezier(.16,.8,.3,1) both}
@@ -3166,7 +3166,7 @@ var signatureSpecials={
     'Lugia':['Aeroblast',40,95,'Flying'],'Ho-Oh':['Sacred Fire',40,95,'Fire'],'Kyogre':['Origin Pulse',41,92,'Water'],'Groudon':['Precipice Blades',41,92,'Ground'],'Rayquaza':['Dragon Ascent',42,92,'Flying'],'Jirachi':['Doom Desire',40,94,'Steel'],'Deoxys':['Psycho Boost',40,92,'Psychic'],
     'Dialga':['Roar of Time',43,90,'Dragon'],'Palkia':['Spacial Rend',42,95,'Dragon'],'Giratina':['Shadow Force',42,94,'Ghost'],'Arceus':['Judgment',43,100,'Normal'],'Darkrai':['Dark Void',40,92,'Dark'],'Shaymin':['Seed Flare',40,93,'Grass'],
     'Reshiram':['Blue Flare',42,92,'Fire'],'Zekrom':['Bolt Strike',42,92,'Electric'],'Kyurem':['Glaciate',40,94,'Ice'],'Keldeo':['Secret Sword',40,96,'Fighting'],'Meloetta':['Relic Song',40,96,'Normal'],'Genesect':['Techno Blast',41,94,'Normal'],
-    'Xerneas':['Geomancy',44,90,'Fairy'],'Yveltal':['Oblivion Wing',41,96,'Flying'],'Zygarde':['Core Enforcer',41,94,'Dragon'],'Hoopa':['Hyperspace Hole',41,96,'Psychic'],'Volcanion':['Steam Eruption',41,95,'Water'],
+    'Xerneas':['Geomancy',44,90,'Fairy'],'Zygarde':['Core Enforcer',41,94,'Dragon'],'Hoopa':['Hyperspace Hole',41,96,'Psychic'],'Volcanion':['Steam Eruption',41,95,'Water'],
     'Solgaleo':['Sunsteel Strike',42,95,'Steel'],'Lunala':['Moongeist Beam',42,95,'Ghost'],'Necrozma':['Photon Geyser',42,95,'Psychic'],
     'Tapu Koko':["Nature's Madness",40,95,'Fairy'],'Tapu Lele':["Nature's Madness",40,95,'Fairy'],'Tapu Bulu':["Nature's Madness",40,95,'Fairy'],'Tapu Fini':["Nature's Madness",40,95,'Fairy'],
     'Zacian':['Behemoth Blade',43,96,'Steel'],'Zamazenta':['Behemoth Bash',43,96,'Steel'],'Eternatus':['Dynamax Cannon',43,95,'Dragon'],'Urshifu':['Wicked Blow',41,97,'Dark'],'Calyrex':['Astral Barrage',42,95,'Ghost'],'Enamorus':['Springtide Storm',41,94,'Fairy'],
@@ -3222,10 +3222,10 @@ BAG_BALL_ORDER.forEach(function(type){var d=ballDefs[type],b=document.createElem
 function setBattleBusy(v){busy=v;document.querySelectorAll('.attack-btn,.ball-btn').forEach(function(b){var noBall=b.classList.contains('ball-btn')&&!(inventory[b.dataset.ball]||0),zSpent=b.dataset.attack==='zmove'&&currentBattle&&currentBattle.playerZUsed;b.disabled=v||noBall||zSpent})}
 function shakeStage(big){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var s=document.querySelector('.battle-stage');if(!s)return;s.classList.remove('shake','shake-big');void s.offsetWidth;s.classList.add(big?'shake-big':'shake');setTimeout(function(){s.classList.remove('shake','shake-big')},big?730:480)}
 function spawnImpact(fighter,big){if(!fighter||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var b=document.createElement('span');b.className='impact-burst'+(big?' big':'');for(var i=0;i<12;i++){var ray=document.createElement('i');ray.style.setProperty('--a',(i*30+Math.floor(Math.random()*14))+'deg');b.appendChild(ray)}fighter.appendChild(b);setTimeout(function(){b.remove()},860)}
-function spawnDamageNumber(fighter,text,kind){if(!fighter||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var el=document.createElement('span');el.className='dmg-num '+kind;el.textContent=kind==='miss'?'MISS':kind==='noeff'?'NO EFFECT':kind==='copy'?'COPY!':'-'+text;el.style.marginLeft=(-14+Math.floor(Math.random()*37)-18)+'px';fighter.appendChild(el);setTimeout(function(){el.remove()},1450)}
+function spawnDamageNumber(fighter,text,kind){if(!fighter||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var el=document.createElement('span');el.className='dmg-num '+kind;el.textContent=kind==='miss'?'MISS':kind==='noeff'?'NO EFFECT':kind==='copy'?'COPY!':kind==='heal'?'+'+text+' HP':'-'+text;el.style.marginLeft=(-14+Math.floor(Math.random()*37)-18)+'px';fighter.appendChild(el);setTimeout(function(){el.remove()},1450)}
 function playEncounterIntro(w){var stage=document.querySelector('.battle-stage'),intro=$('encounterIntro');if(!stage||!intro||!w)return;var epic=!!w.reward||legendaryDexSet.has(w.dex)||isMythical(w.dex)||isBeast(w.dex),sa=isShinyAlpha(w);intro.className='encounter-intro'+(sa?' shiny-alpha':w.shiny?' shiny':'')+(epic?' epic':'');var shinyBurstEl=$('shinyBurst');if(shinyBurstEl){shinyBurstEl.classList.remove('show');if(w.shiny){void shinyBurstEl.offsetWidth;shinyBurstEl.classList.add('show');sfxSparkle();if(sa)sfxAlpha()}}$('wildSprite').classList.remove('shiny-shimmer');$('eiTitle').textContent=sa?('A SHINY ALPHA '+String(wildDisplayName(w)).toUpperCase()+' APPEARED!!'):epic?(isBeast(w.dex)?'AN ULTRA BEAST APPEARED!':isMythical(w.dex)?'A MYTHICAL POKÉMON APPEARED!':'A LEGENDARY POKÉMON APPEARED!'):('A WILD '+(w.alpha?'ALPHA ':'')+String(wildDisplayName(w)).toUpperCase()+' APPEARED!');$('eiSub').textContent=sa?'✦ Shiny + Alpha — 1 in 14,400! ✦':w.shiny?'✦ Alternate-color shiny ✦':w.alpha?'⚠ Alpha — bigger, stronger, better IVs':(epic?'An encounter off the charts':'');var ws=$('wildSprite');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(ws)ws.classList.add('silhouette');void intro.offsetWidth;intro.classList.add('show');stage.classList.add('intro-zoom');setTimeout(function(){if(ws)ws.classList.remove('silhouette')},650);setTimeout(function(){intro.classList.remove('show');stage.classList.remove('intro-zoom')},2350)}
 function stringSeed(text){var n=0;for(var i=0;i<text.length;i++)n=(n*31+text.charCodeAt(i))>>>0;return n}
-function buildMoveSet(p){var types=(p.types||p.type||'Normal').split(' / '),base=(typeMoves[p.type]||typeMoves.Normal).map(function(m){return m.slice()});var signature=signatureSpecials[p.name];if(signature){base[3]=signature.slice();base[3][4]=true;base[3][5]='primary'}if(p.name==='Clodsire')base[1]=['Toxic Spikes',30,95,'Poison',true,'signature'];if(p.name==='Mew')base[2]=['Transform',0,100,'Normal',true,'signature'];var blocked={};types.forEach(function(t){blocked[t]=true});var candidates=coverageMoves.filter(function(m){return !blocked[m[3]]}),seed=stringSeed(p.name),needed=types.length>1?3:4,extra=[];for(var j=0;j<needed;j++)extra.push(candidates[(seed+j*5)%candidates.length].slice());if(types.length>1){var secondary=(typeMoves[types[1]]||typeMoves.Normal)[3].slice();if(p.name==='Magearna')secondary=['Fleur Cannon',44,90,'Fairy'];secondary[4]=true;secondary[5]='secondary';extra.push(secondary)}return base.concat(extra)}
+function buildMoveSet(p){var types=(p.types||p.type||'Normal').split(' / '),base=(typeMoves[p.type]||typeMoves.Normal).map(function(m){return m.slice()});var signature=signatureSpecials[p.name];if(signature){base[3]=signature.slice();base[3][4]=true;base[3][5]='primary'}if(p.name==='Clodsire')base[1]=['Toxic Spikes',30,95,'Poison',true,'signature'];if(p.name==='Mew')base[2]=['Transform',0,100,'Normal',true,'signature'];if(p.name==='Yveltal')base[2]=['Oblivion Wing',41,96,'Flying',true,'signature'];var blocked={};types.forEach(function(t){blocked[t]=true});var candidates=coverageMoves.filter(function(m){return !blocked[m[3]]}),seed=stringSeed(p.name),needed=types.length>1?3:4,extra=[];for(var j=0;j<needed;j++)extra.push(candidates[(seed+j*5)%candidates.length].slice());if(types.length>1){var secondary=(typeMoves[types[1]]||typeMoves.Normal)[3].slice();if(p.name==='Magearna')secondary=['Fleur Cannon',44,90,'Fairy'];secondary[4]=true;secondary[5]='secondary';extra.push(secondary)}return base.concat(extra)}
 var moveSetCache={};
 function moveSetFor(p){if(!p)return typeMoves.Normal;var key=p.name;if(!moveSetCache[key])moveSetCache[key]=buildMoveSet(p);return moveSetCache[key]}
 function transformSnapshot(entry){if(!entry)return null;var base=pokemon[entry.dex-1]||{};return{dex:entry.dex,name:entry.name||base.name||'Pokémon',type:entry.type||base.type||'Normal',types:entry.types||entry.type||base.types||base.type||'Normal',stage:entry.stage||base.stage||0,form:!!entry.form,path:entry.path,region:entry.region||'',formKind:entry.formKind||'',costume:entry.costume||'',shiny:!!entry.shiny}}
@@ -3263,7 +3263,7 @@ var MOVE_ANIMS={
 'Psycho Boost':['orbcrush','#ce93d8','#4a148c'],'Roar of Time':['swirl','#90a4ae','#263238'],'Spacial Rend':['slash','#f48fb1','#4a148c'],'Shadow Force':['shade','#9575cd','#1a1033'],
 'Judgment':['meteors','#fff59d','#f57f17'],'Dark Void':['shade','#5e35b1','#12002e'],'Seed Flare':['seeds','#c5e1a5','#33691e'],'Blue Flare':['cone','#64b5f6','#0d47a1'],
 'Bolt Strike':['bigbolt','#ffee58','#ff6f00'],'Glaciate':['blizzard','#e0f7fa','#006064'],'Secret Sword':['lance','#b3e5fc','#4a148c'],'Relic Song':['sound','#ffccbc','#bf360c'],
-'Techno Blast':['laser','#b0bec5','#37474f'],'Oblivion Wing':['beam','#ef9a9a','#4a148c'],'Core Enforcer':['laser','#a5d6a7','#1b5e20'],'Hyperspace Hole':['swirl','#b39ddb','#311b92'],
+'Techno Blast':['laser','#b0bec5','#37474f'],'Oblivion Wing':['oblivionwing','#ff2e4d','#2a0a3a'],'Core Enforcer':['laser','#a5d6a7','#1b5e20'],'Hyperspace Hole':['swirl','#b39ddb','#311b92'],
 'Steam Eruption':['jet','#81d4fa','#37474f'],'Sunsteel Strike':['lance','#ffe082','#e65100'],'Moongeist Beam':['beam','#b39ddb','#12002e'],'Photon Geyser':['skybeam','#fff59d','#6a1b9a'],
 "Nature's Madness":['gems','#f8bbd0','#880e4f'],'Behemoth Blade':['lance','#cfd8dc','#263238'],'Behemoth Bash':['slam','#cfd8dc','#263238'],'Dynamax Cannon':['laser','#f48fb1','#880e4f'],
 'Wicked Blow':['chop','#6d6d8a','#12002e'],'Astral Barrage':['meteors','#b39ddb','#311b92'],'Springtide Storm':['biggust','#f8bbd0','#00695c'],'Collision Course':['slam','#ffab91','#bf360c'],
@@ -3323,9 +3323,9 @@ if(!reduced){
  var banner=document.createElement('div');banner.className='move-banner';
  banner.innerHTML='<span class="mb-type">'+String(type||'Normal').toUpperCase()+'-TYPE</span>'+String(moveName||'').toUpperCase();
  layer.appendChild(banner);
- var caption=document.createElement('div');caption.className='cine-caption';caption.textContent=moveName==='Ruination'?'— THE CURSED BEADS AWAKEN —':moveName==='Fleur Cannon'?'— THE SOUL-HEART BLOOMS —':moveName==='Geomancy'?'— THE EARTH REMEMBERS —':moveName==='Transform'?'— BECOME THE TARGET —':'— '+tc.cap+' —';layer.appendChild(caption);
+ var caption=document.createElement('div');caption.className='cine-caption';caption.textContent=moveName==='Ruination'?'— THE CURSED BEADS AWAKEN —':moveName==='Fleur Cannon'?'— THE SOUL-HEART BLOOMS —':moveName==='Geomancy'?'— THE EARTH REMEMBERS —':moveName==='Oblivion Wing'?'— THE WINGS OF DESTRUCTION —':moveName==='Transform'?'— BECOME THE TARGET —':'— '+tc.cap+' —';layer.appendChild(caption);
  caption.animate([{opacity:0,offset:0},{opacity:1,offset:.22},{opacity:1,offset:.78},{opacity:0,offset:1}],{duration:release+420,delay:240,easing:'linear',fill:'forwards'});
- var glyph=document.createElement('div');glyph.className='cine-glyph';glyph.textContent=moveName==='Ruination'?'災':moveName==='Fleur Cannon'?'花':moveName==='Geomancy'?'地':moveName==='Transform'?'変':tc.g;
+ var glyph=document.createElement('div');glyph.className='cine-glyph';glyph.textContent=moveName==='Ruination'?'災':moveName==='Fleur Cannon'?'花':moveName==='Geomancy'?'地':moveName==='Oblivion Wing'?'翼':moveName==='Transform'?'変':tc.g;
  var gsz=big?196:156;glyph.style.width=gsz+'px';glyph.style.height=gsz+'px';
  glyph.style.left=(fx-gsz/2)+'px';glyph.style.top=(fy-gsz/2)+'px';layer.appendChild(glyph);
  glyph.animate([
@@ -3509,7 +3509,7 @@ if(!reduced){
    sfxTone(big?165:140,.62,'sine',big?.13:.09,impS,36);
    sfxTone(340,.3,'square',.045,impS,68);
    sfxTone(tc.f*2,.8,'sine',.028,impS+.38,tc.slide*2);
-   if(big){sfxTone(1319,.5,'triangle',.04,impS+.06);sfxTone(1760,.65,'sine',.035,impS+.16)}if(moveName==='Ruination'){sfxTone(98,.9,'sine',.11,relS*.3,49);sfxTone(147,.8,'triangle',.07,relS*.62,73);sfxTone(65,1.1,'sine',.14,impS,32);sfxTone(587,.7,'sawtooth',.03,impS,1174)}if(moveName==='Fleur Cannon'){[1047,1319,1568,2093,2637,3136].forEach(function(n,ni){sfxTone(n,.55,'triangle',.038,ni*.27);sfxTone(n*2,.4,'sine',.016,ni*.27)});[392,440,494,587].forEach(function(n,ni){sfxTone(n,.07,'square',.022,relS*.22+ni*.3)});var fireS=relS+(impS-relS)*.62;sfxTone(82,.85,'sine',.14,fireS,36);sfxTone(1244,.5,'sawtooth',.032,fireS,311);sfxTone(2637,.7,'triangle',.045,fireS);[3136,2637,2093,1568,1319].forEach(function(n,ni){sfxTone(n,.6,'triangle',.04,impS+ni*.09)});sfxTone(98,1,'sine',.13,impS,49)}if(moveName==='Geomancy'){[392,523,659,784,1047,1319].forEach(function(n,ni){sfxTone(n,.7,'sine',.045,ni*.24);sfxTone(n*1.5,.5,'triangle',.02,ni*.24+.1)});sfxTone(65,1.2,'sine',.13,impS,32);sfxTone(1568,.8,'sine',.04,impS);sfxTone(2093,.7,'sine',.03,impS+.15)}if(moveName==='Transform'){sfxTone(523,1.15,'sine',.05,relS*.15,1568);sfxTone(1568,1,'sine',.04,relS*.65,523);[784,988,1175,1568,2093].forEach(function(n,ni){sfxTone(n,.34,'triangle',.04,relS*.3+ni*.22,n*1.335)});[440,554,659].forEach(function(n,ni){sfxTone(n,.16,'square',.02,relS*.45+ni*.34,n*1.5)});sfxTone(196,.7,'sine',.1,impS,98);[2093,2637,3136].forEach(function(n,ni){sfxTone(n,.55,'triangle',.042,impS+ni*.1)})}
+   if(big){sfxTone(1319,.5,'triangle',.04,impS+.06);sfxTone(1760,.65,'sine',.035,impS+.16)}if(moveName==='Ruination'){sfxTone(98,.9,'sine',.11,relS*.3,49);sfxTone(147,.8,'triangle',.07,relS*.62,73);sfxTone(65,1.1,'sine',.14,impS,32);sfxTone(587,.7,'sawtooth',.03,impS,1174)}if(moveName==='Fleur Cannon'){[1047,1319,1568,2093,2637,3136].forEach(function(n,ni){sfxTone(n,.55,'triangle',.038,ni*.27);sfxTone(n*2,.4,'sine',.016,ni*.27)});[392,440,494,587].forEach(function(n,ni){sfxTone(n,.07,'square',.022,relS*.22+ni*.3)});var fireS=relS+(impS-relS)*.62;sfxTone(82,.85,'sine',.14,fireS,36);sfxTone(1244,.5,'sawtooth',.032,fireS,311);sfxTone(2637,.7,'triangle',.045,fireS);[3136,2637,2093,1568,1319].forEach(function(n,ni){sfxTone(n,.6,'triangle',.04,impS+ni*.09)});sfxTone(98,1,'sine',.13,impS,49)}if(moveName==='Geomancy'){[392,523,659,784,1047,1319].forEach(function(n,ni){sfxTone(n,.7,'sine',.045,ni*.24);sfxTone(n*1.5,.5,'triangle',.02,ni*.24+.1)});sfxTone(65,1.2,'sine',.13,impS,32);sfxTone(1568,.8,'sine',.04,impS);sfxTone(2093,.7,'sine',.03,impS+.15)}if(moveName==='Oblivion Wing'){[880,659,523,392,311].forEach(function(n,ni){sfxTone(n,.85,'sawtooth',.032,ni*.3,n*.94);sfxTone(n/2,.9,'triangle',.04,ni*.3)});sfxTone(1568,1.1,'sine',.03,relS*.2,196);sfxTone(73,1.2,'sine',.15,impS,36);sfxTone(1047,.6,'sawtooth',.035,impS,262);[523,659,784,1047].forEach(function(n,ni){sfxTone(n,.55,'sine',.035,impS+.25+ni*.16,n*1.5)})}if(moveName==='Transform'){sfxTone(523,1.15,'sine',.05,relS*.15,1568);sfxTone(1568,1,'sine',.04,relS*.65,523);[784,988,1175,1568,2093].forEach(function(n,ni){sfxTone(n,.34,'triangle',.04,relS*.3+ni*.22,n*1.335)});[440,554,659].forEach(function(n,ni){sfxTone(n,.16,'square',.02,relS*.45+ni*.34,n*1.5)});sfxTone(196,.7,'sine',.1,impS,98);[2093,2637,3136].forEach(function(n,ni){sfxTone(n,.55,'triangle',.042,impS+ni*.1)})}
   }
  }catch(ignored){}
 }
@@ -3704,6 +3704,87 @@ else if(mode==='geomancy'){
  }
  burstAt(tx,ty,16,'ma-star','#ffe75b',15,64);burstAt(tx,ty,10,'ma-gem','#8be9ff',13,52);
 }
+else if(mode==='oblivionwing'){
+ /* Giant crimson Y-sigil forms over Yveltal, feather blades sweep in,
+    a void vortex crushes the target, then stolen life streams back. */
+ var yArmL=el('ma-beam','linear-gradient(90deg,#ff2e4d,#7a0c22)'),yArmR=el('ma-beam','linear-gradient(90deg,#ff2e4d,#7a0c22)'),yStem=el('ma-beam','linear-gradient(180deg,#ff2e4d,#2a0a3a)');
+ [yArmL,yArmR].forEach(function(arm,ai){
+  arm.style.width=(big?150:118)+'px';arm.style.height='17px';
+  arm.style.boxShadow='0 0 22px #ff2e4d,0 0 46px rgba(255,46,77,.65)';
+  arm.style.transformOrigin='100% 50%';
+  var aRot=ai?142:38;
+  arm.animate([
+   {transform:'translate('+(fx-(big?150:118))+'px,'+(fy-58)+'px) rotate('+aRot+'deg) scaleX(.1)',opacity:0,offset:0},
+   {transform:'translate('+(fx-(big?150:118))+'px,'+(fy-58)+'px) rotate('+aRot+'deg) scaleX(1)',opacity:1,offset:.3},
+   {transform:'translate('+(fx-(big?150:118))+'px,'+(fy-58)+'px) rotate('+aRot+'deg) scaleX(1.06)',opacity:1,offset:.48},
+   {transform:'translate('+(tx-(big?150:118))+'px,'+(ty-58)+'px) rotate('+aRot+'deg) scaleX(.4)',opacity:0,offset:.76},
+   {transform:'translate('+(tx-(big?150:118))+'px,'+(ty-58)+'px) rotate('+aRot+'deg) scaleX(.4)',opacity:0,offset:1}
+  ],{duration:actDur*.64,easing:'cubic-bezier(.3,.65,.35,1)',fill:'forwards'});
+ });
+ yStem.style.width='17px';yStem.style.height=(big?128:102)+'px';
+ yStem.style.boxShadow='0 0 22px #ff2e4d,0 0 46px rgba(255,46,77,.65)';
+ yStem.animate([
+  {transform:'translate('+(fx-8)+'px,'+(fy-58)+'px) scaleY(.1)',opacity:0,offset:0},
+  {transform:'translate('+(fx-8)+'px,'+(fy-58)+'px) scaleY(1)',opacity:1,offset:.3},
+  {transform:'translate('+(fx-8)+'px,'+(fy-58)+'px) scaleY(1.05)',opacity:1,offset:.48},
+  {transform:'translate('+(tx-8)+'px,'+(ty-58)+'px) scaleY(.4)',opacity:0,offset:.76},
+  {transform:'translate('+(tx-8)+'px,'+(ty-58)+'px) scaleY(.4)',opacity:0,offset:1}
+ ],{duration:actDur*.64,easing:'cubic-bezier(.3,.65,.35,1)',fill:'forwards'});
+ for(i=0;i<10;i++){
+  var feather=el('ma-blade',i%2?'linear-gradient(180deg,#ff5c73,#7a0c22)':'linear-gradient(180deg,#3a1152,#12041f)',17);
+  feather.style.width='26px';feather.style.height=(big?86:68)+'px';
+  feather.style.boxShadow='0 0 16px rgba(255,46,77,.8)';
+  var fSide=i<5?-1:1,fIdx=i%5;
+  var fsx=fx+fSide*(66+fIdx*22),fsy=fy-92+fIdx*26;
+  var fRot=(flip>0?90:-90)+fSide*(34-fIdx*13);
+  feather.animate([
+   {transform:'translate('+(fsx-13)+'px,'+(fsy-34)+'px) rotate('+(fRot+fSide*46)+'deg) scale(.4)',opacity:0,offset:0},
+   {transform:'translate('+(fsx-13)+'px,'+(fsy-34)+'px) rotate('+fRot+'deg) scale(1)',opacity:1,offset:.3},
+   {transform:'translate('+((fsx+tx)/2-13)+'px,'+((fsy+ty)/2-58)+'px) rotate('+fRot+'deg) scale(1.08)',opacity:1,offset:.55},
+   {transform:'translate('+(tx-13)+'px,'+(ty-34)+'px) rotate('+fRot+'deg) scale(.55)',opacity:0,offset:.78},
+   {transform:'translate('+(tx-13)+'px,'+(ty-34)+'px) rotate('+fRot+'deg) scale(.55)',opacity:0,offset:1}
+  ],{duration:actDur*.62,delay:i*46,easing:'cubic-bezier(.3,.65,.35,1)',fill:'forwards'});
+ }
+ for(i=0;i<3;i++){
+  var vortex=el('ma-ring','transparent',20),vsz=196-i*44;
+  vortex.style.width=vsz+'px';vortex.style.height=vsz+'px';
+  vortex.style.border='7px dashed '+(i%2?'#2a0a3a':'#ff2e4d');
+  vortex.style.boxShadow='0 0 24px rgba(255,46,77,.85),inset 0 0 30px rgba(42,10,58,.9)';
+  vortex.animate([
+   {transform:'translate('+(tx-vsz/2)+'px,'+(ty-vsz/2)+'px) rotate(0deg) scale(1.35)',opacity:0,offset:0},
+   {transform:'translate('+(tx-vsz/2)+'px,'+(ty-vsz/2)+'px) rotate('+(i%2?-190:190)+'deg) scale(1)',opacity:.95,offset:.42},
+   {transform:'translate('+(tx-vsz/2)+'px,'+(ty-vsz/2)+'px) rotate('+(i%2?-380:380)+'deg) scale(.32)',opacity:1,offset:.72},
+   {transform:'translate('+(tx-vsz/2)+'px,'+(ty-vsz/2)+'px) rotate('+(i%2?-460:460)+'deg) scale(.12)',opacity:0,offset:.88},
+   {transform:'translate('+(tx-vsz/2)+'px,'+(ty-vsz/2)+'px) scale(.12)',opacity:0,offset:1}
+  ],{duration:actDur*.66,delay:i*80,easing:'cubic-bezier(.3,.65,.35,1)',fill:'forwards'});
+ }
+ var voidCore=el('ma-orb','radial-gradient(circle,#000000 0,#2a0a3a 52%,rgba(255,46,77,.9) 82%,transparent 100%)',34);
+ voidCore.style.width='96px';voidCore.style.height='96px';
+ voidCore.style.boxShadow='0 0 44px #ff2e4d,0 0 90px rgba(42,10,58,.95)';
+ voidCore.animate([
+  {transform:'translate('+(tx-48)+'px,'+(ty-48)+'px) scale(.25)',opacity:0,offset:0},
+  {transform:'translate('+(tx-48)+'px,'+(ty-48)+'px) scale(.8)',opacity:.95,offset:.5},
+  {transform:'translate('+(tx-48)+'px,'+(ty-48)+'px) scale(1.5)',opacity:1,offset:.7},
+  {transform:'translate('+(tx-48)+'px,'+(ty-48)+'px) scale(2.3)',opacity:0,offset:.9},
+  {transform:'translate('+(tx-48)+'px,'+(ty-48)+'px) scale(2.3)',opacity:0,offset:1}
+ ],{duration:actDur*.66,easing:'cubic-bezier(.3,.65,.35,1)',fill:'forwards'});
+ for(i=0;i<8;i++){
+  var life=el('ma-orb','radial-gradient(circle,#ffffff 0,#ff8fa3 42%,#ff2e4d 78%,transparent 100%)',14);
+  life.style.width='24px';life.style.height='24px';
+  life.style.boxShadow='0 0 18px #ff2e4d';
+  var lOff=(i-3.5)*19,lmx=(fx+tx)/2-Math.sin(ang)*lOff,lmy=(fy+ty)/2-44+Math.cos(ang)*lOff;
+  life.animate([
+   {transform:'translate('+(tx-12)+'px,'+(ty-12+lOff*.5)+'px) scale(.5)',opacity:0,offset:0},
+   {transform:'translate('+(tx-12)+'px,'+(ty-12+lOff*.5)+'px) scale(1)',opacity:1,offset:.14},
+   {transform:'translate('+(lmx-12)+'px,'+(lmy-12)+'px) scale(1.2)',opacity:1,offset:.52},
+   {transform:'translate('+(fx-12)+'px,'+(fy-12)+'px) scale(.8)',opacity:1,offset:.86},
+   {transform:'translate('+(fx-12)+'px,'+(fy-12)+'px) scale(1.8)',opacity:0,offset:1}
+  ],{duration:actDur*.4,delay:Math.round(actDur*.36)+i*58,easing:'cubic-bezier(.3,.65,.35,1)',fill:'forwards'});
+ }
+ burstAt(tx,ty,big?20:13,'ma-star','#ff2e4d',16,118);
+ burstAt(tx,ty,big?12:8,'ma-orb','#2a0a3a',15,96);
+ burstAt(fx,fy,big?13:9,'ma-star','#7dffb0',14,88);
+}
 else if(mode==='transform'){
  for(i=0;i<3;i++){
   var scan=el('ma-ring','transparent',20),ssz=118+i*38;
@@ -3792,7 +3873,7 @@ else if(mode==='transform'){
 }
 else{for(i=0;i<6;i++){var dp=el('ma-orb','radial-gradient(circle,#fff,'+c1+' 55%,'+c2+')',15);fly(dp,i*70,16,0,actDur*.48)}}
 if(under)stage.appendChild(under);stage.appendChild(layer);
- setTimeout(function(){targetEl.classList.add('hit');if(mode!=='transform')spawnImpact(targetEl,big);shakeStage((big||mode==='quake'||mode==='eruption'||mode==='slam'||mode==='fleurcannon'||mode==='geomancy')&&mode!=='transform')},impactAt);
+ setTimeout(function(){targetEl.classList.add('hit');if(mode!=='transform')spawnImpact(targetEl,big);shakeStage((big||mode==='quake'||mode==='eruption'||mode==='slam'||mode==='fleurcannon'||mode==='geomancy'||mode==='oblivionwing')&&mode!=='transform')},impactAt);
 setTimeout(function(){targetEl.classList.remove('hit');if(layer.isConnected)layer.remove();if(under&&under.isConnected)under.remove();attackerEl.style.transformOrigin='';targetEl.style.transformOrigin='';aSp.style.transformOrigin='';tSp.style.transformOrigin='';if(stage._cineToken===cineToken)stage.classList.remove('cine-playing')},duration+80);
 return duration}
 
@@ -3813,7 +3894,7 @@ setTimeout(function(){if(currentBattle&&moveData.name!=='Transform')spawnDamageN
 setTimeout(function(){if(!currentBattle)return;
 if(!hit){$('battleMessage').textContent=selectedBuddy.name+'’s '+moveDisplayName(moveData.name)+' missed!'}
 else if(moveData.name==='Transform'){var __snap=currentBattle.mewTransform||applyPlayerTransform();$('battleMessage').textContent='Mew used Transform 變身! Mew transformed into '+(__snap?__snap.name:'its target')+' — it copied the type and all 8 moves!';if(battleStyle==='agile')currentBattle.agilePrimed=true;gainXp(4)}
-else{applyPlayerDamage(damage,moveData);if(moveData.name==='Toxic Spikes'&&damage>0){currentBattle.poisonTurns=3;$('battleMessage').textContent+=' Toxic spikes scattered — '+wildDisplayName(currentBattle)+' is poisoned!'}if(moveData.name==='Geomancy'&&damage>0){currentBattle.cheerAtkTurns=Math.max(currentBattle.cheerAtkTurns||0,3);currentBattle.cheerDefTurns=Math.max(currentBattle.cheerDefTurns||0,3);$('battleMessage').textContent+=' Geomancy raised Attack and Defence for 3 turns!'}if(battleStyle==='agile')currentBattle.agilePrimed=true;if(damage>0)gainXp(moveData.z?8:4)}
+else{applyPlayerDamage(damage,moveData);if(moveData.name==='Toxic Spikes'&&damage>0){currentBattle.poisonTurns=3;$('battleMessage').textContent+=' Toxic spikes scattered — '+wildDisplayName(currentBattle)+' is poisoned!'}if(moveData.name==='Geomancy'&&damage>0){currentBattle.cheerAtkTurns=Math.max(currentBattle.cheerAtkTurns||0,3);currentBattle.cheerDefTurns=Math.max(currentBattle.cheerDefTurns||0,3);$('battleMessage').textContent+=' Geomancy raised Attack and Defence for 3 turns!'}if(moveData.name==='Oblivion Wing'&&damage>0){var obHeal=Math.min(buddy.maxHp-buddy.hp,Math.ceil(damage*.75));if(obHeal>0){buddy.hp+=obHeal;syncActiveEntry();updateHud();spawnDamageNumber($('allyFighter'),obHeal,'heal');$('battleMessage').textContent+=' Oblivion Wing drained its life force — '+selectedBuddy.name+' restored '+obHeal+' HP!'}}if(battleStyle==='agile')currentBattle.agilePrimed=true;if(damage>0)gainXp(moveData.z?8:4)}
 if(currentBattle.hp<=0){finishBossDefeat()}
 else if(currentBattle.shieldBrokenNow){currentBattle.shieldBrokenNow=false;busy=false;renderCatchButtons();updateBattleMoves()}
 else if(!currentBattle.weakened){if(battleStyle==='agile'&&Math.random()<.5){$('battleMessage').textContent='Too fast — no counter!';busy=false;renderCatchButtons();updateBattleMoves()}else wildCounter()}
@@ -3829,7 +3910,7 @@ if(w.geoAtkTurns>0)w.geoAtkTurns--;buddy.hp=Math.max(0,buddy.hp-damage);syncActi
 var animT=animateMoveFx($('wildFighter'),$('allyFighter'),mv[0],mv[3],{special:bossSpecial});
 if(mv[0]==='Transform'){var __wb=w;setTimeout(function(){if(currentBattle===__wb){applyWildTransform();spawnDamageNumber($('wildFighter'),0,'copy')}},Math.round(animT*.62))}
 setTimeout(function(){if(mv[0]!=='Transform')spawnDamageNumber($('allyFighter'),damage,eff.mult===0?'noeff':'hurt')},Math.round(animT*.62));
-if(mv[0]==='Toxic Spikes'&&damage>0)w.buddyPoisonTurns=3;if(mv[0]==='Geomancy'&&damage>0){w.geoAtkTurns=3;w.geoDefTurns=3}$('battleMessage').textContent=mv[0]==='Transform'?('Mew used Transform 變身! It is copying '+selectedBuddy.name+' — type and all 8 moves!'+poisonNote):(wildDisplayName(w)+' used '+moveDisplayName(mv[0])+'! '+eff.label+poisonNote+(mv[0]==='Toxic Spikes'&&damage>0?' Toxic spikes scattered — your team is poisoned!':'')+(mv[0]==='Geomancy'&&damage>0?' Geomancy raised its Attack and Defence for 3 turns!':''));updateHud();
+if(mv[0]==='Toxic Spikes'&&damage>0)w.buddyPoisonTurns=3;if(mv[0]==='Geomancy'&&damage>0){w.geoAtkTurns=3;w.geoDefTurns=3}var obWildHeal=0;if(mv[0]==='Oblivion Wing'&&damage>0){obWildHeal=Math.min(w.maxHp-w.hp,Math.ceil(damage*.75));if(obWildHeal>0){w.hp+=obWildHeal;var obHpEl=$('wildHp');if(obHpEl)obHpEl.style.width=(w.hp/w.maxHp*100)+'%';$('wildHpText').textContent=w.hp+' HP';spawnDamageNumber($('wildFighter'),obWildHeal,'heal')}}$('battleMessage').textContent=mv[0]==='Transform'?('Mew used Transform 變身! It is copying '+selectedBuddy.name+' — type and all 8 moves!'+poisonNote):(wildDisplayName(w)+' used '+moveDisplayName(mv[0])+'! '+eff.label+poisonNote+(mv[0]==='Toxic Spikes'&&damage>0?' Toxic spikes scattered — your team is poisoned!':'')+(mv[0]==='Geomancy'&&damage>0?' Geomancy raised its Attack and Defence for 3 turns!':'')+(obWildHeal>0?' Oblivion Wing drained your life force — it restored '+obWildHeal+' HP!':''));updateHud();
 if(w.cheerDefTurns>0)w.cheerDefTurns--;
 if(w.raid){w.bossTurns=(w.bossTurns||0)+1;if(w.bossTurns%6===0&&(w.cheerAtkTurns>0||w.agilePrimed)){w.cheerAtkTurns=0;w.agilePrimed=false;setTimeout(function(){if(currentBattle)toast(wildDisplayName(currentBattle)+' nullified your team\u2019s boosts!')},animT)}}
 setTimeout(function(){if(!currentBattle)return;if(buddy.hp<=0){$('allyFighter').classList.add('fainted');if(currentBattle.raid)currentBattle.faintsUsed=true;if(currentBattle.raid&&!consciousTeam().length){raidFail('Your whole team is exhausted — the raid is lost.');return}showFaintSwitch()}else{busy=false;renderCatchButtons();updateBattleMoves()}},animT+140)}
@@ -4886,9 +4967,9 @@ function pvpChooseAction(action){if(!pvpBattle||pvpWaiting||pvpEnded)return;acti
 function pvpCollectAction(side,action){if(!pvpBattle||pvpEnded)return;if(pvpBattle.awaitSwitch){if(action.kind==='switch'&&pvpBattle.awaitSwitch[side])pvpDoSwitch(side,action.index);return}pvpPending[side]=action;if(pvpPending.host&&pvpPending.guest){var h=pvpPending.host,g=pvpPending.guest;pvpPending={};pvpResolveTurn(h,g)}}
 function pvpStateSnapshot(){var B=pvpBattle;function snap(s){return{active:s.active,hps:s.hps.slice(),transform:s.transform?Object.assign({},s.transform):null,transformShown:!!s.transformShown}}return{host:snap(B.host),guest:snap(B.guest)}}
 function pvpApplyState(st){if(!pvpBattle||!st)return;['host','guest'].forEach(function(side){pvpBattle[side].active=st[side].active;pvpBattle[side].hps=st[side].hps.slice();pvpBattle[side].transform=st[side].transform?Object.assign({},st[side].transform):null;pvpBattle[side].transformShown=!!st[side].transformShown})}
-function pvpResolveTurn(hAct,gAct){var B=pvpBattle,steps=[];function pushSwitch(side,idx){var s=B[side];if(idx!=null&&s.hps[idx]>0&&idx!==s.active){s.active=idx;s.transform=null;s.transformShown=false;steps.push({t:'switch',side:side,index:idx,name:s.team[idx].name})}}if(hAct.kind==='switch')pushSwitch('host',hAct.index);if(gAct.kind==='switch')pushSwitch('guest',gAct.index);[['host',hAct],['guest',gAct]].forEach(function(pair){var side=pair[0],act=pair[1];if(act.kind==='item'){var s=B[side];s.hps[s.active]=Math.min(s.team[s.active].maxHp,s.hps[s.active]+60);steps.push({t:'item',side:side,hp:s.hps[s.active],name:s.team[s.active].name})}});var order=(B.host.team[B.host.active].cp>=B.guest.team[B.guest.active].cp)?['host','guest']:['guest','host'];order.forEach(function(side){var act=side==='host'?hAct:gAct;if(act.kind!=='move')return;var s=B[side],o=B[side==='host'?'guest':'host'];if(s.hps[s.active]<=0||o.hps[o.active]<=0)return;var set=s.transform?moveSetFor(pokemon[s.transform.dex-1]):moveSetFor(pokemon[s.team[s.active].dex-1]),mv=set[act.slot]||set[0];var hit=mv[0]==='Transform'?true:Math.random()*100<mv[2];var eff=mv[0]==='Transform'?{mult:1,tier:'effective',label:'Transform!'}:typeEff(mv[3],o.transform?splitTypes(o.transform.types):entryTypes(o.team[o.active])),stab=mv[0]==='Transform'?1:stabMult(mv[3],s.transform?splitTypes(s.transform.types):entryTypes(s.team[s.active]));var dmg=mv[0]==='Transform'?0:((hit&&eff.mult>0)?Math.max(1,Math.floor(mv[1]*(0.9+Math.random()*0.25)*(1+((s.team[s.active].level||5)-5)*0.006)*eff.mult*stab*speciesAtkMult(s.transform?s.transform.dex:s.team[s.active].dex)/speciesDefMult(o.transform?o.transform.dex:o.team[o.active].dex)*(s.geoAtkTurns>0?1.3:1)/(o.geoDefTurns>0?1.5:1)*(mv[4]?PLAYER_SPECIAL_ATK_NERF:PLAYER_ATK_NERF)*OPP_ATK_BUFF/OPP_DEF_BUFF)):0);if(s.geoAtkTurns>0)s.geoAtkTurns--;if(o.geoDefTurns>0)o.geoDefTurns--;if(mv[0]==='Geomancy'&&dmg>0){s.geoAtkTurns=3;s.geoDefTurns=3}o.hps[o.active]=Math.max(0,o.hps[o.active]-dmg);var atkLabel=s.team[s.active].name+(s.transform?' → '+s.transform.name:'');if(mv[0]==='Transform'){s.transform=transformSnapshot(o.transform||o.team[o.active]);s.transformShown=false}steps.push({t:'move',side:side,moveName:mv[0],moveType:mv[3],special:!!mv[4],hit:hit,dmg:dmg,effLabel:eff.label,effTier:eff.tier,atkName:atkLabel});if(o.hps[o.active]<=0)steps.push({t:'faint',side:side==='host'?'guest':'host',name:o.team[o.active].name})});var payload={turn:B.turn,steps:steps,state:pvpStateSnapshot()};if(pvpChannel)pvpChannel.send({type:'broadcast',event:'turn',payload:payload});pvpPlayTurn(payload)}
+function pvpResolveTurn(hAct,gAct){var B=pvpBattle,steps=[];function pushSwitch(side,idx){var s=B[side];if(idx!=null&&s.hps[idx]>0&&idx!==s.active){s.active=idx;s.transform=null;s.transformShown=false;steps.push({t:'switch',side:side,index:idx,name:s.team[idx].name})}}if(hAct.kind==='switch')pushSwitch('host',hAct.index);if(gAct.kind==='switch')pushSwitch('guest',gAct.index);[['host',hAct],['guest',gAct]].forEach(function(pair){var side=pair[0],act=pair[1];if(act.kind==='item'){var s=B[side];s.hps[s.active]=Math.min(s.team[s.active].maxHp,s.hps[s.active]+60);steps.push({t:'item',side:side,hp:s.hps[s.active],name:s.team[s.active].name})}});var order=(B.host.team[B.host.active].cp>=B.guest.team[B.guest.active].cp)?['host','guest']:['guest','host'];order.forEach(function(side){var act=side==='host'?hAct:gAct;if(act.kind!=='move')return;var s=B[side],o=B[side==='host'?'guest':'host'];if(s.hps[s.active]<=0||o.hps[o.active]<=0)return;var set=s.transform?moveSetFor(pokemon[s.transform.dex-1]):moveSetFor(pokemon[s.team[s.active].dex-1]),mv=set[act.slot]||set[0];var hit=mv[0]==='Transform'?true:Math.random()*100<mv[2];var eff=mv[0]==='Transform'?{mult:1,tier:'effective',label:'Transform!'}:typeEff(mv[3],o.transform?splitTypes(o.transform.types):entryTypes(o.team[o.active])),stab=mv[0]==='Transform'?1:stabMult(mv[3],s.transform?splitTypes(s.transform.types):entryTypes(s.team[s.active]));var dmg=mv[0]==='Transform'?0:((hit&&eff.mult>0)?Math.max(1,Math.floor(mv[1]*(0.9+Math.random()*0.25)*(1+((s.team[s.active].level||5)-5)*0.006)*eff.mult*stab*speciesAtkMult(s.transform?s.transform.dex:s.team[s.active].dex)/speciesDefMult(o.transform?o.transform.dex:o.team[o.active].dex)*(s.geoAtkTurns>0?1.3:1)/(o.geoDefTurns>0?1.5:1)*(mv[4]?PLAYER_SPECIAL_ATK_NERF:PLAYER_ATK_NERF)*OPP_ATK_BUFF/OPP_DEF_BUFF)):0);if(s.geoAtkTurns>0)s.geoAtkTurns--;if(o.geoDefTurns>0)o.geoDefTurns--;if(mv[0]==='Geomancy'&&dmg>0){s.geoAtkTurns=3;s.geoDefTurns=3}o.hps[o.active]=Math.max(0,o.hps[o.active]-dmg);var obPvpHeal=0;if(mv[0]==='Oblivion Wing'&&dmg>0){obPvpHeal=Math.min(s.team[s.active].maxHp-s.hps[s.active],Math.ceil(dmg*.75));if(obPvpHeal>0)s.hps[s.active]+=obPvpHeal}var atkLabel=s.team[s.active].name+(s.transform?' → '+s.transform.name:'');if(mv[0]==='Transform'){s.transform=transformSnapshot(o.transform||o.team[o.active]);s.transformShown=false}steps.push({t:'move',side:side,moveName:mv[0],moveType:mv[3],special:!!mv[4],hit:hit,dmg:dmg,heal:obPvpHeal,effLabel:eff.label,effTier:eff.tier,atkName:atkLabel});if(o.hps[o.active]<=0)steps.push({t:'faint',side:side==='host'?'guest':'host',name:o.team[o.active].name})});var payload={turn:B.turn,steps:steps,state:pvpStateSnapshot()};if(pvpChannel)pvpChannel.send({type:'broadcast',event:'turn',payload:payload});pvpPlayTurn(payload)}
 function pvpPlayTurn(payload){if(!pvpBattle)return;pvpApplyState(payload.state);var steps=payload.steps||[],i=0,mine=pvpIsHost?'host':'guest';function next(){if(i>=steps.length){pvpAfterTurn();return}var st=steps[i++];if(st.t==='switch'||st.t==='item'){if(st.t==='switch'){var sfEl=st.side===mine?$('pvpAllyFighter'):$('pvpOppFighter');if(sfEl){sfEl.classList.remove('fainted');sfEl.classList.add('sendout');setTimeout(function(){sfEl.classList.remove('sendout')},700)}}pvpRenderBattle(st.t==='switch'?((st.side===mine?'Go, ':'Opponent sent out ')+st.name+'!'):((st.side===mine?'Your ':'Opponent’s ')+st.name+' used a Potion.'));setTimeout(next,700);return}if(st.t==='faint'){var fSide=null;['host','guest'].forEach(function(sd){if(pvpBattle[sd].team[pvpBattle[sd].active].name===st.name)fSide=sd});var ffEl=fSide?(fSide===mine?$('pvpAllyFighter'):$('pvpOppFighter')):null;if(ffEl)ffEl.classList.add('fainted');pvpRenderBattle(st.name+' fainted!');setTimeout(next,700);return}var atkEl=st.side===mine?$('pvpAllyFighter'):$('pvpOppFighter'),defEl=st.side===mine?$('pvpOppFighter'):$('pvpAllyFighter');var animT=1200;try{animT=animateMoveFx(atkEl,defEl,st.moveName,st.moveType,{special:st.special})}catch(err){}if(st.moveName==='Transform'){var __ps=st.side;setTimeout(function(){if(pvpBattle&&pvpBattle[__ps]){pvpBattle[__ps].transformShown=true;pvpRenderSides();spawnDamageNumber(atkEl,0,'copy')}},Math.round(animT*0.62))}
-setTimeout(function(){if(st.moveName!=='Transform')spawnDamageNumber(defEl,st.hit?st.dmg:'MISS',!st.hit?'miss':st.effTier==='none'?'noeff':(st.dmg>=15||st.effTier==='super'||st.effTier==='extreme'?'huge':'hit'))},Math.round(animT*0.62));if(st.atkName)$('pvpMessage').textContent=st.atkName+' used '+st.moveName+'!'+(st.hit&&st.effLabel?' '+st.effLabel:st.hit?'':' It missed!');pvpRenderSides();setTimeout(next,animT+220)}next()}
+setTimeout(function(){if(st.moveName!=='Transform')spawnDamageNumber(defEl,st.hit?st.dmg:'MISS',!st.hit?'miss':st.effTier==='none'?'noeff':(st.dmg>=15||st.effTier==='super'||st.effTier==='extreme'?'huge':'hit'))},Math.round(animT*0.62));if(st.heal>0)spawnDamageNumber(atkEl,st.heal,'heal');if(st.atkName)$('pvpMessage').textContent=st.atkName+' used '+st.moveName+'!'+(st.hit&&st.effLabel?' '+st.effLabel:st.hit?'':' It missed!')+(st.heal>0?' Oblivion Wing drained life — restored '+st.heal+' HP!':'');pvpRenderSides();setTimeout(next,animT+220)}next()}
 function pvpAfterTurn(){if(!pvpBattle||pvpEnded)return;var B=pvpBattle,need={host:false,guest:false},finished=false;['host','guest'].forEach(function(side){if(finished)return;var s=B[side];if(s.hps[s.active]<=0){if(s.hps.some(function(h){return h>0}))need[side]=true;else{finished=true;pvpFinish(side==='host'?'guest':'host','All of '+(side===(pvpIsHost?'host':'guest')?'your':(pvpPartnerName||'Opponent')+'’s')+' Pokémon have fainted.')}}});if(finished||pvpEnded)return;if(need.host||need.guest){B.awaitSwitch=need;var mine=pvpIsHost?'host':'guest';pvpWaiting=!need[mine];if(pvpWaiting)$('pvpMessage').textContent='Waiting for opponent…';pvpRenderMoves();pvpUpdatePotionBtn()}else{B.turn++;pvpWaiting=false;pvpRenderBattle('Turn '+B.turn+' — choose your move.')}}
 function pvpDoSwitch(side,index){var B=pvpBattle,s=B[side];if(!B.awaitSwitch||!B.awaitSwitch[side]||s.hps[index]<=0)return;s.active=index;s.transform=null;s.transformShown=false;B.awaitSwitch[side]=false;var payload={side:side,index:index,name:s.team[index].name,state:pvpStateSnapshot()};if(pvpChannel)pvpChannel.send({type:'broadcast',event:'switchin',payload:payload});pvpPlaySwitch(payload)}
 function pvpPlaySwitch(payload){if(!pvpBattle)return;pvpApplyState(payload.state);var B=pvpBattle,mine=pvpIsHost?'host':'guest';if(B.awaitSwitch&&(B.awaitSwitch[payload.side]!==undefined))B.awaitSwitch[payload.side]=false;pvpRenderSides();$('pvpMessage').textContent=(payload.side===mine?'You':'Opponent')+' sent out '+payload.name+'!';if(B.awaitSwitch&&(B.awaitSwitch.host||B.awaitSwitch.guest)){pvpWaiting=!B.awaitSwitch[mine];pvpRenderMoves();pvpUpdatePotionBtn()}else{B.awaitSwitch=null;B.turn++;pvpWaiting=false;setTimeout(function(){if(pvpBattle&&!pvpEnded)pvpRenderBattle('Turn '+B.turn+' — choose your move.')},450)}}
@@ -5924,6 +6005,19 @@ function renderChristmasResearch(){
    Each post pops up once per device after the world loads; players can re-read
    everything anytime with the NEWS button in the ☰ menu. */
 var NEWS_POSTS=[
+{
+  id:'2026-12-25-yveltal-oblivion-wing',
+  kind:'update',
+  title:"WHAT'S NEW",
+  subtitle:'YVELTAL LEARNS OBLIVION WING! 🦅🩸',
+  date:'25 December 2026',
+  intro:'Yveltal’s signature move is here — <b>Oblivion Wing 死亡之翼</b> replaces <b>Quick Attack</b> as Yveltal’s third move, and <b>Crunch</b> takes the fourth slot:',
+  sections:[
+   {icon:'🩸',title:'Oblivion Wing 死亡之翼 — it drinks life',body:'A <b>Flying-type special move, power 41</b>, with <b>96% accuracy</b> and <b>STAB ×1.3</b> from Yveltal’s Flying type. It is <b>super effective ×2.5</b> against Grass, Fighting and Bug, but only <b>×0.4</b> into Electric, Rock and Steel. And like the real games, <b>Yveltal restores HP equal to 75% of the damage it deals</b> — every hit feeds it, so a wounded Yveltal can claw its way back to full health.'},
+   {icon:'🎬',title:'The Wings of Destruction movie',body:'Under the glowing <b>翼</b> seal — <b>“THE WINGS OF DESTRUCTION”</b> — a giant <b>crimson Y-sigil</b> ignites over Yveltal, <b>ten black-and-red feather blades</b> sweep in from both wings, and a <b>void vortex</b> crushes the target before <b>stolen life-force orbs stream back</b> into Yveltal in a burst of green sparkles, over a descending dark choir and a deep wing-dive boom.'},
+   {icon:'⚠️',title:'Wild Yveltal drains you too',body:'A wild, raid or PvP <b>Yveltal can use Oblivion Wing on you</b> — and it <b>heals 75% of the damage it deals</b>, so leaving it alive lets it refill its HP bar. Finish it fast, or bring an <b>Electric, Rock or Steel</b> buddy to resist it at ×0.4 and starve the drain!'}
+  ]
+},
 {
   id:'2026-12-25-special-z-buff-half-nerf',
   kind:'update',
