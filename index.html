@@ -841,8 +841,8 @@ button:active{transform:scale(.94)}
 /* ===== New Year 2027 special background: deep purple night, fireworks, giant 2027 ===== */
 .battle-stage[data-theme="newyear"]{background:radial-gradient(circle at 16% 18%,rgba(255,217,77,.95) 0 .9%,transparent 2.6%),radial-gradient(circle at 16% 18%,transparent 0 4.2%,rgba(255,138,194,.55) 4.6%,transparent 5.4%),radial-gradient(circle at 50% 10%,rgba(255,255,255,.95) 0 .8%,transparent 2.2%),radial-gradient(circle at 50% 10%,transparent 0 3.6%,rgba(87,200,232,.55) 4%,transparent 4.8%),radial-gradient(circle at 84% 20%,rgba(255,138,194,.95) 0 .9%,transparent 2.6%),radial-gradient(circle at 84% 20%,transparent 0 4.4%,rgba(255,217,77,.55) 4.8%,transparent 5.6%),radial-gradient(circle at 32% 30%,rgba(255,255,255,.8) 0 .6%,transparent 1.6%),radial-gradient(circle at 68% 32%,rgba(255,255,255,.8) 0 .6%,transparent 1.6%),radial-gradient(ellipse 36% 13% at 20% 76%,rgba(255,255,255,.96) 0 60%,transparent 72%),radial-gradient(ellipse 38% 14% at 80% 72%,rgba(255,255,255,.96) 0 60%,transparent 72%),radial-gradient(ellipse at 50% 112%,#ffffff 0 40%,transparent 41%),linear-gradient(180deg,#1b0738 0 34%,#3b1470 34% 52%,#6d3bb8 52% 60%,#efe9ff 60%,#ffffff 100%)}
 .battle-stage[data-theme="newyear"] .battle-scenery::before{content:"2027";position:absolute;left:50%;bottom:52%;height:auto;transform:translateX(-50%);font:900 clamp(3.2rem,11vw,6.2rem) "Nunito Sans",sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.16);-webkit-text-stroke:2px rgba(255,217,77,.5);text-shadow:0 0 26px rgba(168,110,255,.65);opacity:1;clip-path:none;background:none}
-.battle-stage[data-theme="newyear"] .battle-scenery::after{background:radial-gradient(ellipse 46% 62% at 18% 96%,rgba(255,255,255,.98) 0 58%,transparent 72%),radial-gradient(ellipse 52% 68% at 82% 98%,rgba(255,255,255,.98) 0 58%,transparent 72%),linear-gradient(180deg,rgba(237,231,255,0),#f3efff 46%,#ffffff);box-shadow:none}
-.catch-card[data-theme="newyear"]{background:radial-gradient(circle at 18% 20%,rgba(255,217,77,.95) 0 1.2%,transparent 3%),radial-gradient(circle at 18% 20%,transparent 0 5%,rgba(255,138,194,.5) 5.6%,transparent 6.6%),radial-gradient(circle at 82% 16%,rgba(87,200,232,.95) 0 1.2%,transparent 3%),radial-gradient(circle at 82% 16%,transparent 0 5%,rgba(255,217,77,.5) 5.6%,transparent 6.6%),radial-gradient(ellipse at 50% 112%,#ffffff 0 34%,transparent 35%),linear-gradient(180deg,#1b0738 0 40%,#4a1d8f 40% 58%,#efe9ff 58%)}
+.battle-stage[data-theme="newyear"] .battle-scenery::after{background:radial-gradient(ellipse 62% 52% at 50% 110%,rgba(255,217,77,.4),transparent 70%),radial-gradient(circle at 22% 88%,rgba(255,138,194,.8) 0 1.2%,transparent 2.4%),radial-gradient(circle at 78% 92%,rgba(87,200,232,.8) 0 1.2%,transparent 2.4%),linear-gradient(180deg,rgba(74,29,143,0),#4a1d8f 46%,#2a0a52);box-shadow:none}
+.catch-card[data-theme="newyear"]{background:radial-gradient(circle at 18% 20%,rgba(255,217,77,.95) 0 1.2%,transparent 3%),radial-gradient(circle at 18% 20%,transparent 0 5%,rgba(255,138,194,.5) 5.6%,transparent 6.6%),radial-gradient(circle at 82% 16%,rgba(87,200,232,.95) 0 1.2%,transparent 3%),radial-gradient(circle at 82% 16%,transparent 0 5%,rgba(255,217,77,.5) 5.6%,transparent 6.6%),radial-gradient(ellipse at 50% 112%,rgba(255,217,77,.45) 0 34%,transparent 35%),linear-gradient(180deg,#1b0738 0 40%,#4a1d8f 40% 58%,#2a0a52 58%)}
 .catch-card[data-theme="newyear"]::before{content:"2027";position:absolute;right:12px;top:2px;font:900 2.5rem "Nunito Sans",sans-serif;color:rgba(255,255,255,.28);-webkit-text-stroke:1.5px rgba(255,217,77,.75);text-shadow:0 0 18px rgba(168,110,255,.8)}
 .catch-card[data-theme="newyear"]::after{content:"🎆 NEW YEAR 2027";position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:999px;background:rgba(59,20,112,.94);color:#ffd94d;font:850 .58rem "Azeret Mono",monospace;letter-spacing:.1em}
 /* Christmas research card */
@@ -2116,7 +2116,7 @@ function nyEnteiHatPikachu(cx,baseY){
  +'</g>';
 }
 function nyTrainFalinks(shiny){
- var tf=shiny?'translate(-32 46) scale(.98)':'translate(0 0)';
+ var tf=shiny?'translate(-32 28) scale(.98)':'translate(0 -18)';
  return '<g transform="'+tf+'" filter="url(#nySoft)">'
  /* carriages stepping back over the troopers, windows lit */
  + '<g transform="rotate(-19 285 295)"><rect x="208" y="242" width="126" height="54" rx="14" fill="url(#nyBlack)" stroke="#0c0c10" stroke-width="3.5"/>'
@@ -2145,26 +2145,29 @@ function newyearCostumeSvg(entry){
  var sh=!!entry.shiny,body='';
  switch(entry.costume){
   /* Pichu head top: normal (188,104) between the big ears; shiny (186,216). */
-  case 'party-pichu':body=sh?nyPartyHat(184,210,.92,10):nyPartyHat(176,134,1,10);break;
+  case 'party-pichu':body=nyPartyHat(176,134,1,10);break;
   /* Hoothoot body top between crest feathers: normal (200,96); shiny (200,114). */
-  case 'tophat-hoothoot':body=sh?nyTopHat(200,120,.82,-5):nyTopHat(200,102,.86,-5);break;
+  case 'tophat-hoothoot':body=nyTopHat(202,98,.64,-5);break;
   /* Noctowl head top between horns normal (200,84), neck (200,182);
      shiny (200,82), neck (200,188). Gold top hat + gold bow tie. */
-  case 'tophat-noctowl':body=(sh?nyTopHat(186,88,.95,-3)+nyBowTie(188,192,.85,'#e8a81c'):nyTopHat(184,92,.98,-3)+nyBowTie(186,188,.85,'#e8a81c'));break;
+  case 'tophat-noctowl':body=nyTopHat(186,94,.7,-3)+nyBowTie(186,188,.85,'#e8a81c');break;
   /* Blacephalon head top normal (215,34), bow under collar (206,170);
-     shiny head top (200,38), bow (200,192). Colourful 2027 hat + black bow. */
-  case 'hat2027-blacephalon':body=(sh?ny2027Hat(200,8,1)+nyBowTie(200,196,.8,'#1c1c22'):ny2027Hat(212,2,1)+nyBowTie(206,174,.8,'#1c1c22'));break;
+     shiny head top (200,38), bow (200,192). Colourful 2027 hat + black bow.
+     Hat scaled .72 and anchored lower (Hayden, Dec 31: "the hat got cut")
+     so pompom + full 2027 sit inside the sprite box with headroom and
+     the gold brim fits across the top of the spotted head. */
+  case 'hat2027-blacephalon':body=(sh?ny2027Hat(200,54,.8)+nyBowTie(200,196,.8,'#1c1c22'):ny2027Hat(212,50,.8)+nyBowTie(206,174,.8,'#1c1c22'));break;
   /* Pikachu normal neck y192, shiny neck y232 (official poses differ). */
-  case 'kimono-pikachu':body=sh?nyKimonoPikachu(188,232,340,304,370):nyKimonoPikachu(188,204,344,306,374);break;
-  case 'festival-pikachu':body=sh?nyFestivalPikachu(188,230,306,370,140,[108,300],[252,286],168):nyFestivalPikachu(192,206,310,374,130,[88,262],[264,248],138);break;
-  case 'lucario-hat-pikachu':body=sh?nyLucarioHat(174,136):nyLucarioHat(176,136);break;
-  case 'rayquaza-hat-pikachu':body=sh?nyRayquazaHat(174,138):nyRayquazaHat(178,138);break;
-  case 'greninja-hat-pikachu':body=sh?nyGreninjaHat(168,150):nyGreninjaHat(158,148);break;
-  case 'snorlax-pikachu':body=sh?nySnorlaxPikachu(180,196,176):nySnorlaxPikachu(194,190,158);break;
+  case 'kimono-pikachu':body=nyKimonoPikachu(188,204,344,306,374);break;
+  case 'festival-pikachu':body=nyFestivalPikachu(192,206,310,374,104,[88,262],[264,248],138);break;
+  case 'lucario-hat-pikachu':body=nyLucarioHat(152,130);break;
+  case 'rayquaza-hat-pikachu':body=nyRayquazaHat(154,132);break;
+  case 'greninja-hat-pikachu':body=nyGreninjaHat(150,142);break;
+  case 'snorlax-pikachu':body=nySnorlaxPikachu(186,188,140);break;
   /* Falinks leader front-left, troopers trailing back-right; shiny sits lower. */
   case 'train-falinks':body=nyTrainFalinks(sh);break;
   /* Entei hood uses the Greninja hood head fit; cape hangs over the body. */
-  case 'entei-hat-pikachu':body=sh?nyEnteiHatPikachu(174,120):nyEnteiHatPikachu(166,124);break;
+  case 'entei-hat-pikachu':body=nyEnteiHatPikachu(158,108);break;
  }
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><defs>'
  +'<linearGradient id="nyPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b6dd6"/><stop offset=".55" stop-color="#6d3bb8"/><stop offset="1" stop-color="#3b1470"/></linearGradient>'
@@ -2751,7 +2754,7 @@ else{if(w.temperament==='timid'&&!w.costume&&distP<175&&now>=w.calmUntil){w.stat
 if(w.temperament==='bold'&&distP<130&&now>=w.calmUntil&&!aggroTaken){w.state='alert';w.alertUntil=now+620;aggroTaken=true;faceWild(w,dxp);continue}
 if(now>=w.pauseUntil){var thx=w.tx-w.x,thy=w.ty-w.y;if(Math.hypot(thx,thy)<10){var ang=Math.random()*Math.PI*2,rad=25+Math.random()*60;w.tx=w.homeX+Math.cos(ang)*rad;w.ty=w.homeY+Math.sin(ang)*rad;w.pauseUntil=now+2600+Math.random()*4800}else{moveWild(w,Math.atan2(thy,thx),Math.round((w.temperament==='bold'?9:7.5)*pm*10)/10,wdt);moved=true}}}
 if(moved)wildMovedDirty=true}}
-var paletteCache=null;function palette(){if(typeof newyearActive==='function'&&newyearActive())return{sea:'#2e2a4a',sea2:'#1b1833',ocean:'#3a3560',wave:'#cfc8e8',land:'#d8d4e4',land2:'#e7e3f0',land3:'#c0bad2',road:'#37344a',line:'#ffffff',text:'#241f3d',hdb:'#eceaf2',hawker:'#c9a86a',condo:'#d5d0e2',mark:'#f2ecd8'} /* toned down (Hayden, Dec 31): less colour so roads stay easy to see */;if(paletteCache)return paletteCache;var dark=matchMedia('(prefers-color-scheme:dark)').matches;paletteCache=dark?{sea:'#175263',sea2:'#0d3040',ocean:'#1f6a86',wave:'#9fd4de',land:'#47824a',land2:'#549157',land3:'#38693c',road:'#666c68',line:'#9cc7a0',text:'#f2f8ef',hdb:'#dde0d8',hawker:'#e2b45c',condo:'#a9cfda',mark:'#f2e9cb'}:{sea:'#57b8d6',sea2:'#2f8fb0',ocean:'#2f86a8',wave:'#eafaf5',land:'#8fce62',land2:'#a5d977',land3:'#74b34e',road:'#8f9296',line:'#4c7a4e',text:'#17302c',hdb:'#eae4d3',hawker:'#e0a83e',condo:'#a5d2e0',mark:'#f6eed2'};return paletteCache}
+var paletteCache=null;function palette(){if(typeof newyearActive==='function'&&newyearActive())return{sea:'#2e2a4a',sea2:'#1b1833',ocean:'#3a3560',wave:'#cfc8e8',land:'#c6bede',land2:'#d5cdea',land3:'#a79cc6',road:'#37344a',line:'#ffffff',text:'#241f3d',hdb:'#e0daee',hawker:'#c9a86a',condo:'#c2b9de',mark:'#f2ecd8'} /* toned down (Hayden, Dec 31): less colour so roads stay easy to see */;if(paletteCache)return paletteCache;var dark=matchMedia('(prefers-color-scheme:dark)').matches;paletteCache=dark?{sea:'#175263',sea2:'#0d3040',ocean:'#1f6a86',wave:'#9fd4de',land:'#47824a',land2:'#549157',land3:'#38693c',road:'#666c68',line:'#9cc7a0',text:'#f2f8ef',hdb:'#dde0d8',hawker:'#e2b45c',condo:'#a9cfda',mark:'#f2e9cb'}:{sea:'#57b8d6',sea2:'#2f8fb0',ocean:'#2f86a8',wave:'#eafaf5',land:'#8fce62',land2:'#a5d977',land3:'#74b34e',road:'#8f9296',line:'#4c7a4e',text:'#17302c',hdb:'#eae4d3',hawker:'#e0a83e',condo:'#a5d2e0',mark:'#f6eed2'};return paletteCache}
 var staticMapJob=null;
 function drawStaticMapScene(p){
  var sea=ctx.createLinearGradient(0,0,viewW,viewH);
@@ -2766,7 +2769,7 @@ function drawStaticMapScene(p){
  ctx.restore();
  ctx.save();ctx.scale(CAMERA_ZOOM,CAMERA_ZOOM);ctx.translate(-cameraX,-cameraY);
  drawIsland(p);drawBridgeRoads();drawEnvironmentalDetail(p,cameraX,cameraY);
- if((typeof xmasActive==='function'&&xmasActive())||(typeof newyearActive==='function'&&newyearActive()))drawChristmasGroundSnow(cameraX,cameraY);
+ if(typeof xmasActive==='function'&&xmasActive())drawChristmasGroundSnow(cameraX,cameraY); /* snow blanket is Christmas-only — New Year map has NO snow (Hayden, Dec 31) */
  drawCityCoverageAerial(p,cameraX,cameraY);drawWaterBodiesAndUbin(p);
  drawTownLabels(cameraX,cameraY);drawTeleportMachines(cameraX,cameraY);
  drawMrt(cameraX,cameraY);drawSentosaCableCars();drawLandmarksHQ(p,cameraX,cameraY);
@@ -3309,7 +3312,7 @@ var pokemonHeightsDm=[7,10,20,6,11,17,5,10,16,3,7,11,3,6,10,3,11,15,3,7,3,12,20,
 var pokemonBaseSpeed=[45,60,80,65,80,100,43,58,78,45,30,70,50,35,75,56,71,101,72,97,70,100,55,80,90,110,40,65,41,56,76,50,65,85,35,60,65,100,20,45,55,90,30,40,50,25,30,45,90,95,120,90,115,55,85,70,95,60,95,90,90,70,90,105,120,35,45,55,40,55,70,70,100,20,35,45,90,105,15,30,45,70,60,75,110,45,70,25,50,40,70,80,95,110,70,42,67,50,75,100,150,40,55,35,45,87,76,30,35,60,25,40,50,60,90,60,85,63,68,85,115,90,105,95,105,93,85,110,80,81,60,48,55,65,130,65,40,35,55,55,80,130,30,85,100,90,50,70,80,130,100,45,60,80,65,80,100,43,58,78,20,90,50,70,55,85,30,40,130,67,67,60,15,15,20,40,70,95,35,45,55,50,40,50,30,70,50,80,110,85,30,30,95,15,35,110,65,91,30,85,48,33,85,15,40,45,85,30,30,45,85,65,5,85,115,40,55,20,30,50,50,35,65,45,75,70,70,65,95,85,40,50,60,85,75,35,70,65,95,83,100,55,115,100,85,41,51,61,110,90,100,70,95,120,45,55,80,40,50,60,35,70,60,100,20,15,65,15,65,30,50,70,30,60,80,85,125,85,65,40,50,80,65,80,35,70,30,90,100,40,160,40,28,48,68,25,50,20,30,50,90,50,50,30,40,50,60,80,65,105,95,95,85,85,65,40,55,65,95,60,60,35,40,20,60,80,60,10,70,100,35,55,50,80,90,65,70,70,60,60,35,55,55,75,23,43,75,45,80,81,70,40,45,65,25,25,51,65,75,23,50,80,25,45,65,32,52,52,55,97,50,50,100,30,50,70,50,50,50,110,110,90,90,95,100,150,31,36,56,61,81,108,40,50,60,60,80,100,31,71,25,65,45,60,70,55,90,58,58,30,30,36,36,66,70,40,95,85,115,35,85,34,39,115,70,80,85,105,105,71,85,112,45,74,84,23,33,10,60,30,91,35,42,82,102,5,60,90,32,47,65,95,50,85,46,66,91,50,40,60,125,60,50,40,50,95,83,80,95,95,65,95,80,90,80,40,45,110,91,95,80,115,90,100,77,100,90,85,80,100,125,100,120,100,63,83,113,45,55,65,45,60,70,42,77,55,60,80,66,106,64,101,64,101,64,101,24,29,43,65,93,76,116,15,20,25,72,114,68,88,50,35,40,45,64,69,74,45,85,42,42,92,57,47,112,66,116,30,90,98,65,74,92,50,95,60,55,45,48,58,97,30,30,22,32,70,110,65,75,65,105,75,115,45,55,65,20,30,30,55,98,44,59,79,75,95,103,60,20,15,30,40,60,65,65,108,10,20,30,50,90,60,40,50,30,40,20,55,80,57,67,97,40,50,105,25,145,32,65,105,48,35,55,60,70,55,60,80,60,80,65,109,38,58,98,60,100,108,108,108,111,111,90,90,101,95,108,90,99,38,57,64,60,73,104,71,97,122,57,78,62,84,126,35,29,89,72,106,42,52,75,52,68,43,58,102,68,104,28,35,60,23,29,49,72,45,73,50,68,30,44,44,59,70,109,48,71,46,58,60,118,101,50,40,60,80,75,38,56,51,84,28,28,55,123,99,99,95,50,70,70,42,52,70,70,90,60,40,50,60,65,75,60,45,45,46,36,43,63,43,93,84,124,60,112,40,45,35,45,35,27,42,35,45,15,30,77,117,50,60,32,62,72,100,60,80,80,40,15,35,5,59,95,60,65,36,96,96,92,36,40,45,65,85,130,95,75,85,37,37,97,97,103,79,151,83,61,109,43,79,65,125,73,121,13,107,143,34,34,65,80,85,69,94,119,70,90,120,25,20,57,77,67,45,30,90,50,90,10,60,48,88,44,74,26,121,30,50,30,20,70,30,46,71,85,66,136,40,75,45,65,32,42,50,70,39,49,29,50,70,60,95,50,30,65,70,30,34,64,75,15,20,65,70,50,95,97,40,30,75,55,75,55,85,82,102,142,138,138,130,72,97,105,200,80,30,130,80,65,85,50,78,120,85,106,65,83,123,36,49,66,50,65,85,35,65,20,35,45,92,60,85,105,75,111,65,95,30,33,39,92,25,35,35,35,75,85,45,45,70,125,51,85,75,110,60,90,70,100,75,50,75,30,45,75,105,58,78,94,95,120,82,75,100,47,90,121,65,60,86,34,68,90,43,73,70,35,82,90,20,60,55,50,87,111,55,135,81,101,106,136,50,108,110,72,55,62,87,10,84,70,135,45,100,119,116,135,135,109,104,40,50,70,80,106,99,110,85,44,91,75,124,98,60,88];
 function mapPokemonSize(dex){var dm=pokemonHeightsDm[(dex||1)-1]||10;return Math.max(8,Math.min(300,Math.round(dm*2.2)))}
 var spriteImageCache=new Map(),spriteTileFrame=0,spriteTilesThisFrame=0,SPRITE_CACHE_SIZE=touchDevice?160:256,SPRITE_CACHE_MAX=touchDevice?96:140,MAX_VISIBLE_WILDS=touchDevice?18:28;
-function cachedPokemonSprite(dex,shiny){var hd=shiny?shinyHdReady(dex):null;if(shiny&&!hd)ensureShinyAtlas();var source=hd?hd.img:(shiny?shinyAtlas:atlas),cell=hd?256:(shiny?shinyAtlasCell:atlasCell);if(!source.complete||!source.naturalWidth)return null;var key=(shiny?(hd?'shd':'slo'):'n')+dex,cached=spriteImageCache.get(key);if(cached){spriteImageCache.delete(key);spriteImageCache.set(key,cached);return cached}if(touchDevice&&spriteTilesThisFrame>=2)return null;spriteTilesThisFrame++;var s=hd?hd.info:spritePos(dex),tileSize=hd?256:SPRITE_CACHE_SIZE,tile=document.createElement('canvas');tile.width=tileSize;tile.height=tileSize;var tileCtx=tile.getContext('2d',{alpha:true});tileCtx.imageSmoothingEnabled=true;tileCtx.imageSmoothingQuality='high';tileCtx.clearRect(0,0,tileSize,tileSize);tileCtx.drawImage(source,s.col*cell,s.row*cell,cell,cell,0,0,tileSize,tileSize);spriteImageCache.set(key,tile);while(spriteImageCache.size>SPRITE_CACHE_MAX){var oldestKey=spriteImageCache.keys().next().value,oldestTile=spriteImageCache.get(oldestKey);spriteImageCache.delete(oldestKey);if(oldestTile){if(oldestTile.close)oldestTile.close();else{oldestTile.width=0;oldestTile.height=0}}}return tile}
+function cachedPokemonSprite(dex,shiny){var hd=shiny?shinyHdReady(dex):null;if(shiny&&!hd){ensureShinyAtlas();if(typeof ensureShinyHd==='function')ensureShinyHd(dex)}var source=hd?hd.img:(shiny?shinyAtlas:atlas),cell=hd?256:(shiny?shinyAtlasCell:atlasCell);if(!source.complete||!source.naturalWidth)return null;var key=(shiny?(hd?'shd':'slo'):'n')+dex,cached=spriteImageCache.get(key);if(cached){spriteImageCache.delete(key);spriteImageCache.set(key,cached);return cached}if(touchDevice&&spriteTilesThisFrame>=2)return null;spriteTilesThisFrame++;var s=hd?hd.info:spritePos(dex),tileSize=hd?256:SPRITE_CACHE_SIZE,tile=document.createElement('canvas');tile.width=tileSize;tile.height=tileSize;var tileCtx=tile.getContext('2d',{alpha:true});tileCtx.imageSmoothingEnabled=true;tileCtx.imageSmoothingQuality='high';tileCtx.clearRect(0,0,tileSize,tileSize);tileCtx.drawImage(source,s.col*cell,s.row*cell,cell,cell,0,0,tileSize,tileSize);spriteImageCache.set(key,tile);while(spriteImageCache.size>SPRITE_CACHE_MAX){var oldestKey=spriteImageCache.keys().next().value,oldestTile=spriteImageCache.get(oldestKey);spriteImageCache.delete(oldestKey);if(oldestTile){if(oldestTile.close)oldestTile.close();else{oldestTile.width=0;oldestTile.height=0}}}return tile}
 function spriteSheen(img,x,y,size){ctx.save();ctx.globalAlpha=.17;ctx.globalCompositeOperation='soft-light';ctx.drawImage(img,x-size/2-size*.05,y-size/2-size*.07,size,size);ctx.restore();ctx.save();ctx.globalAlpha=.10;ctx.drawImage(img,x-size/2+size*.03,y-size/2+size*.02,size,size);ctx.restore()}
 var haloSprite=null;function drawPokemonDex(dex,x,y,size,shiny){if(!haloSprite){haloSprite=document.createElement('canvas');haloSprite.width=haloSprite.height=128;var hg=haloSprite.getContext('2d'),hgrad=hg.createRadialGradient(64,64,8,64,64,64);hgrad.addColorStop(0,'rgba(255,236,170,.20)');hgrad.addColorStop(1,'rgba(255,236,170,0)');hg.fillStyle=hgrad;hg.fillRect(0,0,128,128)}ctx.drawImage(haloSprite,x-size*.68,y-size*.74,size*1.36,size*1.36);if(Number(dex)===1008&&!shiny){var official=getFormImage('miraidon-official.png');if(official.complete&&official.naturalWidth){ctx.drawImage(official,x-size/2,y-size/2,size,size)}return}var sprite=cachedPokemonSprite(dex,shiny);if(sprite){ctx.drawImage(sprite,x-size/2,y-size/2,size,size)}}
 var formImages=new Map(),FORM_IMAGE_MAX=touchDevice?48:96;function getFormImage(path){var img=formImages.get(path);if(img){formImages.delete(path);formImages.set(path,img);return img}img=new Image();img.decoding='async';img.onerror=function(){if(!img._evicted)formArtMissing[path]=true};img.src=formArtSrc(path);formImages.set(path,img);while(formImages.size>FORM_IMAGE_MAX){var oldestKey=formImages.keys().next().value,oldest=formImages.get(oldestKey);formImages.delete(oldestKey);if(oldest){oldest._evicted=true;oldest.removeAttribute('src')}}return img}function drawForm(w,size,x,y){var px=x==null?w.x:x,py=y==null?w.y:y;
@@ -3346,7 +3349,26 @@ function syncMapItems(){var el=document.getElementById('fullMapItems');if(!el||t
 function startYouMarker(){if(fmMarkerRaf)return;fmMarkerRaf=requestAnimationFrame(drawYouMarker)}
 function stopYouMarker(){if(fmMarkerRaf)cancelAnimationFrame(fmMarkerRaf);fmMarkerRaf=0;var c=document.getElementById('fullMapMarker');if(c){var g=c.getContext('2d');if(g)g.clearRect(0,0,c.width,c.height)}}
 function drawYouMarker(){fmMarkerRaf=0;var overlay=document.getElementById('fullMapOverlay');if(!overlay||overlay.classList.contains('hidden'))return;fmMarkerRaf=requestAnimationFrame(drawYouMarker);var c=document.getElementById('fullMapMarker');if(!c||!fullMapTransform)return;var t=fullMapTransform,md=adaptiveDpr(t.w,t.h);if(c.width!==Math.round(t.w*md)||c.height!==Math.round(t.h*md)){c.width=Math.round(t.w*md);c.height=Math.round(t.h*md)}var g=c.getContext('2d');g.setTransform(md,0,0,md,0,0);g.clearRect(0,0,t.w,t.h);if(mapViewRegion!==regionId)return;var pos=youMapPos(),sx=t.ox+pos.x*t.scale,sy=t.oy+pos.y*t.scale;if(sx<-70||sx>t.w+70||sy<-70||sy>t.h+70)return;var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,now=Date.now();g.save();if(reduced){g.globalAlpha=.35;g.fillStyle='#e6007e';g.beginPath();g.arc(sx,sy,15,0,Math.PI*2);g.fill();g.globalAlpha=1}else{var ph=(now%1600)/1600;g.globalAlpha=(1-ph)*.55;g.fillStyle='#e6007e';g.beginPath();g.arc(sx,sy,10+ph*17,0,Math.PI*2);g.fill();var ph2=((now+800)%1600)/1600;g.globalAlpha=(1-ph2)*.4;g.beginPath();g.arc(sx,sy,10+ph2*17,0,Math.PI*2);g.fill();g.globalAlpha=1}g.shadowColor='rgba(8,28,31,.45)';g.shadowBlur=6;g.shadowOffsetY=2;g.fillStyle='#e6007e';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(sx,sy,9,0,Math.PI*2);g.fill();g.stroke();g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;g.fillStyle='#fff';g.beginPath();g.arc(sx,sy,3.4,0,Math.PI*2);g.fill();var label='YOU';if(!pos.riding&&pos.station){var sp2=fmStationPos(pos.station),tx2=t.ox+sp2.x*t.scale,ty2=t.oy+sp2.y*t.scale;g.save();g.strokeStyle='rgba(230,0,126,.75)';g.lineWidth=2;g.setLineDash([6,5]);g.beginPath();g.moveTo(sx,sy);g.lineTo(tx2,ty2);g.stroke();g.setLineDash([]);g.strokeStyle='#e6007e';g.lineWidth=2.4;g.beginPath();g.arc(tx2,ty2,11+2*Math.sin(now/280),0,Math.PI*2);g.stroke();g.restore()}g.font='850 10px "Nunito Sans",sans-serif';var lw=g.measureText(label).width+14,lh=17,lx=Math.max(4,Math.min(t.w-lw-4,sx-lw/2)),above=sy-33>4,ly=above?sy-33:sy+16;g.fillStyle='rgba(8,28,31,.92)';g.beginPath();g.roundRect(lx,ly,lw,lh,6);g.fill();g.strokeStyle='#e6007e';g.lineWidth=1.4;g.stroke();g.beginPath();if(above){g.moveTo(sx-5,sy-16);g.lineTo(sx+5,sy-16);g.lineTo(sx,sy-9)}else{g.moveTo(sx-5,sy+16);g.lineTo(sx+5,sy+16);g.lineTo(sx,sy+9)}g.closePath();g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(label,lx+lw/2,ly+lh/2+.5);g.restore()}
-function drawFullMap(){var rect=fullMapCanvas.getBoundingClientRect();if(!rect.width||!rect.height)return;var w=rect.width,h=rect.height,mapDpr=adaptiveDpr(w,h),p=palette();fullMapCanvas.width=Math.round(w*mapDpr);fullMapCanvas.height=Math.round(h*mapDpr);fullMapCtx.setTransform(mapDpr,0,0,mapDpr,0,0);fullMapCtx.imageSmoothingEnabled=true;fullMapCtx.imageSmoothingQuality='high';fullMapCtx.clearRect(0,0,w,h);var sea=fullMapCtx.createLinearGradient(0,0,w,h);sea.addColorStop(0,p.sea);sea.addColorStop(1,p.sea2);fullMapCtx.fillStyle=sea;fullMapCtx.fillRect(0,0,w,h);var minX=100*MAP_SCALE,maxX=9800*MAP_SCALE,minY=520*MAP_SCALE,maxY=5050*MAP_SCALE,pad=Math.max(18,Math.min(w,h)*.045),scale=Math.min((w-pad*2)/(maxX-minX),(h-pad*2)/(maxY-minY)),ox=(w-(maxX-minX)*scale)/2-minX*scale,oy=(h-(maxY-minY)*scale)/2-minY*scale;var fitScale=scale,fitOx=ox,fitOy=oy;fmPanX=Math.max(-w*.8,Math.min(w*.8,fmPanX));fmPanY=Math.max(-h*.8,Math.min(h*.8,fmPanY));scale=fitScale*fmZoom;ox=w/2-(w/2-fitOx)*fmZoom+fmPanX;oy=h/2-(h/2-fitOy)*fmZoom+fmPanY;var fmDot=Math.min(1+(fmZoom-1)*.4,2.1);fullMapTransform={scale:scale,ox:ox,oy:oy,fitScale:fitScale,fitOx:fitOx,fitOy:fitOy,w:w,h:h};var rd=REGIONS[mapViewRegion]||REGIONS.sg,viewCurrent=mapViewRegion===regionId;function mx(v){return ox+v*scale}function my(v){return oy+v*scale}function fmPos(s){if(mapViewRegion==='hk'&&HK_SCHEMATIC[s.name]){var hp=HK_SCHEMATIC[s.name];return{x:hp[0]*MAP_SCALE,y:hp[1]*MAP_SCALE}}return s}fullMapCtx.fillStyle=p.land;fullMapCtx.strokeStyle='rgba(255,255,255,.72)';fullMapCtx.lineWidth=2;rd.polys.forEach(function(poly){fullMapCtx.beginPath();poly.forEach(function(pt,i){var x=mx(pt[0]*MAP_SCALE),y=my(pt[1]*MAP_SCALE);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.closePath();fullMapCtx.fill();fullMapCtx.stroke()});fullMapCtx.beginPath();rd.extraWorld.forEach(function(pt,i){var x=mx(pt[0]),y=my(pt[1]);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.closePath();fullMapCtx.fill();fullMapCtx.stroke();fullMapCtx.save();fullMapCtx.globalAlpha=.45;fullMapCtx.lineCap='round';fullMapCtx.lineJoin='round';rd.roads.forEach(function(road){if(road.kind!=='expressway'&&road.kind!=='arterial')return;fullMapCtx.beginPath();road.points.forEach(function(pt,i){var x=mx(pt[0]*MAP_SCALE),y=my(pt[1]*MAP_SCALE);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.strokeStyle=p.road;fullMapCtx.lineWidth=road.kind==='expressway'?2:1;fullMapCtx.stroke()});fullMapCtx.restore();fullMapCtx.lineCap='round';fullMapCtx.lineJoin='round';rd.lines.forEach(function(line){var paths=line.paths||[line.stations.map(function(s,i){return i})];paths.forEach(function(path){fullMapCtx.beginPath();path.forEach(function(index,i){var s=line.stations[index],sp=fmPos(s),x=mx(sp.x),y=my(sp.y);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.strokeStyle='rgba(255,255,255,.94)';fullMapCtx.lineWidth=(isLightRail(line)?4.5:7)*fmDot;fullMapCtx.stroke();fullMapCtx.strokeStyle=line.color;fullMapCtx.lineWidth=(isLightRail(line)?2.4:4)*fmDot;fullMapCtx.stroke()});line.stations.forEach(function(s){var sp=fmPos(s),x=mx(sp.x),y=my(sp.y);fullMapCtx.fillStyle=s.closed?'#aeb5ae':'#fff';fullMapCtx.strokeStyle=s.closed?'#687068':line.color;fullMapCtx.lineWidth=1.7;fullMapCtx.beginPath();fullMapCtx.arc(x,y,(isLightRail(line)?2.5:3.2)*fmDot,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.stroke()})});var airport=mapViewRegion==='hk'?((rd.airports&&rd.airports[0])||{x:0,y:0}):geoToMap(1.41465,103.87144),ax=mx(airport.x),ay=my(airport.y),airportLabel=mapViewRegion==='hk'?'Hong Kong International Airport':'Seletar Airport';fullMapCtx.font='850 10px "Nunito Sans"';var airportLabelW=fullMapCtx.measureText(airportLabel).width;fullMapCtx.fillStyle='#f8f6ee';fullMapCtx.strokeStyle='#d26b36';fullMapCtx.lineWidth=2;fullMapCtx.beginPath();fullMapCtx.arc(ax,ay,4,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.stroke();fullMapCtx.fillStyle='rgba(8,28,31,.88)';fullMapCtx.beginPath();fullMapCtx.roundRect(ax+8,ay-10,airportLabelW+12,20,5);fullMapCtx.fill();fullMapCtx.fillStyle='#fff';fullMapCtx.textAlign='left';fullMapCtx.textBaseline='middle';fullMapCtx.fillText(airportLabel,ax+14,ay);fullMapCtx.fillStyle='#fff';fullMapCtx.strokeStyle='#102b2d';fullMapCtx.lineWidth=2;fullMapCtx.fillStyle='rgba(8,28,31,.82)';fullMapCtx.font='850 '+(w<500?8:10)+'px "Azeret Mono"';fullMapCtx.textAlign='center';rd.towns.forEach(function(t){fullMapCtx.fillText(t.name,mx(t.x),my(t.y-65))});var placeKindRank={Landmark:0,Mall:1,Market:2,Attraction:3},placeBoxes=[],placeList=rd.landmarks.filter(function(l){return l.label!==false&&placeKindRank[l.kind]!=null&&l.name!==airportLabel}).sort(function(a,b){return placeKindRank[a.kind]-placeKindRank[b.kind]});var areaCount={};placeList=placeList.filter(function(l){var bn=null,bd=Infinity;rd.towns.forEach(function(t){var dx=t.x-l.x,dy=t.y-l.y,d=dx*dx+dy*dy;if(d<bd){bd=d;bn=t.name}});if(bn==null)return true;var c=(areaCount[bn]||0)+1;areaCount[bn]=c;return c<=3});fullMapCtx.font='850 '+(w<500?8:10)+'px "Azeret Mono"';rd.towns.forEach(function(t){var tx=mx(t.x),ty=my(t.y-65),tw2=fullMapCtx.measureText(t.name).width;placeBoxes.push({l:tx-tw2/2-2,r:tx+tw2/2+2,t:ty-9,b:ty+3})});placeBoxes.push({l:ax+8,t:ay-10,r:ax+8+airportLabelW+12,b:ay+10});function fmLand(vx,vy){var polysAll=rd.extraWorld&&rd.extraWorld.length?rd.polys.concat([rd.extraWorld.map(function(pt){return[pt[0]/MAP_SCALE,pt[1]/MAP_SCALE]})]):rd.polys;for(var pi=0;pi<polysAll.length;pi++){var poly=polysAll[pi],ins=false;for(var ii=0,jj=poly.length-1;ii<poly.length;jj=ii++){var xi=poly[ii][0]*MAP_SCALE,yi=poly[ii][1]*MAP_SCALE,xj=poly[jj][0]*MAP_SCALE,yj=poly[jj][1]*MAP_SCALE;if(((yi>vy)!==(yj>vy))&&(vx<(xj-xi)*(vy-yi)/(yj-yi)+xi))ins=!ins}if(ins)return true}return false}fullMapCtx.font='850 '+(w<500?8:9)+'px "Nunito Sans"';placeList.forEach(function(l){var px=mx(l.x),py=my(l.y);if(px<-50||px>w+50||py<-24||py>h+24)return;var tw=fullMapCtx.measureText(l.name).width+10,th=15,centres=[[px,py+15],[px,py-15],[px+tw/2+9,py],[px-tw/2-9,py]];[30,50,75].forEach(function(rr){for(var ai=0;ai<8;ai++){var aa=ai/8*Math.PI*2;centres.push([px+Math.cos(aa)*rr,py+Math.sin(aa)*rr])}});var pick=null,fallback=null;for(var ci=0;ci<centres.length;ci++){var bx=centres[ci][0]-tw/2,by=centres[ci][1]-th/2;if(bx<2||bx+tw>w-2||by<2||by+th>h-2)continue;var hit=false;for(var bi=0;bi<placeBoxes.length;bi++){var ob=placeBoxes[bi];if(bx<ob.r&&bx+tw>ob.l&&by<ob.b&&by+th>ob.t){hit=true;break}}if(hit)continue;if(!fallback)fallback=[bx,by];if(fmLand((bx+tw/2-ox)/scale,(by+th/2-oy)/scale)){pick=[bx,by];break}}if(!pick)return;placeBoxes.push({l:pick[0],r:pick[0]+tw,t:pick[1],b:pick[1]+th});fullMapCtx.fillStyle='rgba(8,28,31,.85)';fullMapCtx.beginPath();fullMapCtx.roundRect(pick[0],pick[1],tw,th,4);fullMapCtx.fill();fullMapCtx.fillStyle='#fff';fullMapCtx.textAlign='center';fullMapCtx.textBaseline='middle';fullMapCtx.fillText(l.name,pick[0]+tw/2,pick[1]+8)});(viewCurrent?outbreaks:[]).forEach(function(ob){var zx=mx(ob.x),zy=my(ob.y),zr=Math.max(10,(ob.r||420)*scale);fullMapCtx.save();fullMapCtx.fillStyle='rgba(255,110,40,.22)';fullMapCtx.beginPath();fullMapCtx.arc(zx,zy,zr,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.strokeStyle='rgba(255,106,31,.5)';fullMapCtx.lineWidth=6;fullMapCtx.beginPath();fullMapCtx.arc(zx,zy,zr,0,Math.PI*2);fullMapCtx.stroke();fullMapCtx.strokeStyle='#ff6a1f';fullMapCtx.lineWidth=2.5;fullMapCtx.beginPath();fullMapCtx.arc(zx,zy,zr,0,Math.PI*2);fullMapCtx.stroke();fullMapCtx.fillStyle='#ff6a1f';fullMapCtx.strokeStyle='#fff';fullMapCtx.lineWidth=1.6;fullMapCtx.beginPath();fullMapCtx.arc(zx,zy,3.4,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.stroke();var st=nearestMrtStation(ob.x,ob.y),fullLabel='OUTBREAK · '+ob.name.toUpperCase()+(st?(' — ride to '+(st.geoName||st.name)+(regionId==='hk'?' MTR':' MRT')):'');fullMapCtx.font='850 '+(w<500?8:10)+'px "Nunito Sans"';var obw=fullMapCtx.measureText(fullLabel).width+14;fullMapCtx.fillStyle='rgba(64,18,4,.93)';fullMapCtx.beginPath();fullMapCtx.roundRect(zx-obw/2,zy-zr-25,obw,17,5);fullMapCtx.fill();fullMapCtx.strokeStyle='#ffb37a';fullMapCtx.lineWidth=1.2;fullMapCtx.stroke();fullMapCtx.fillStyle='#ffb37a';fullMapCtx.textAlign='center';fullMapCtx.textBaseline='middle';fullMapCtx.fillText(fullLabel,zx,zy-zr-16);fullMapCtx.restore()});syncMapItems();var legend=$('fullMapLegend');if(legend.dataset.view!==mapViewRegion||!legend.children.length){legend.dataset.view=mapViewRegion;legend.innerHTML='';rd.lines.forEach(function(line){var chip=document.createElement('span');chip.className='full-map-line';chip.style.setProperty('--line-color',line.color);chip.textContent=line.id;legend.appendChild(chip)});if(viewCurrent){var yc=document.createElement('span');yc.className='full-map-line fm-you-chip';yc.style.setProperty('--line-color','#e6007e');yc.textContent='YOU · you are here';legend.appendChild(yc)}}}
+function drawFullMap(){var rect=fullMapCanvas.getBoundingClientRect();if(!rect.width||!rect.height)return;var w=rect.width,h=rect.height,mapDpr=adaptiveDpr(w,h),p=palette();fullMapCanvas.width=Math.round(w*mapDpr);fullMapCanvas.height=Math.round(h*mapDpr);fullMapCtx.setTransform(mapDpr,0,0,mapDpr,0,0);fullMapCtx.imageSmoothingEnabled=true;fullMapCtx.imageSmoothingQuality='high';fullMapCtx.clearRect(0,0,w,h);var sea=fullMapCtx.createLinearGradient(0,0,w,h);sea.addColorStop(0,p.sea);sea.addColorStop(1,p.sea2);fullMapCtx.fillStyle=sea;fullMapCtx.fillRect(0,0,w,h);var minX=100*MAP_SCALE,maxX=9800*MAP_SCALE,minY=520*MAP_SCALE,maxY=5050*MAP_SCALE,pad=Math.max(18,Math.min(w,h)*.045),scale=Math.min((w-pad*2)/(maxX-minX),(h-pad*2)/(maxY-minY)),ox=(w-(maxX-minX)*scale)/2-minX*scale,oy=(h-(maxY-minY)*scale)/2-minY*scale;var fitScale=scale,fitOx=ox,fitOy=oy;fmPanX=Math.max(-w*.8,Math.min(w*.8,fmPanX));fmPanY=Math.max(-h*.8,Math.min(h*.8,fmPanY));scale=fitScale*fmZoom;ox=w/2-(w/2-fitOx)*fmZoom+fmPanX;oy=h/2-(h/2-fitOy)*fmZoom+fmPanY;var fmDot=Math.min(1+(fmZoom-1)*.4,2.1);fullMapTransform={scale:scale,ox:ox,oy:oy,fitScale:fitScale,fitOx:fitOx,fitOy:fitOy,w:w,h:h};var rd=REGIONS[mapViewRegion]||REGIONS.sg,viewCurrent=mapViewRegion===regionId;function mx(v){return ox+v*scale}function my(v){return oy+v*scale}function fmPos(s){if(mapViewRegion==='hk'&&HK_SCHEMATIC[s.name]){var hp=HK_SCHEMATIC[s.name];return{x:hp[0]*MAP_SCALE,y:hp[1]*MAP_SCALE}}return s}fullMapCtx.fillStyle=p.land;fullMapCtx.strokeStyle='rgba(255,255,255,.72)';fullMapCtx.lineWidth=2;rd.polys.forEach(function(poly){fullMapCtx.beginPath();poly.forEach(function(pt,i){var x=mx(pt[0]*MAP_SCALE),y=my(pt[1]*MAP_SCALE);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.closePath();fullMapCtx.fill();fullMapCtx.stroke()});fullMapCtx.beginPath();rd.extraWorld.forEach(function(pt,i){var x=mx(pt[0]),y=my(pt[1]);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.closePath();fullMapCtx.fill();fullMapCtx.stroke();fullMapCtx.save();fullMapCtx.globalAlpha=.45;fullMapCtx.lineCap='round';fullMapCtx.lineJoin='round';rd.roads.forEach(function(road){if(road.kind!=='expressway'&&road.kind!=='arterial')return;fullMapCtx.beginPath();road.points.forEach(function(pt,i){var x=mx(pt[0]*MAP_SCALE),y=my(pt[1]*MAP_SCALE);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.strokeStyle=p.road;fullMapCtx.lineWidth=road.kind==='expressway'?2:1;fullMapCtx.stroke()});fullMapCtx.restore();fullMapCtx.lineCap='round';fullMapCtx.lineJoin='round';rd.lines.forEach(function(line){var paths=line.paths||[line.stations.map(function(s,i){return i})];paths.forEach(function(path){fullMapCtx.beginPath();path.forEach(function(index,i){var s=line.stations[index],sp=fmPos(s),x=mx(sp.x),y=my(sp.y);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.strokeStyle='rgba(255,255,255,.94)';fullMapCtx.lineWidth=(isLightRail(line)?4.5:7)*fmDot;fullMapCtx.stroke();fullMapCtx.strokeStyle=line.color;fullMapCtx.lineWidth=(isLightRail(line)?2.4:4)*fmDot;fullMapCtx.stroke()});line.stations.forEach(function(s){var sp=fmPos(s),x=mx(sp.x),y=my(sp.y);fullMapCtx.fillStyle=s.closed?'#aeb5ae':'#fff';fullMapCtx.strokeStyle=s.closed?'#687068':line.color;fullMapCtx.lineWidth=1.7;fullMapCtx.beginPath();fullMapCtx.arc(x,y,(isLightRail(line)?2.5:3.2)*fmDot,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.stroke()})});var airport=mapViewRegion==='hk'?((rd.airports&&rd.airports[0])||{x:0,y:0}):geoToMap(1.41465,103.87144),ax=mx(airport.x),ay=my(airport.y),airportLabel=mapViewRegion==='hk'?'Hong Kong International Airport':'Seletar Airport';fullMapCtx.font='850 10px "Nunito Sans"';var airportLabelW=fullMapCtx.measureText(airportLabel).width;fullMapCtx.fillStyle='#f8f6ee';fullMapCtx.strokeStyle='#d26b36';fullMapCtx.lineWidth=2;fullMapCtx.beginPath();fullMapCtx.arc(ax,ay,4,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.stroke();fullMapCtx.fillStyle='rgba(8,28,31,.88)';fullMapCtx.beginPath();fullMapCtx.roundRect(ax+8,ay-10,airportLabelW+12,20,5);fullMapCtx.fill();fullMapCtx.fillStyle='#fff';fullMapCtx.textAlign='left';fullMapCtx.textBaseline='middle';fullMapCtx.fillText(airportLabel,ax+14,ay);
+if(mapViewRegion==='sg'&&typeof newyearActive==='function'&&newyearActive()){
+ var mbp=geoToMap(1.2848,103.8572),mbx2=mx(mbp.x),mby2=my(mbp.y);
+ var mbrx=Math.max(17,1650*scale),mbry=Math.max(12,1050*scale);
+ fullMapCtx.save();
+ fullMapCtx.strokeStyle='#ffd94d';fullMapCtx.lineWidth=2.4;fullMapCtx.setLineDash([7,5]);
+ fullMapCtx.shadowColor='#ffd94d';fullMapCtx.shadowBlur=8;
+ fullMapCtx.beginPath();fullMapCtx.ellipse(mbx2,mby2,mbrx,mbry,0,0,Math.PI*2);fullMapCtx.stroke();
+ fullMapCtx.strokeStyle='#b388ff';fullMapCtx.lineWidth=1.6;fullMapCtx.setLineDash([3,4]);
+ fullMapCtx.beginPath();fullMapCtx.ellipse(mbx2,mby2,mbrx*1.14,mbry*1.18,0,0,Math.PI*2);fullMapCtx.stroke();
+ fullMapCtx.setLineDash([]);fullMapCtx.shadowBlur=0;
+ var mbLabel='🎆 MARINA BAY / CBD · 2027 LIGHTS';
+ fullMapCtx.font='900 '+(w<500?9:11)+'px "Nunito Sans",sans-serif';
+ var mbw=fullMapCtx.measureText(mbLabel).width+18;
+ fullMapCtx.fillStyle='rgba(43,16,84,.95)';fullMapCtx.strokeStyle='#ffd94d';fullMapCtx.lineWidth=2;
+ fullMapCtx.beginPath();fullMapCtx.roundRect(mbx2-mbw/2,mby2-mbry-30,mbw,24,12);fullMapCtx.fill();fullMapCtx.stroke();
+ fullMapCtx.fillStyle='#fff';fullMapCtx.textAlign='center';fullMapCtx.textBaseline='middle';
+ fullMapCtx.fillText(mbLabel,mbx2,mby2-mbry-17);
+ fullMapCtx.restore();
+}fullMapCtx.fillStyle='#fff';fullMapCtx.strokeStyle='#102b2d';fullMapCtx.lineWidth=2;fullMapCtx.fillStyle='rgba(8,28,31,.82)';fullMapCtx.font='850 '+(w<500?8:10)+'px "Azeret Mono"';fullMapCtx.textAlign='center';rd.towns.forEach(function(t){fullMapCtx.fillText(t.name,mx(t.x),my(t.y-65))});var placeKindRank={Landmark:0,Mall:1,Market:2,Attraction:3},placeBoxes=[],placeList=rd.landmarks.filter(function(l){return l.label!==false&&placeKindRank[l.kind]!=null&&l.name!==airportLabel}).sort(function(a,b){return placeKindRank[a.kind]-placeKindRank[b.kind]});var areaCount={};placeList=placeList.filter(function(l){var bn=null,bd=Infinity;rd.towns.forEach(function(t){var dx=t.x-l.x,dy=t.y-l.y,d=dx*dx+dy*dy;if(d<bd){bd=d;bn=t.name}});if(bn==null)return true;var c=(areaCount[bn]||0)+1;areaCount[bn]=c;return c<=3});fullMapCtx.font='850 '+(w<500?8:10)+'px "Azeret Mono"';rd.towns.forEach(function(t){var tx=mx(t.x),ty=my(t.y-65),tw2=fullMapCtx.measureText(t.name).width;placeBoxes.push({l:tx-tw2/2-2,r:tx+tw2/2+2,t:ty-9,b:ty+3})});placeBoxes.push({l:ax+8,t:ay-10,r:ax+8+airportLabelW+12,b:ay+10});function fmLand(vx,vy){var polysAll=rd.extraWorld&&rd.extraWorld.length?rd.polys.concat([rd.extraWorld.map(function(pt){return[pt[0]/MAP_SCALE,pt[1]/MAP_SCALE]})]):rd.polys;for(var pi=0;pi<polysAll.length;pi++){var poly=polysAll[pi],ins=false;for(var ii=0,jj=poly.length-1;ii<poly.length;jj=ii++){var xi=poly[ii][0]*MAP_SCALE,yi=poly[ii][1]*MAP_SCALE,xj=poly[jj][0]*MAP_SCALE,yj=poly[jj][1]*MAP_SCALE;if(((yi>vy)!==(yj>vy))&&(vx<(xj-xi)*(vy-yi)/(yj-yi)+xi))ins=!ins}if(ins)return true}return false}fullMapCtx.font='850 '+(w<500?8:9)+'px "Nunito Sans"';placeList.forEach(function(l){var px=mx(l.x),py=my(l.y);if(px<-50||px>w+50||py<-24||py>h+24)return;var tw=fullMapCtx.measureText(l.name).width+10,th=15,centres=[[px,py+15],[px,py-15],[px+tw/2+9,py],[px-tw/2-9,py]];[30,50,75].forEach(function(rr){for(var ai=0;ai<8;ai++){var aa=ai/8*Math.PI*2;centres.push([px+Math.cos(aa)*rr,py+Math.sin(aa)*rr])}});var pick=null,fallback=null;for(var ci=0;ci<centres.length;ci++){var bx=centres[ci][0]-tw/2,by=centres[ci][1]-th/2;if(bx<2||bx+tw>w-2||by<2||by+th>h-2)continue;var hit=false;for(var bi=0;bi<placeBoxes.length;bi++){var ob=placeBoxes[bi];if(bx<ob.r&&bx+tw>ob.l&&by<ob.b&&by+th>ob.t){hit=true;break}}if(hit)continue;if(!fallback)fallback=[bx,by];if(fmLand((bx+tw/2-ox)/scale,(by+th/2-oy)/scale)){pick=[bx,by];break}}if(!pick)return;placeBoxes.push({l:pick[0],r:pick[0]+tw,t:pick[1],b:pick[1]+th});fullMapCtx.fillStyle='rgba(8,28,31,.85)';fullMapCtx.beginPath();fullMapCtx.roundRect(pick[0],pick[1],tw,th,4);fullMapCtx.fill();fullMapCtx.fillStyle='#fff';fullMapCtx.textAlign='center';fullMapCtx.textBaseline='middle';fullMapCtx.fillText(l.name,pick[0]+tw/2,pick[1]+8)});(viewCurrent?outbreaks:[]).forEach(function(ob){var zx=mx(ob.x),zy=my(ob.y),zr=Math.max(10,(ob.r||420)*scale);fullMapCtx.save();fullMapCtx.fillStyle='rgba(255,110,40,.22)';fullMapCtx.beginPath();fullMapCtx.arc(zx,zy,zr,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.strokeStyle='rgba(255,106,31,.5)';fullMapCtx.lineWidth=6;fullMapCtx.beginPath();fullMapCtx.arc(zx,zy,zr,0,Math.PI*2);fullMapCtx.stroke();fullMapCtx.strokeStyle='#ff6a1f';fullMapCtx.lineWidth=2.5;fullMapCtx.beginPath();fullMapCtx.arc(zx,zy,zr,0,Math.PI*2);fullMapCtx.stroke();fullMapCtx.fillStyle='#ff6a1f';fullMapCtx.strokeStyle='#fff';fullMapCtx.lineWidth=1.6;fullMapCtx.beginPath();fullMapCtx.arc(zx,zy,3.4,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.stroke();var st=nearestMrtStation(ob.x,ob.y),fullLabel='OUTBREAK · '+ob.name.toUpperCase()+(st?(' — ride to '+(st.geoName||st.name)+(regionId==='hk'?' MTR':' MRT')):'');fullMapCtx.font='850 '+(w<500?8:10)+'px "Nunito Sans"';var obw=fullMapCtx.measureText(fullLabel).width+14;fullMapCtx.fillStyle='rgba(64,18,4,.93)';fullMapCtx.beginPath();fullMapCtx.roundRect(zx-obw/2,zy-zr-25,obw,17,5);fullMapCtx.fill();fullMapCtx.strokeStyle='#ffb37a';fullMapCtx.lineWidth=1.2;fullMapCtx.stroke();fullMapCtx.fillStyle='#ffb37a';fullMapCtx.textAlign='center';fullMapCtx.textBaseline='middle';fullMapCtx.fillText(fullLabel,zx,zy-zr-16);fullMapCtx.restore()});syncMapItems();var legend=$('fullMapLegend');if(legend.dataset.view!==mapViewRegion||!legend.children.length){legend.dataset.view=mapViewRegion;legend.innerHTML='';rd.lines.forEach(function(line){var chip=document.createElement('span');chip.className='full-map-line';chip.style.setProperty('--line-color',line.color);chip.textContent=line.id;legend.appendChild(chip)});if(viewCurrent){var yc=document.createElement('span');yc.className='full-map-line fm-you-chip';yc.style.setProperty('--line-color','#e6007e');yc.textContent='YOU · you are here';legend.appendChild(yc)}}}
 $('closeFullMap').onclick=closeFullMap;$('miniMapButton').onclick=function(){if(running&&!currentBattle)openFullMap()};fullMapCanvas.addEventListener('pointerup',function(e){if(fmDragMoved){fmDragMoved=false;return}if(!fullMapTransform)return;var r=fullMapCanvas.getBoundingClientRect(),x=(e.clientX-r.left-fullMapTransform.ox)/fullMapTransform.scale,y=(e.clientY-r.top-fullMapTransform.oy)/fullMapTransform.scale,best=null,bestD=28/fullMapTransform.scale;(REGIONS[mapViewRegion]?REGIONS[mapViewRegion].lines:mrtLines).forEach(function(line){line.stations.forEach(function(s){var sp=(mapViewRegion==='hk'&&HK_SCHEMATIC[s.name])?{x:HK_SCHEMATIC[s.name][0]*MAP_SCALE,y:HK_SCHEMATIC[s.name][1]*MAP_SCALE}:s,d=Math.hypot(sp.x-x,sp.y-y);if(d<bestD){best={station:s,line:line};bestD=d}})});$('fullMapStation').textContent=best?((best.station.geoName||best.station.name)+' · '+best.line.id+' '+best.line.name+(mapViewRegion===regionId?(raidNoteFor(best.station)+outbreakNoteFor(best.station)):'')):'Tap closer to a station dot'});function fmZoomAt(f,cx,cy){var t=fullMapTransform;if(!t)return;var nz=Math.max(1,Math.min(6,fmZoom*f));if(nz===fmZoom){drawFullMap();return}var wx=(cx-t.ox)/t.scale,wy=(cy-t.oy)/t.scale,ns=t.fitScale*nz;fmZoom=nz;fmPanX=(cx-wx*ns)-(t.w/2-(t.w/2-t.fitOx)*nz);fmPanY=(cy-wy*ns)-(t.h/2-(t.h/2-t.fitOy)*nz);if(nz===1){fmPanX=0;fmPanY=0}drawFullMap()}
 var fmPointers=new Map(),fmPinchD=0,fmLastPt=null;
 fullMapCanvas.addEventListener('wheel',function(e){e.preventDefault();var r=fullMapCanvas.getBoundingClientRect();fmZoomAt(e.deltaY<0?1.18:1/1.18,e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -3372,7 +3394,7 @@ function drawMiniMap(p){var b=miniMapBounds(),w=b.w,h=b.h,x=b.x,y=b.y;
   g.globalAlpha=.94;g.fillStyle=ny?'rgba(27,7,56,.9)':'rgba(11,30,31,.78)';
   g.beginPath();g.roundRect(0,0,w,h,10);g.fill();
   g.save();g.beginPath();g.roundRect(4,4,w-8,h-8,7);g.clip();
-  g.fillStyle=ny?'#e9e2ff':xmas?'#e9f3f9':p.land;
+  g.fillStyle=ny?'#c9bfe6':xmas?'#e9f3f9':p.land;
   landPolysPre.forEach(function(poly){g.beginPath();poly.forEach(function(pt,i){var px=pt[0]*MAP_SCALE/WORLD_W*w,py=pt[1]*MAP_SCALE/WORLD_H*h;i?g.lineTo(px,py):g.moveTo(px,py)});g.closePath();g.fill()});
   g.fillStyle='#83a76f';g.beginPath();
   sentosaOutline.forEach(function(pt,i){var px=pt[0]/WORLD_W*w,py=pt[1]/WORLD_H*h;i?g.lineTo(px,py):g.moveTo(px,py)});
@@ -3391,6 +3413,17 @@ function drawMiniMap(p){var b=miniMapBounds(),w=b.w,h=b.h,x=b.x,y=b.y;
  ctx.strokeStyle='rgba(255,255,255,.62)';ctx.lineWidth=1;
  ctx.strokeRect(x+cameraX/WORLD_W*w,y+cameraY/WORLD_H*h,viewW/CAMERA_ZOOM/WORLD_W*w,viewH/CAMERA_ZOOM/WORLD_H*h);
  outbreaks.forEach(function(ob){var oxp=x+ob.x/WORLD_W*w,oyp=y+ob.y/WORLD_H*h,opr=3.4+1.2*Math.sin(performance.now()*.006);ctx.fillStyle='rgba(255,106,31,.38)';ctx.beginPath();ctx.arc(oxp,oyp,opr+3.2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff7a2a';ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(oxp,oyp,Math.max(2.4,opr),0,Math.PI*2);ctx.fill();ctx.stroke()});
+ if(ny&&regionId==='sg'){
+  /* Marina Bay / CBD highlight: dashed ring + 🎆 so it is not colour alone */
+  var mb=geoToMap(1.2848,103.8572),mbx=x+mb.x/WORLD_W*w,mby=y+mb.y/WORLD_H*h;
+  var pulse=6.5+Math.sin(performance.now()*.005)*1.8;
+  ctx.strokeStyle='#ffd94d';ctx.lineWidth=1.8;ctx.setLineDash([3.4,2.6]);
+  ctx.beginPath();ctx.arc(mbx,mby,pulse+3.4,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#b388ff';ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.arc(mbx,mby,pulse,0,Math.PI*2);ctx.stroke();
+  ctx.font='10px "Nunito Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('🎆',mbx,mby);
+ }
  ctx.restore();
  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+player.x/WORLD_W*w,y+player.y/WORLD_H*h,4,0,Math.PI*2);ctx.fill();
  ctx.restore()}
@@ -8121,7 +8154,7 @@ function sceneThemeFor(x,y){
  if(regionId==='hk')return'hk';
  return'city';
 }
-function setBattleScene(w){var stage=document.querySelector('.battle-stage');if(!stage||!w)return;var st=nearestMrtStation(w.x,w.y),lm=nearestLandmarkOf(w.x,w.y);var place=lm?lm.name:(st?st.name+' MRT':district());scenePlaceName=place;var theme=sceneThemeFor(w.x,w.y);stage.dataset.theme=theme;stage.classList.toggle('snowy',xmasActive()||(typeof newyearActive==='function'&&newyearActive()));var label=$('sceneLabel');if(label)label.textContent='Near '+place+(st?' · '+st.name+' '+(st.line||'')+' MRT':'');stage.classList.remove('cine');void stage.offsetWidth;stage.classList.add('cine');setTimeout(function(){stage.classList.remove('cine')},1950);var ws=$('wildSprite'),as=$('allySprite');if(ws)ws.classList.add('pk-idle');if(as)as.classList.add('pk-idle');typeInto($('battleMessage'),(w.preemptive?'Sneak attack! It starts rattled! ':'')+'A wild '+(isShinyAlpha(w)?'SHINY ALPHA!! ':(w.alpha?'ALPHA ':'')+(w.shiny?'shiny ':''))+wildDisplayName(w)+' appeared!')}
+function setBattleScene(w){var stage=document.querySelector('.battle-stage');if(!stage||!w)return;var st=nearestMrtStation(w.x,w.y),lm=nearestLandmarkOf(w.x,w.y);var place=lm?lm.name:(st?st.name+' MRT':district());scenePlaceName=place;var theme=sceneThemeFor(w.x,w.y);stage.dataset.theme=theme;stage.classList.toggle('snowy',xmasActive()); /* snowy battle floor is Christmas-only, not New Year */var label=$('sceneLabel');if(label)label.textContent='Near '+place+(st?' · '+st.name+' '+(st.line||'')+' MRT':'');stage.classList.remove('cine');void stage.offsetWidth;stage.classList.add('cine');setTimeout(function(){stage.classList.remove('cine')},1950);var ws=$('wildSprite'),as=$('allySprite');if(ws)ws.classList.add('pk-idle');if(as)as.classList.add('pk-idle');typeInto($('battleMessage'),(w.preemptive?'Sneak attack! It starts rattled! ':'')+'A wild '+(isShinyAlpha(w)?'SHINY ALPHA!! ':(w.alpha?'ALPHA ':'')+(w.shiny?'shiny ':''))+wildDisplayName(w)+' appeared!')}
 function showCatchCelebration(w,ballType,isNew,entry){var box=$('catchCelebration');if(!box)return;applyEntrySprite($('ccSprite'),w);var sa=isShinyAlpha(w),ivs=(entry&&entry.ivs)||w.ivs,stars=ivs?ivStars(ivs):0;$('ccTitle').textContent=sa?'SHINY ALPHA caught!!':w.shiny?'Shiny caught!':w.alpha?'Alpha caught!':'Gotcha!';$('ccName').textContent=rarePrefix(w)+w.name+' · CP '+((entry&&entry.cp)||w.cp||'');var cs=$('ccStars');if(cs){cs.textContent=stars>=3?('★'.repeat(stars)+(stars===4?' PERFECT':'')):'';cs.classList.toggle('hidden',stars<3)}var card=box.querySelector('.cc-card');if(card)card.classList.toggle('shiny-alpha-card',sa);$('ccNew').classList.toggle('hidden',!isNew);$('ccMeta').textContent='Caught near '+scenePlaceName+' with a '+ballDefs[ballType].name+'. +10 '+familyCandyName(w.dex)+(ivs?' · IVs '+ivs.attack+'/'+ivs.defense+'/'+ivs.hp:'');box.classList.remove('show');void box.offsetWidth;box.classList.add('show')}
 function playHundoFx(entry){var fx=$('hundoFx');if(!fx||!entry)return;applyEntrySprite($('hundoSprite'),entry);$('hundoName').textContent=rarePrefix(entry)+displayEntryName(entry)+' · CP '+entryCP(entry);var conf=$('hundoConfetti');conf.innerHTML='';var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!reduced){var colors=['#ffd94d','#56b4e9','#009e73','#e69f00','#cc79a7','#ffffff','#0072b2'];for(var i=0;i<42;i++){var pc=document.createElement('i');var ang=Math.random()*Math.PI*2,dist=120+Math.random()*320;pc.style.background=colors[i%colors.length];pc.style.setProperty('--x',Math.round(Math.cos(ang)*dist)+'px');pc.style.setProperty('--y',Math.round(Math.sin(ang)*dist*.72+140)+'px');pc.style.setProperty('--r',Math.round(Math.random()*720-360)+'deg');pc.style.animationDelay=(1.45+Math.random()*.25)+'s';if(i%3===0)pc.style.borderRadius='50%';conf.appendChild(pc)}}fx.classList.remove('show');void fx.offsetWidth;fx.classList.add('show');[784,988,1175,1568].forEach(function(f,i){sfxTone(f,.32,'triangle',.05,.25+i*.3)});sfxTone(2093,.6,'sine',.045,1.5);sfxSparkle();clearTimeout(playHundoFx._t);playHundoFx._t=setTimeout(function(){fx.classList.remove('show')},reduced?2600:3600);fx.onclick=function(){fx.classList.remove('show');clearTimeout(playHundoFx._t)}}
 /* ===== Evolution cinematic ===== */
@@ -8419,8 +8452,10 @@ function setChristmasPreview(on,wave){
 }
 /* ===== 🎆 NEW YEAR EVENT 2027 — special map + special background =====
    Dec 31 2026 – Jan 4 2027: the whole map turns into countdown night.
-   Deep purple sea, snowy lavender land, 2027 snowmen and 2027 signs
-   everywhere, fireworks and confetti in the sky, purple 2027 minimap,
+   Deep purple sea, toned-down purple land (less colour, roads clear),
+   2027 signs, party balloons and bunting everywhere, fireworks and
+   confetti in the sky, purple 2027 minimap — NO snow, NO snowmen, NO
+   Christmas decorations (Hayden, Dec 31: "why is there snowman!!!").
    and a purple fireworks battle/catch background with a giant 2027.
    Preview anytime with ?newyear=1 (off again with ?newyear=0), or the
    button in the New Year event popup. */
@@ -8441,7 +8476,7 @@ function setNewYearPreview(on){
   else localStorage.removeItem('souls-newyear-preview');
  }catch(ignored){}
  if(running&&!currentBattle&&typeof regenerateWorldSpawns==='function')regenerateWorldSpawns(true,{compact:true,preserveNear:true,title:on?'🎆 New Year 2027 preview…':'Refreshing wild Pokémon…'}).catch(function(){});
- toast(on?'🎆 New Year 2027 preview ON — purple countdown map, 2027 snowmen, costumes & firework shows!':'New Year preview off — back to normal.');
+ toast(on?'🎆 New Year 2027 preview ON — purple countdown map, 2027 signs, balloons & bunting, costumes & firework shows!':'New Year preview off — back to normal.');
 }
 /* Event Pokémon: boosted stats (higher level, +4 IVs, CP/HP ×1.25, damage ×1.2),
    shiny 1/30, but 40% harder to catch in the wild — use New Year Balls (×12 vs event/costume Pokémon, ×10 vs the rest). */
@@ -8773,49 +8808,199 @@ function startNewYearFirework(w){
  if(Math.abs(w.x-player.x)>viewW/CAMERA_ZOOM*.62||Math.abs(w.y-player.y)>viewH/CAMERA_ZOOM*.62)return false;
  w.nyPending=true;
  w.pauseUntil=performance.now()+9000;w.calmUntil=performance.now()+9000;w.state='roam';
- nyFirework={w:w,t0:performance.now(),type:w.costume,x:w.x,y:w.y-196,revealed:false};
- sfxTone(880,.3,'sine',.025,0,660);
+ nyFirework={w:w,t0:performance.now(),type:w.costume,x:w.x,y:w.y-238,revealed:false};
+ sfxTone(880,.3,'sine',.03,0,660);sfxTone(1318,.22,'sine',.026,.55);sfxTone(1760,.22,'sine',.024,1.15);sfxTone(2093,.3,'sine',.028,1.75);sfxTone(2637,.42,'sine',.03,2.35);
  return true;
 }
 function nyFwDots(cx,cy,r,n,rot,color,size,alpha){
- ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=8;
+ size*=1.45;
+ ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=16;
  ctx.beginPath();
  for(var i=0;i<n;i++){var a=rot+i/n*Math.PI*2,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;
   ctx.moveTo(px+size,py);ctx.arc(px,py,size,0,Math.PI*2)}
  ctx.fill();ctx.restore();
 }
 function nyFwRing(cx,cy,r,color,width,alpha){
- ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;
- ctx.shadowColor=color;ctx.shadowBlur=10;
+ ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width*1.4;
+ ctx.shadowColor=color;ctx.shadowBlur=18;
  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.restore();
 }
 function nyFwPoly(points,color,alpha,fill){
- ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor=color;ctx.shadowBlur=10;
+ ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor=color;ctx.shadowBlur=18;
  ctx.beginPath();
  points.forEach(function(pt,i){if(i===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1])});
  ctx.closePath();
  if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=4;ctx.lineJoin='round';ctx.stroke()}
  ctx.restore();
 }
+var NY_FW_COLORS={'party-pichu':['#ffd94d','#e23b2e','#ffffff'],'tophat-noctowl':['#ffb347','#f7ecc8','#b388ff'],'hat2027-blacephalon':['#b388ff','#ff8ac2','#57c8e8'],'tophat-hoothoot':['#ffd94d','#ff8a5c','#ffffff'],'kimono-pikachu':['#ffb7d5','#ff8ac2','#ffd94d'],'festival-pikachu':['#2ecc71','#f07f13','#ffd94d'],'lucario-hat-pikachu':['#57c8e8','#bfe9ff','#2b6cb0'],'rayquaza-hat-pikachu':['#2ecc71','#ffd94d','#a7f3c9'],'greninja-hat-pikachu':['#3f9be0','#9fdcff','#ffffff'],'snorlax-pikachu':['#3d9aa0','#bfe9ff','#f7ecc8'],'train-falinks':['#ffd94d','#e23b2e','#ffffff'],'entei-hat-pikachu':['#f07f13','#e23b2e','#ffd94d']};
+function nyFwBurst(cx,cy,r,color,alpha,rot){
+ /* One big bright radial burst: glowing spokes + spark dots + white core.
+    Cheap enough for phones: two paths, no per-spark state. */
+ if(alpha<=.02||r<=2)return;
+ ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=3.4;ctx.lineCap='round';
+ ctx.shadowColor=color;ctx.shadowBlur=16;
+ ctx.beginPath();
+ for(var i=0;i<16;i++){
+  var a=rot+i/16*Math.PI*2;
+  ctx.moveTo(cx+Math.cos(a)*r*.42,cy+Math.sin(a)*r*.42);
+  ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+ }
+ ctx.stroke();
+ ctx.fillStyle='#ffffff';ctx.shadowBlur=20;
+ ctx.beginPath();ctx.arc(cx,cy,Math.max(3,r*.09),0,Math.PI*2);ctx.fill();
+ ctx.restore();
+ nyFwDots(cx,cy,r*1.04,16,rot+.2,color,2.6,alpha);
+}
+/* Firework varieties (Hayden, Dec 31): not just circles — rings, stars,
+   hearts, spirals, willow trails, palm bursts and glowing 2027 numbers. */
+function nyFwShape(kind,cx,cy,r,color,alpha,rot,t){
+ if(alpha<=.02||r<=3)return;
+ ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.fillStyle=color;
+ ctx.lineWidth=3.2;ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.shadowColor=color;ctx.shadowBlur=15;
+ var i,a;
+ if(kind==='ring'){
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,r*.62,0,Math.PI*2);ctx.stroke();
+ }else if(kind==='star'){
+  ctx.beginPath();
+  for(i=0;i<10;i++){a=rot-Math.PI/2+i/10*Math.PI*2;var rr=i%2?r*.45:r;
+   if(i===0)ctx.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);else ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}
+  ctx.closePath();ctx.stroke();
+ }else if(kind==='heart'){
+  ctx.beginPath();
+  for(i=0;i<=28;i++){a=i/28*Math.PI*2;
+   var hx=16*Math.pow(Math.sin(a),3),hy=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);
+   var px=cx+hx/17*r,py=cy-hy/17*r;
+   if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}
+  ctx.closePath();ctx.stroke();
+ }else if(kind==='spiral'){
+  ctx.beginPath();
+  for(i=0;i<=40;i++){var k=i/40;a=rot+k*Math.PI*4.4;
+   var sx=cx+Math.cos(a)*r*k,sy=cy+Math.sin(a)*r*k;
+   if(i===0)ctx.moveTo(sx,sy);else ctx.lineTo(sx,sy)}
+  ctx.stroke();
+ }else if(kind==='willow'){
+  for(i=0;i<14;i++){a=i/14*Math.PI*2+rot;
+   var ex=cx+Math.cos(a)*r,ey=cy+Math.sin(a)*r*.62;
+   ctx.beginPath();ctx.moveTo(cx,cy);
+   ctx.quadraticCurveTo(cx+Math.cos(a)*r*.72,cy+Math.sin(a)*r*.72-r*.22,ex,ey+r*(.42+.3*Math.min(1,t||0)));
+   ctx.stroke()}
+ }else if(kind==='palm'){
+  for(i=0;i<9;i++){a=-Math.PI/2+(i-4)*.34+rot*.2;
+   var tx=cx+Math.cos(a)*r*1.05,ty=cy+Math.sin(a)*r*1.05;
+   ctx.beginPath();ctx.moveTo(cx,cy+r*.55);
+   ctx.quadraticCurveTo(cx+Math.cos(a)*r*.5,cy+Math.sin(a)*r*.85,tx,ty+r*.34);
+   ctx.stroke();
+   ctx.beginPath();ctx.arc(tx,ty+r*.34,3,0,Math.PI*2);ctx.fill()}
+ }else if(kind==='2027'){
+  ctx.font='900 '+Math.round(r*.92)+'px "Nunito Sans",sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.lineWidth=Math.max(2,r*.07);ctx.strokeStyle='rgba(255,255,255,.9)';
+  ctx.strokeText('2027',cx,cy);ctx.fillText('2027',cx,cy);
+ }else{
+  nyFwBurst(cx,cy,r,color,alpha,rot);
+ }
+ ctx.restore();
+}
+var NY_FW_KINDS=['ring','star','heart','spiral','willow','palm','2027','burst'];
+/* Drone light shows (Hayden, Dec 31): hundreds of tiny drones fly in and
+   form the actual Pokémon / ball shape in the sky, sampled from the real
+   sprite pixels and colours. Fireworks stay as the accent around them. */
+var nyDroneCache={};
+function nyDronePoints(key,img,sx,sy,sw,sh){
+ if(nyDroneCache[key])return nyDroneCache[key];
+ if(!img||!(img.naturalWidth||img.width))return null;
+ var N=30,c=document.createElement('canvas');c.width=c.height=N;
+ var g=c.getContext('2d',{willReadFrequently:true}),d;
+ try{g.drawImage(img,sx,sy,sw,sh,0,0,N,N);d=g.getImageData(0,0,N,N).data}catch(err){return null}
+ var pts=[];
+ for(var yy=0;yy<N;yy++)for(var xx=0;xx<N;xx++){
+  var idx=(yy*N+xx)*4;
+  if(d[idx+3]>110){
+   var r=Math.min(255,Math.round(d[idx]*.62+255*.38)),
+       gg=Math.min(255,Math.round(d[idx+1]*.62+255*.38)),
+       b=Math.min(255,Math.round(d[idx+2]*.62+255*.38));
+   pts.push({x:xx/(N-1)-.5,y:yy/(N-1)-.5,c:'rgb('+r+','+gg+','+b+')'});
+  }
+ }
+ if(pts.length>540){var thin=[];for(var ti=0;ti<pts.length;ti+=2)thin.push(pts[ti]);pts=thin}
+ if(pts.length)nyDroneCache[key]=pts;
+ return pts.length?pts:null;
+}
+function nyPokemonDronePoints(w){
+ if(!w||!w.dex)return null;
+ if(w.shiny){
+  var hd=(typeof shinyHdReady==='function')?shinyHdReady(w.dex):null;
+  if(hd)return nyDronePoints('pk'+w.dex+'s',hd.img,hd.info.col*256,hd.info.row*256,256,256);
+  if(typeof ensureShinyAtlas==='function')ensureShinyAtlas();
+  var sp=spritePos(w.dex);
+  return nyDronePoints('pk'+w.dex+'s',shinyAtlas,sp.col*shinyAtlasCell,sp.row*shinyAtlasCell,shinyAtlasCell,shinyAtlasCell);
+ }
+ var p=spritePos(w.dex);
+ return nyDronePoints('pk'+w.dex+'n',atlas,p.col*atlasCell,p.row*atlasCell,atlasCell,atlasCell);
+}
+function nyBallDronePoints(type){
+ var img=ensureBallImage(type);
+ if(!img)return null;
+ var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+ return nyDronePoints('ball-'+type,img,0,0,iw,ih);
+}
+function drawNyDrones(pts,cx,cy,size,formK,alpha,now){
+ if(!pts||alpha<=.02)return;
+ var ease=1-Math.pow(1-Math.max(0,Math.min(1,formK)),3);
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(var i=0;i<pts.length;i++){
+  var pt=pts[i],a=i*2.39996;
+  var sx=cx+Math.cos(a)*size*.95,sy=cy+Math.sin(a)*size*.95-size*.25;
+  var tx=cx+pt.x*size,ty=cy+pt.y*size+Math.sin(now*2.2+i*.7)*1.6;
+  var px=sx+(tx-sx)*ease,py=sy+(ty-sy)*ease;
+  ctx.globalAlpha=alpha*(.72+.28*Math.sin(now*3.4+i*1.31));
+  ctx.fillStyle=pt.c;
+  ctx.fillRect(px-2.3,py-2.3,4.6,4.6);
+ }
+ ctx.globalAlpha=alpha*.85;ctx.fillStyle='#ffffff';
+ for(var j=0;j<pts.length;j+=7){
+  var q=pts[j],qa=j*2.39996;
+  var qx=cx+Math.cos(qa)*size*.95,qy=cy+Math.sin(qa)*size*.95-size*.25;
+  var qtx=cx+q.x*size,qty=cy+q.y*size+Math.sin(now*2.2+j*.7)*1.6;
+  ctx.fillRect(qx+(qtx-qx)*ease-1.1,qy+(qty-qy)*ease-1.1,2.2,2.2);
+ }
+ ctx.restore();
+}
 function drawNewYearFirework(){
  if(!nyFirework)return;
  var f=nyFirework,now=performance.now(),e=(now-f.t0)/1000;
- if(e>2.45){if(!f.revealed)revealNewYearPokemon(f);nyFirework=null;return}
+ if(e>3.5){if(!f.revealed)revealNewYearPokemon(f);nyFirework=null;return}
  var w=f.w;
+ var cols=NY_FW_COLORS[f.type]||['#ffd94d','#ff8ac2','#57c8e8'];
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  if(e<.55){
-  /* rocket rises from the spawn point into the sky */
-  var k=e/.55,rx=w.x,ry=w.y-14-(f.y-(w.y-14))*0+(f.y-(w.y-14))*k*k;
-  ry=(w.y-14)+(f.y-(w.y-14))*k*k;
-  ctx.strokeStyle='rgba(255,217,77,.85)';ctx.lineWidth=3;ctx.shadowColor='#ffd94d';ctx.shadowBlur=9;
-  ctx.beginPath();ctx.moveTo(rx,ry+34);ctx.lineTo(rx,ry);ctx.stroke();
-  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(rx,ry,4.4,0,Math.PI*2);ctx.fill();
-  nyFwDots(rx,ry+18,10+k*16,8,k*3,'#ff8ac2',2.2,.8);
+  /* Three rockets fan up from the spawn point into the sky */
+  var k=e/.55;
+  for(var rk=-1;rk<=1;rk++){
+   var rx=w.x+rk*54*k,ry=(w.y-14)+(f.y-(w.y-14))*k*k+Math.abs(rk)*26*k;
+   ctx.strokeStyle=rk===0?'rgba(255,217,77,.95)':'rgba(255,138,194,.9)';ctx.lineWidth=4;ctx.shadowColor='#ffd94d';ctx.shadowBlur=14;
+   ctx.beginPath();ctx.moveTo(rx-rk*10,ry+44);ctx.lineTo(rx,ry);ctx.stroke();
+   ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(rx,ry,5.6,0,Math.PI*2);ctx.fill();
+   nyFwDots(rx,ry+20,12+k*20,8,k*3+rk,cols[Math.abs(rk)%cols.length],2.4,.9);
+  }
  }else{
-  var t=Math.min(1,(e-.55)/1.35);
-  var R=26+86*Math.min(1,t*1.7);
-  var alpha=Math.max(0,1-t)*.98;
+  /* SUPER BIG themed show (Hayden, Dec 31): sky-filling main burst,
+     side bursts, then a finale arc it spawns out of. Additive glow so
+     it is bright and impossible to miss, still only a few paths. */
+  ctx.globalCompositeOperation='lighter';
+  var t=Math.min(1,(e-.55)/1.8);
+  var R=36+162*Math.min(1,t*1.55);
+  var alpha=Math.max(0,Math.min(1,(3.45-e)/.95))*.98*Math.min(1,(e-.55)/.1);
   var cx=f.x,cy=f.y;
+  /* white flash core as the main burst opens */
+  if(e<.95)nyFwDots(cx,cy,10+(e-.55)*150,10,e*2,'#ffffff',4.5,Math.max(0,.95-(e-.55)*2.2));
+  /* side bursts join in, left then right then high centre */
+  if(e>1.05){var s1=Math.min(1,(e-1.05)/.55);nyFwShape('star',cx-R*1.28,cy-R*.34,26+74*s1,cols[1],alpha*Math.max(0,1.15-s1),e*1.3,t)}
+  if(e>1.5){var s2=Math.min(1,(e-1.5)/.55);nyFwShape('heart',cx+R*1.28,cy-R*.34,26+74*s2,cols[0],alpha*Math.max(0,1.15-s2),-e*1.3,t)}
+  if(e>1.9){var s3=Math.min(1,(e-1.9)/.5);nyFwShape('spiral',cx,cy-R*1.22,22+64*s3,cols[2],alpha*Math.max(0,1.1-s3),e*1.7,t)}
   /* falling spark trails under every show */
   nyFwDots(cx,cy+R*.55,R*.8,14,t*1.4,'#ffd94d',2.1,alpha*.75);
   switch(f.type){
@@ -8944,7 +9129,26 @@ function drawNewYearFirework(){
    default:
     nyFwDots(cx,cy,R,20,t*2,'#ffd94d',3,alpha);
   }
-  if(e>1.5&&!f.revealed)revealNewYearPokemon(f);
+  /* Finale: a five-burst arc across the sky + giant ring, and the
+     costume Pokémon spawns out of it. */
+  /* Drone light show: drones form the actual Pokémon shape in the sky */
+  if(e>1.12){
+   var dronePts=nyPokemonDronePoints(w);
+   var droneAlpha=alpha*(e>2.95?Math.max(0,1-(e-2.95)/.5):1);
+   drawNyDrones(dronePts,cx,cy-6,372,Math.min(1,(e-1.12)/.8),droneAlpha,now/1000);
+   if(e>1.7&&e<2.95)nyFwShape('2027',cx,cy-252,54,'#ffd94d',alpha*.95,0,t);
+  }
+  if(e>2.35){
+   var fk=Math.min(1,(e-2.35)/.6),fa=alpha;
+   for(var fb=0;fb<5;fb++){
+    var fx4=cx+(fb-2)*R*.95,fy4=cy-R*(.55+Math.sin(fb/4*Math.PI)*.75);
+    nyFwShape(NY_FW_KINDS[(fb+2)%NY_FW_KINDS.length],fx4,fy4,20+86*fk,cols[fb%cols.length],fa,fb*1.1+e,t);
+   }
+   nyFwRing(cx,cy,R*(.7+fk*.85),'#ffd94d',6,fa*.9);
+   nyFwRing(cx,cy,R*(.45+fk*.6),'#ffffff',3.5,fa*.8);
+   nyFwDots(cx,cy,R*(1+fk*.5),26,e*1.6,'#ffd94d',3,fa);
+  }
+  if(e>2.35&&!f.revealed)revealNewYearPokemon(f);
  }
  ctx.restore();
 }
@@ -9017,7 +9221,7 @@ function checkNewYearStationFirework(){
  var before=inventory[type]||0;
  var msg=grantNewYearStationBalls(type);
  renderInventory();updateHud();
- nyStationFirework={x:best.x,y:best.y-190,stationY:best.y,type:type,t0:performance.now()};
+ nyStationFirework={x:best.x,y:best.y-248,stationY:best.y,type:type,t0:performance.now()};
  spawnParticles(best.x,best.y-40,'stars',20);
  addFloatText(best.x,best.y-96,'🎆 '+ballDefs[type].name+' ×5','#ffd94d');
  toast('🎆 Station firework at '+key+': '+msg+'! ('+before+' → '+(inventory[type]||0)+') New firework here in 30 min.');
@@ -9104,34 +9308,59 @@ function renderNewYearResearch(){
 function drawNewYearStationFirework(){
  if(!nyStationFirework)return;
  var f=nyStationFirework,e=(performance.now()-f.t0)/1000;
- if(e>2.3){nyStationFirework=null;return}
+ if(e>3.4){nyStationFirework=null;return}
  var color=NY_BALL_FIREWORK_COLORS[f.type]||'#ffd94d';
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  if(e<.5){
   var k=e/.5,ry=f.stationY-16+(f.y-(f.stationY-16))*k*k;
-  ctx.strokeStyle=color;ctx.lineWidth=3.4;ctx.shadowColor=color;ctx.shadowBlur=9;
-  ctx.beginPath();ctx.moveTo(f.x,ry+36);ctx.lineTo(f.x,ry);ctx.stroke();
+  ctx.strokeStyle=color;ctx.lineWidth=4.6;ctx.shadowColor=color;ctx.shadowBlur=15;
+  ctx.beginPath();ctx.moveTo(f.x,ry+48);ctx.lineTo(f.x,ry);ctx.stroke();
   var rocket=ensureBallImage(f.type);
-  if(rocket&&rocket.complete&&rocket.naturalWidth)ctx.drawImage(rocket,f.x-17,ry-17,34,34);
+  if(rocket&&(rocket.naturalWidth||rocket.width))ctx.drawImage(rocket,f.x-24,ry-24,48,48);
+  nyFwDots(f.x,ry+26,14+k*22,9,k*3,color,2.6,.9);
  }else{
-  var t=Math.min(1,(e-.5)/1.4),R=30+92*Math.min(1,t*1.7),alpha=Math.max(0,1-t)*.98;
-  nyFwRing(f.x,f.y,R,color,5,alpha);
-  nyFwRing(f.x,f.y,R*.68,'#ffffff',3.5,alpha*.85);
-  nyFwDots(f.x,f.y,R,20,t*2.2,color,3.2,alpha);
-  nyFwDots(f.x,f.y+R*.5,R*.82,14,-t*1.6,'#ffd94d',2.4,alpha*.8);
+  /* SUPER BIG ball-shaped burst (Hayden, Dec 31): giant glowing ball
+     outline with its band + button, drone lights forming the exact ball,
+     variety bursts around it, real ball icon + name in the middle.
+     Still drops exactly 5 of that ball (granted when it launched). */
+  ctx.globalCompositeOperation='lighter';
+  var t=Math.min(1,(e-.5)/2.2),R=44+178*Math.min(1,t*1.6);
+  var alpha=Math.max(0,Math.min(1,(3.35-e)/.8))*.98*Math.min(1,(e-.5)/.1);
+  if(e<.95)nyFwDots(f.x,f.y,12+(e-.5)*170,12,e*2,'#ffffff',4.5,Math.max(0,.95-(e-.5)*2.1));
+  /* ball silhouette: outer ring, equator band, centre button */
+  nyFwRing(f.x,f.y,R,color,6,alpha);
+  nyFwRing(f.x,f.y,R*.97,'#ffffff',2.6,alpha*.8);
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=7;
+  ctx.shadowColor=color;ctx.shadowBlur=16;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(f.x-R*.99,f.y);ctx.lineTo(f.x+R*.99,f.y);ctx.stroke();
+  ctx.restore();
+  nyFwRing(f.x,f.y,R*.2,'#ffffff',5,alpha);
+  nyFwRing(f.x,f.y,R*.11,color,4,alpha);
+  nyFwDots(f.x,f.y,R*1.08,26,t*2.2,color,3.4,alpha);
+  nyFwDots(f.x,f.y+R*.5,R*.9,16,-t*1.6,'#ffd94d',2.6,alpha*.85);
+  /* variety bursts flanking the ball */
+  if(e>1.05){var b1=Math.min(1,(e-1.05)/.55);nyFwShape('willow',f.x-R*1.3,f.y-R*.3,24+72*b1,color,alpha*Math.max(0,1.15-b1),e,t)}
+  if(e>1.45){var b2=Math.min(1,(e-1.45)/.55);nyFwShape('palm',f.x+R*1.3,f.y-R*.3,24+72*b2,'#ffd94d',alpha*Math.max(0,1.15-b2),-e,t)}
+  if(e>1.85){var b3=Math.min(1,(e-1.85)/.5);nyFwShape('2027',f.x,f.y-R*1.32,26+52*b3,'#ffd94d',alpha*Math.max(0,1.1-b3),0,t)}
+  /* drone lights form the exact ball shape */
+  if(e>.95){
+   var ballPts=nyBallDronePoints(f.type);
+   var ballDroneAlpha=alpha*(e>2.9?Math.max(0,1-(e-2.9)/.45):1);
+   drawNyDrones(ballPts,f.x,f.y,352,Math.min(1,(e-.95)/.8),ballDroneAlpha,performance.now()/1000);
+  }
   /* the real ball icon in the middle, name written under it */
-  var img=ensureBallImage(f.type),ballSize=64+Math.sin(Math.min(1,t*2)*Math.PI)*16;
+  var img=ensureBallImage(f.type),ballSize=104+Math.sin(Math.min(1,t*2)*Math.PI)*22;
   ctx.save();ctx.globalAlpha=Math.min(1,alpha+.25);
-  ctx.shadowColor=color;ctx.shadowBlur=18;
-  if(img&&img.complete&&img.naturalWidth)ctx.drawImage(img,f.x-ballSize/2,f.y-ballSize/2,ballSize,ballSize);
+  ctx.shadowColor=color;ctx.shadowBlur=24;
+  if(img&&(img.naturalWidth||img.width))ctx.drawImage(img,f.x-ballSize/2,f.y-ballSize/2,ballSize,ballSize);
   ctx.restore();
   ctx.save();ctx.globalAlpha=Math.min(1,alpha+.3);
-  ctx.font='900 19px "Nunito Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='900 25px "Nunito Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   var label=ballDefs[f.type].name.toUpperCase()+' ×5';
-  var lw=ctx.measureText(label).width+26;
-  ctx.fillStyle='rgba(43,16,84,.94)';ctx.strokeStyle='#ffd94d';ctx.lineWidth=2.4;
-  ctx.beginPath();ctx.roundRect(f.x-lw/2,f.y+R*.72,lw,32,16);ctx.fill();ctx.stroke();
-  ctx.fillStyle='#ffffff';ctx.fillText(label,f.x,f.y+R*.72+17);
+  var lw=ctx.measureText(label).width+34;
+  ctx.fillStyle='rgba(43,16,84,.94)';ctx.strokeStyle='#ffd94d';ctx.lineWidth=2.8;
+  ctx.beginPath();ctx.roundRect(f.x-lw/2,f.y+R*.78,lw,42,21);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#ffffff';ctx.fillText(label,f.x,f.y+R*.78+22);
   ctx.restore();
  }
  ctx.restore();
@@ -9148,8 +9377,8 @@ setInterval(function(){
  toast(w===3?'⭐ WAVE 3 — THE FINAL WAVE IS LIVE! All 49 costumes are back!':w===2?'🎁 Christmas Wave 2 is live!':w===1?'🎄 Christmas Wave 1 is live!':'🎄 The Christmas event has ended — thanks for playing!');
  if(w)setTimeout(function(){maybeShowNewsPopup()},3000);
 },5000);
-/* Special animation for event Pokémon: rotating gold/red sparkle ring with
-   orbiting snowflakes and a happy bounce (bounce is in drawWilds). */
+/* Special animation for event Pokémon: rotating sparkle ring with
+   orbiting gold stars and a happy bounce (bounce is in drawWilds). */
 var xmasReducedMotion=false;try{xmasReducedMotion=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(ignored){}
 function drawChristmasAura(w,size,drawY,now){
  var reduced=xmasReducedMotion;
@@ -9440,64 +9669,17 @@ function drawChristmasDecor(camX,camY){
 }
 /* ===== 🎆 New Year 2027 map decorations =====
    Drawn as scenery under items/Pokémon/trainer, like the Christmas decor:
-   2027 snowmen scattered across the whole map, a big glowing 2027 sign +
-   purple/gold string lights at every station in view, 2027 balloon signs
-   at landmarks, and confetti + gold stars sprinkled on the snow. */
-var nySnowmanCache=new Map(),nyStationDecor=null,nyLightCols=['#ffd94d','#b388ff','#ff8ac2','#57c8e8','#ffffff'];
+   2027 signs with party balloons scattered across the whole map, a big
+   glowing 2027 sign + string lights + party bunting at every station
+   in view, 2027 balloon signs at landmarks, and confetti + gold stars
+   sprinkled on the ground. No snow, no snowmen, no Christmas decor. */
+var nySignCache=new Map(),nyStationDecor=null,nyLightCols=['#ffd94d','#b388ff','#ff8ac2','#57c8e8','#ffffff'];
 function draw2027Text(x,y,size,fill,stroke){
  ctx.save();
  ctx.font='900 '+size+'px "Nunito Sans",sans-serif';
  ctx.textAlign='center';ctx.textBaseline='middle';
  if(stroke){ctx.lineWidth=Math.max(2,size*.14);ctx.strokeStyle=stroke;ctx.lineJoin='round';ctx.strokeText('2027',x,y)}
  ctx.fillStyle=fill;ctx.fillText('2027',x,y);
- ctx.restore();
-}
-function drawNewYearSnowman(x,y,scale,seed){
- ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
- ctx.fillStyle='rgba(27,7,56,.30)';ctx.beginPath();ctx.ellipse(1,21,18,4.8,0,0,Math.PI*2);ctx.fill();
- /* body + head */
- ctx.fillStyle='#f7f4ff';ctx.strokeStyle='rgba(122,95,192,.75)';ctx.lineWidth=1.4;
- ctx.beginPath();ctx.arc(0,8,14.5,0,Math.PI*2);ctx.fill();ctx.stroke();
- ctx.beginPath();ctx.arc(0,-12,9.5,0,Math.PI*2);ctx.fill();ctx.stroke();
- /* face */
- ctx.fillStyle='#2a1454';
- ctx.beginPath();ctx.arc(-3.4,-14,1.4,0,Math.PI*2);ctx.fill();
- ctx.beginPath();ctx.arc(3.4,-14,1.4,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#2a1454';ctx.lineWidth=1.3;ctx.lineCap='round';
- ctx.beginPath();ctx.arc(0,-10.5,3.6,.25*Math.PI,.75*Math.PI);ctx.stroke();
- ctx.fillStyle='#f07f13';ctx.beginPath();ctx.moveTo(0,-11.5);ctx.lineTo(9.5,-9.8);ctx.lineTo(0,-8.2);ctx.closePath();ctx.fill();
- ctx.fillStyle='rgba(255,138,194,.75)';
- ctx.beginPath();ctx.arc(-6.2,-9.5,2.1,0,Math.PI*2);ctx.fill();
- ctx.beginPath();ctx.arc(6.2,-9.5,2.1,0,Math.PI*2);ctx.fill();
- /* purple + gold scarf */
- ctx.fillStyle='#6d3bb8';ctx.fillRect(-8.5,-5,17,4.8);
- ctx.fillStyle='#ffd94d';ctx.fillRect(-8.5,-5,17,1.6);
- ctx.fillStyle='#6d3bb8';ctx.fillRect(3.5,-1,4.8,11);
- ctx.fillStyle='#ffd94d';ctx.fillRect(3.5,7.4,4.8,1.6);
- /* buttons */
- ctx.fillStyle='#2a1454';
- ctx.beginPath();ctx.arc(0,3.4,1.6,0,Math.PI*2);ctx.fill();
- ctx.beginPath();ctx.arc(0,10.6,1.6,0,Math.PI*2);ctx.fill();
- /* stick arms, one waving */
- ctx.strokeStyle='#6b4423';ctx.lineWidth=2.4;
- var wave=Math.sin(performance.now()/420+seed*7)*3;
- ctx.beginPath();ctx.moveTo(-11,2);ctx.lineTo(-21,-6);ctx.moveTo(-17,-3.4);ctx.lineTo(-22,-4.4);
- ctx.moveTo(11,2);ctx.lineTo(20,-11+wave);ctx.moveTo(17,-7.6+wave*.6);ctx.lineTo(22,-9.6+wave);ctx.stroke();
- /* party cone hat: purple with gold stars + pompom */
- ctx.save();ctx.translate(1.5,-19);ctx.rotate(.16);
- ctx.fillStyle='#6d3bb8';ctx.strokeStyle='rgba(42,20,84,.6)';ctx.lineWidth=1.2;
- ctx.beginPath();ctx.moveTo(-7.5,0);ctx.lineTo(0,-19);ctx.lineTo(7.5,0);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle='#ffd94d';
- [[-3,-5],[2.6,-8],[-1.2,-12.5]].forEach(function(pt){ctx.beginPath();ctx.arc(pt[0],pt[1],1.5,0,Math.PI*2);ctx.fill()});
- ctx.fillStyle='#ffd94d';ctx.fillRect(-7.5,-2.2,15,2.6);
- ctx.fillStyle='#ff8ac2';ctx.beginPath();ctx.arc(0,-19.5,3.1,0,Math.PI*2);ctx.fill();
- ctx.restore();
- /* 2027 sign board held in front */
- ctx.save();ctx.translate(0,17);ctx.rotate(-.04);
- ctx.fillStyle='#3b1470';ctx.strokeStyle='#ffd94d';ctx.lineWidth=2;
- ctx.beginPath();ctx.roundRect(-19,-8,38,16,4);ctx.fill();ctx.stroke();
- draw2027Text(0,.5,11.5,'#ffd94d',null);
- ctx.restore();
  ctx.restore();
 }
 function drawNewYearSign(x,y,scale,seed){
@@ -9532,11 +9714,12 @@ function drawNewYearSign(x,y,scale,seed){
 function drawNewYearDecor(camX,camY){
  if(!newyearActive())return;
  var vw=viewW/CAMERA_ZOOM,vh=viewH/CAMERA_ZOOM;
- /* 2027 snowmen across the whole map */
- var cell=470,gx0=Math.floor((camX-170)/cell),gy0=Math.floor((camY-170)/cell),snowmen=0;
- for(var gx=gx0;gx*cell<camX+vw+170&&snowmen<30;gx++){
-  for(var gy=gy0;gy*cell<camY+vh+170&&snowmen<30;gy++){
-   var cellKey=regionId+':'+gx+','+gy,spot=nySnowmanCache.get(cellKey);
+ /* 2027 signs with party balloons scattered across the whole map
+    (NO snowmen, NO snow — Hayden, Dec 31) */
+ var cell=470,gx0=Math.floor((camX-170)/cell),gy0=Math.floor((camY-170)/cell),signSpots=0;
+ for(var gx=gx0;gx*cell<camX+vw+170&&signSpots<30;gx++){
+  for(var gy=gy0;gy*cell<camY+vh+170&&signSpots<30;gy++){
+   var cellKey=regionId+':'+gx+','+gy,spot=nySignCache.get(cellKey);
    if(spot===undefined){
     spot=null;
     var f1=xmasHash(gx+911,gy-733),f2=xmasHash(gy-577,gx+811);
@@ -9548,21 +9731,21 @@ function drawNewYearDecor(camX,camY){
        var sdx=allMrtStations[si].x-px,sdy=allMrtStations[si].y-py;
        if(sdx*sdx+sdy*sdy<120*120){clear=false;break}
       }
-      if(clear)spot={x:px,y:py,s:1.05+f2*.45,seed:gx*13+gy*7};
+      if(clear)spot={x:px,y:py,s:.85+f2*.3,seed:gx*13+gy*7};
      }
     }
-    if(nySnowmanCache.size>4000)nySnowmanCache.clear();
-    nySnowmanCache.set(cellKey,spot);
+    if(nySignCache.size>4000)nySignCache.clear();
+    nySignCache.set(cellKey,spot);
    }
    if(!spot)continue;
-   drawNewYearSnowman(spot.x,spot.y,spot.s,spot.seed);
-   snowmen++;
+   drawNewYearSign(spot.x,spot.y,spot.s,spot.seed);
+   signSpots++;
   }
  }
- /* Confetti + gold stars sprinkled on the snow */
+ /* Confetti + gold stars sprinkled on the ground */
  var ccell=150,cgx0=Math.floor((camX-80)/ccell),cgy0=Math.floor((camY-80)/ccell),pieces=0;
- for(var cgx=cgx0;cgx*ccell<camX+vw+80&&pieces<110;cgx++){
-  for(var cgy=cgy0;cgy*ccell<camY+vh+80&&pieces<110;cgy++){
+ for(var cgx=cgx0;cgx*ccell<camX+vw+80&&pieces<150;cgx++){
+  for(var cgy=cgy0;cgy*ccell<camY+vh+80&&pieces<150;cgy++){
    for(var k=0;k<3;k++){
     var h1=xmasHash(cgx*3+k+41,cgy*5-k-17),h2=xmasHash(cgy*7-k+23,cgx*11+k-31);
     var cxp=cgx*ccell+h1*ccell,cyp=cgy*ccell+h2*ccell;
@@ -9612,6 +9795,14 @@ function drawNewYearDecor(camX,camY){
    ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=3;
    ctx.beginPath();ctx.arc(lx2,ly2+3.4,3.2,0,Math.PI*2);ctx.fill();
   }
+  /* Party bunting swag under the lights */
+  ctx.save();
+  for(var bf=0;bf<9;bf++){
+   var bt=bf/8,bx=st.x-64+bt*128,by=st.y-38+Math.sin(bt*Math.PI)*13;
+   ctx.fillStyle=nyLightCols[(bf+decor.seed)%nyLightCols.length];
+   ctx.globalAlpha=.92;
+   ctx.beginPath();ctx.moveTo(bx-7,by);ctx.lineTo(bx+7,by);ctx.lineTo(bx,by+15);ctx.closePath();ctx.fill();
+  }
   ctx.restore();
   signs++;
  }
@@ -9623,6 +9814,202 @@ function drawNewYearDecor(camX,camY){
   var bayBig=/Marina Bay Sands|Merlion Park|Singapore Flyer|Gardens by the Bay/.test(lm.name);
   drawNewYearSign(lm.x+(bayBig?118:88),lm.y+(bayBig?74:58),bayBig?1.5:1.08,j+53);lmSigns++;
  }
+ drawNewYearFloorMarkings(camX,camY,vw,vh);
+ drawMarinaBayLights(camX,camY,vw,vh);
+}
+/* Painted 2027 floor markings (Hayden, Dec 31): big flat 2027 painted on
+   the ground like the poster, across the whole map and extra dense around
+   Marina Bay/CBD. Land only, kept clear of stations, drawn flat under
+   Pokémon/items so roads stay readable. */
+var nyFloorCache=new Map();
+function drawFloor2027(x,y,size,alpha,rot){
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);ctx.scale(1,.62);
+ ctx.globalAlpha=alpha;
+ ctx.beginPath();ctx.ellipse(0,0,size*1.28,size*.78,0,0,Math.PI*2);
+ ctx.strokeStyle='rgba(255,217,77,.85)';ctx.lineWidth=3.4;ctx.setLineDash([13,9]);ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.beginPath();ctx.ellipse(0,0,size*1.12,size*.66,0,0,Math.PI*2);
+ ctx.strokeStyle='rgba(179,136,255,.75)';ctx.lineWidth=2.4;ctx.stroke();
+ ctx.font='900 '+Math.round(size)+'px "Nunito Sans",sans-serif';
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.lineWidth=Math.max(2,size*.09);ctx.strokeStyle='rgba(59,20,112,.9)';ctx.lineJoin='round';
+ ctx.strokeText('2027',0,2);
+ ctx.fillStyle='rgba(255,217,77,.92)';ctx.fillText('2027',0,2);
+ ctx.restore();
+}
+function drawNewYearFloorMarkings(camX,camY,vw,vh){
+ var cell=640,gx0=Math.floor((camX-220)/cell),gy0=Math.floor((camY-220)/cell),drawn=0;
+ for(var gx=gx0;gx*cell<camX+vw+220&&drawn<16;gx++){
+  for(var gy=gy0;gy*cell<camY+vh+220&&drawn<16;gy++){
+   var key=regionId+':f'+gx+','+gy,spot=nyFloorCache.get(key);
+   if(spot===undefined){
+    spot=null;
+    var f1=xmasHash(gx+733,gy-419),f2=xmasHash(gy-271,gx+577);
+    if(f1>=.18){
+     var px=gx*cell+120+f1*(cell-240),py=gy*cell+120+f2*(cell-240);
+     if(isWorldLand(px,py,46)){
+      var clear=true;
+      for(var si=0;si<allMrtStations.length;si++){
+       var sdx=allMrtStations[si].x-px,sdy=allMrtStations[si].y-py;
+       if(sdx*sdx+sdy*sdy<150*150){clear=false;break}
+      }
+      if(clear)spot={x:px,y:py,s:54+f2*30,rot:(f1-.5)*.35};
+     }
+    }
+    if(nyFloorCache.size>4000)nyFloorCache.clear();
+    nyFloorCache.set(key,spot);
+   }
+   if(!spot)continue;
+   drawFloor2027(spot.x,spot.y,spot.s,.5,spot.rot);
+   drawn++;
+  }
+ }
+}
+/* Marina Bay crazy New Year lightings (Hayden, Dec 31), like the poster:
+   purple night, glowing promenade outline, string lights all round the
+   bay, light beams from MBS / ArtScience / Helix Bridge / Esplanade /
+   Merlion / Singapore Flyer, shimmering reflections on the bay water,
+   variety fireworks over the bay, painted 2027 on the plaza floor, and
+   a dashed highlight boundary + label so players can find the zone.
+   The rest of SG keeps the toned-down look with roads clear. */
+var NY_BAY_GEO=[[1.28671,103.85422],[1.28905,103.85515],[1.28900,103.85835],[1.28749,103.86064],[1.28495,103.86005],[1.28225,103.85778],[1.27965,103.85505],[1.28095,103.85275],[1.28405,103.85202]];
+var nyBayCache=null;
+function nyBayPoints(){
+ if(nyBayCache)return nyBayCache;
+ var pts=NY_BAY_GEO.map(function(q){return geoToMap(q[0],q[1])});
+ var minX=1e12,maxX=-1e12,minY=1e12,maxY=-1e12;
+ pts.forEach(function(p){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y)});
+ nyBayCache={pts:pts,minX:minX,maxX:maxX,minY:minY,maxY:maxY,cx:(minX+maxX)/2,cy:(minY+maxY)/2};
+ return nyBayCache;
+}
+function nyLandmarkPoint(name,lat,lon){
+ for(var i=0;i<landmarkData.length;i++)if(landmarkData[i].name===name)return{x:landmarkData[i].x,y:landmarkData[i].y};
+ return geoToMap(lat,lon);
+}
+function drawMarinaBayLights(camX,camY,vw,vh){
+ if(regionId!=='sg')return;
+ var bay=nyBayPoints();
+ if(bay.maxX<camX-700||bay.minX>camX+vw+700||bay.maxY<camY-700||bay.minY>camY+vh+700)return;
+ var now=performance.now()/1000,reduced=xmasReducedMotion;
+ var t=reduced?0:now;
+ ctx.save();
+ /* Highlight zone: dashed gold boundary + label (shape + words, not
+    colour alone) around Marina Bay / CBD. */
+ ctx.save();
+ ctx.strokeStyle='rgba(255,217,77,.9)';ctx.lineWidth=4;ctx.setLineDash([26,18]);
+ ctx.lineDashOffset=reduced?0:-t*46;
+ ctx.shadowColor='#ffd94d';ctx.shadowBlur=10;
+ ctx.beginPath();ctx.ellipse(bay.cx,bay.cy,(bay.maxX-bay.minX)*.72,(bay.maxY-bay.minY)*.78,0,0,Math.PI*2);ctx.stroke();
+ ctx.strokeStyle='rgba(179,136,255,.75)';ctx.lineWidth=2.4;ctx.setLineDash([10,14]);
+ ctx.beginPath();ctx.ellipse(bay.cx,bay.cy,(bay.maxX-bay.minX)*.76,(bay.maxY-bay.minY)*.83,0,0,Math.PI*2);ctx.stroke();
+ ctx.restore();
+ /* Water reflections: shimmering gold/purple/pink streaks on the bay */
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+ var refl=0;
+ for(var rx=bay.minX+70;rx<bay.maxX-40&&refl<130;rx+=92){
+  for(var ry=bay.minY+64;ry<bay.maxY-30&&refl<130;ry+=76){
+   if(rx<camX-90||rx>camX+vw+90||ry<camY-60||ry>camY+vh+60)continue;
+   var h=xmasHash(Math.round(rx/92),Math.round(ry/76));
+   var jx=rx+(h-.5)*54,jy=ry+((h*7)%1-.5)*34;
+   var len=22+h*44,tw=reduced?.6:.35+.55*Math.abs(Math.sin(t*1.8+h*17));
+   ctx.strokeStyle=nyLightCols[Math.floor(h*11)%nyLightCols.length];
+   ctx.globalAlpha=tw*.75;ctx.lineWidth=3.2;
+   ctx.beginPath();ctx.moveTo(jx-len/2,jy);ctx.lineTo(jx+len/2,jy);ctx.stroke();
+   ctx.globalAlpha=tw*.45;ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(jx-len*.3,jy+9);ctx.lineTo(jx+len*.3,jy+9);ctx.stroke();
+   refl++;
+  }
+ }
+ ctx.restore();
+ /* Glowing promenade outline round the bay */
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineJoin='round';
+ [[16,'rgba(109,59,184,.34)'],[8,'rgba(179,136,255,.55)'],[3.4,'rgba(255,217,77,.95)']].forEach(function(pass){
+  ctx.strokeStyle=pass[1];ctx.lineWidth=pass[0];
+  ctx.shadowColor='#b388ff';ctx.shadowBlur=pass[0]*1.6;
+  ctx.beginPath();
+  bay.pts.forEach(function(p,i){if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});
+  ctx.closePath();ctx.stroke();
+ });
+ ctx.restore();
+ /* String lights all round the promenade */
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ var dotIndex=0;
+ for(var seg=0;seg<bay.pts.length;seg++){
+  var a=bay.pts[seg],b=bay.pts[(seg+1)%bay.pts.length];
+  var segLen=Math.hypot(b.x-a.x,b.y-a.y),steps=Math.max(1,Math.floor(segLen/54));
+  for(var st2=0;st2<steps;st2++){
+   var lx=a.x+(b.x-a.x)*st2/steps,ly=a.y+(b.y-a.y)*st2/steps;
+   if(lx<camX-50||lx>camX+vw+50||ly<camY-50||ly>camY+vh+50){dotIndex++;continue}
+   ctx.fillStyle=nyLightCols[dotIndex%nyLightCols.length];
+   ctx.globalAlpha=reduced?.9:.6+.4*Math.sin(t*3.6+dotIndex*1.25);
+   ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=11;
+   ctx.beginPath();ctx.arc(lx,ly,4.1,0,Math.PI*2);ctx.fill();
+   dotIndex++;
+  }
+ }
+ ctx.restore();
+ /* Light beams + glowing rings at the bay landmarks */
+ var anchors=[
+  {p:nyLandmarkPoint('Marina Bay Sands',1.28385,103.85987),c:'#ffd94d',big:1},
+  {p:geoToMap(1.28643,103.85932),c:'#ff8ac2',big:1}, /* ArtScience Museum */
+  {p:geoToMap(1.28749,103.86064),c:'#b388ff',big:0}, /* Helix Bridge */
+  {p:nyLandmarkPoint('Esplanade',1.2897,103.8552),c:'#57c8e8',big:0},
+  {p:nyLandmarkPoint('Merlion Park',1.28671,103.85422),c:'#ffffff',big:1},
+  {p:nyLandmarkPoint('Singapore Flyer',1.28943,103.86343),c:'#ff8ac2',big:0},
+  {p:nyLandmarkPoint('Gardens by the Bay',1.28213,103.86372),c:'#7ee787',big:0}
+ ];
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ anchors.forEach(function(an,ai){
+  var ax=an.p.x,ay=an.p.y;
+  if(ax<camX-760||ax>camX+vw+760||ay<camY-760||ay>camY+vh+760)return;
+  for(var beam=0;beam<3;beam++){
+   var ba=-Math.PI/2+Math.sin(t*.55+ai*1.7+beam*2.1)*.85+(beam-1)*.5;
+   var bl=an.big?640:470;
+   var grad=ctx.createLinearGradient(ax,ay,ax+Math.cos(ba)*bl,ay+Math.sin(ba)*bl);
+   grad.addColorStop(0,an.c);grad.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.globalAlpha=reduced?.14:.2;
+   ctx.fillStyle=grad;
+   ctx.beginPath();ctx.moveTo(ax,ay);
+   ctx.lineTo(ax+Math.cos(ba-.07)*bl,ay+Math.sin(ba-.07)*bl);
+   ctx.lineTo(ax+Math.cos(ba+.07)*bl,ay+Math.sin(ba+.07)*bl);
+   ctx.closePath();ctx.fill();
+  }
+  ctx.globalAlpha=.9;
+  nyFwRing(ax,ay,(an.big?92:66)+Math.sin(t*2.4+ai)*9,an.c,4.5,.85);
+  nyFwRing(ax,ay,(an.big?58:42), '#ffffff',2.6,.7);
+  nyFwDots(ax,ay,an.big?118:86,18,t*1.4+ai,an.c,3,.9);
+ });
+ ctx.restore();
+ /* Painted 2027 on the plaza floor around the bay */
+ [[1.2852,103.8546,86],[1.2886,103.8572,74],[1.2834,103.8588,92],[1.2812,103.8562,70],[1.2878,103.8612,66]].forEach(function(q,qi){
+  var fp=geoToMap(q[0],q[1]);
+  if(fp.x<camX-260||fp.x>camX+vw+260||fp.y<camY-200||fp.y>camY+vh+200)return;
+  drawFloor2027(fp.x,fp.y,q[2],.82,(qi-2)*.09);
+ });
+ /* Variety fireworks over the bay */
+ if(!reduced){
+  var fwSpots=[[bay.cx,bay.cy-430],[bay.minX+360,bay.minY-260],[bay.maxX-360,bay.minY-300]];
+  fwSpots.forEach(function(sp,fi){
+   if(sp[0]<camX-320||sp[0]>camX+vw+320||sp[1]<camY-320||sp[1]>camY+vh+320)return;
+   var cyc=3.1,phase=((t+fi*1.13)%cyc)/cyc;
+   var kind=NY_FW_KINDS[(fi+Math.floor((t+fi*1.13)/cyc))%NY_FW_KINDS.length];
+   nyFwShape(kind,sp[0],sp[1],36+128*Math.min(1,phase*1.7),nyLightCols[(fi+2)%nyLightCols.length],Math.max(0,1-phase)*.95,t*.7+fi,phase);
+  });
+ }
+ /* Zone label over the bay water */
+ if(bay.cx>camX-320&&bay.cx<camX+vw+320&&bay.cy>camY-160&&bay.cy<camY+vh+160){
+  ctx.save();
+  ctx.font='900 27px "Nunito Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  var zoneLabel='🎆 MARINA BAY / CBD · 2027 LIGHTS';
+  var zw=ctx.measureText(zoneLabel).width+44;
+  ctx.fillStyle='rgba(43,16,84,.94)';ctx.strokeStyle='#ffd94d';ctx.lineWidth=3;
+  ctx.shadowColor='#b388ff';ctx.shadowBlur=16;
+  ctx.beginPath();ctx.roundRect(bay.cx-zw/2,bay.cy-30,zw,60,30);ctx.fill();ctx.stroke();
+  ctx.shadowBlur=0;ctx.fillStyle='#ffffff';
+  ctx.fillText(zoneLabel,bay.cx,bay.cy+1);
+  ctx.restore();
+ }
+ ctx.restore();
 }
 /* ===== 🎅 Santa sleigh present-drop =====
    When a guaranteed near-player event Pokémon spawns, Santa flies across
@@ -9633,6 +10020,7 @@ function drawNewYearDecor(camX,camY){
 var santaFlight=null,lastSantaFlightAt=0;
 var SANTA_DROP_MS=1250,SANTA_LAND_MS=2150,SANTA_END_MS=3150;
 function maybeSantaDrop(w,force){
+ if(typeof newyearActive==='function'&&newyearActive()){if(w&&w.sleighGift)w.sleighDropped=true;return false} /* no Santa at New Year */
  if(!w||isDittoDisguise(w)||santaFlight||!running||currentBattle||traveling)return false;
  if(xmasReducedMotion){if(w.sleighGift)w.sleighDropped=true;return false}
  var now=performance.now();
@@ -9825,6 +10213,7 @@ function drawSantaSleigh(x,y,dir,t,showPresent){
 }
 function drawSantaFlight(){
  var f=santaFlight;
+ if(f&&typeof newyearActive==='function'&&newyearActive()){revealSantaPokemon(f);santaFlight=null;return} /* no Santa sleigh at New Year */
  if(!f)return;
  var now=performance.now();
  if(f.waiting){
@@ -9941,10 +10330,12 @@ for(var f=0;f<42;f++){
 }
  ctx.restore();
 }
-/* ===== 🎆 New Year sky: purple night tint, fireworks, confetti + snow =====
-   Screen-space overlay after the world, like the Christmas snowfall.
-   Fireworks burst along the top edge (never mid-screen), confetti and
-   snow fall through. Reduced-motion gets still starbursts, no falling. */
+/* ===== 🎆 New Year sky: purple night tint, fireworks + confetti =====
+   Screen-space overlay after the world. Fireworks burst along the top
+   edge (never mid-screen), a party bunting banner hangs across the
+   top edge, countdown lights twinkle and confetti falls through —
+   NO snow, that was Christmas (Hayden, Dec 31). Reduced-motion gets
+   still starbursts and bunting, no falling. */
 var nyTintCache={h:0,g:null};
 function drawNewYearSky(){
  if(!newyearActive()||!running)return;
@@ -9959,8 +10350,24 @@ function drawNewYearSky(){
   nyTintCache={h:viewH,g:tint};
  }
  ctx.fillStyle=nyTintCache.g;ctx.fillRect(0,0,viewW,viewH);
+ /* Party bunting banner + countdown lights across the top edge */
+ ctx.save();
+ var flags=Math.max(10,Math.round(viewW/46));
+ ctx.strokeStyle='rgba(42,20,84,.65)';ctx.lineWidth=1.6;
+ ctx.beginPath();
+ for(var bp=0;bp<=flags;bp++){var bpx=bp/flags*viewW,bpy=4+Math.sin(bp/flags*Math.PI*3)*7;if(bp===0)ctx.moveTo(bpx,bpy);else ctx.lineTo(bpx,bpy)}
+ ctx.stroke();
+ for(var bf2=0;bf2<flags;bf2++){
+  var fx2=(bf2+.5)/flags*viewW,fy2=4+Math.sin((bf2+.5)/flags*Math.PI*3)*7;
+  ctx.fillStyle=nyLightCols[bf2%nyLightCols.length];ctx.globalAlpha=.95;
+  ctx.beginPath();ctx.moveTo(fx2-11,fy2);ctx.lineTo(fx2+11,fy2);ctx.lineTo(fx2,fy2+20);ctx.closePath();ctx.fill();
+  ctx.globalAlpha=reduced?.85:.55+.45*Math.sin(t*3.2+bf2*1.4);
+  ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=6;
+  ctx.beginPath();ctx.arc(fx2,fy2+25,2.6,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ }
+ ctx.restore();ctx.globalAlpha=1;
  /* Fireworks along the top */
- var bursts=touchDevice?4:6;
+ var bursts=touchDevice?6:9;
  for(var i=0;i<bursts;i++){
   var cycle=3.4,phase=((t+i*(cycle/bursts)+i*i*.37)%cycle)/cycle;
   var fx=viewW*(.1+.8*((i*.618)%1)),fy=viewH*(.1+.13*((i*.37)%1));
@@ -9968,31 +10375,17 @@ function drawNewYearSky(){
   var R=(touchDevice?54:78)*(0.25+0.75*Math.min(1,phase*1.6));
   var alpha=reduced?.5:Math.max(0,1-phase)*.95;
   if(alpha<=.02)continue;
-  ctx.globalAlpha=alpha;
-  ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.lineCap='round';
-  ctx.shadowColor=col;ctx.shadowBlur=9;
-  ctx.beginPath();
-  for(var arm=0;arm<14;arm++){
-   var a=arm/14*Math.PI*2+i;
-   var r0=R*.55,r1=R*(arm%2?.82:1);
-   ctx.moveTo(fx+Math.cos(a)*r0,fy+Math.sin(a)*r0);
-   ctx.lineTo(fx+Math.cos(a)*r1,fy+Math.sin(a)*r1);
-  }
-  ctx.stroke();
-  ctx.shadowBlur=0;
+  /* each sky burst is a different variety: ring, star, heart, spiral,
+     willow, palm, 2027, or a classic radial burst */
+  nyFwShape(NY_FW_KINDS[i%NY_FW_KINDS.length],fx,fy,R,col,alpha,i+t*.6,phase);
+  ctx.globalAlpha=alpha*.85;
   ctx.fillStyle='#ffffff';
-  for(var dot=0;dot<14;dot++){
-   var da=dot/14*Math.PI*2+i+.22;
-   ctx.beginPath();ctx.arc(fx+Math.cos(da)*R*1.04,fy+Math.sin(da)*R*1.04,2.1,0,Math.PI*2);ctx.fill();
-  }
-  ctx.globalAlpha=alpha*.8;
-  ctx.fillStyle=col;
   ctx.beginPath();ctx.arc(fx,fy,3.4,0,Math.PI*2);ctx.fill();
  }
  ctx.globalAlpha=1;
  if(!reduced){
   /* Falling confetti */
-  var confetti=touchDevice?22:38;
+  var confetti=touchDevice?34:56;
   for(var c=0;c<confetti;c++){
    var seed=c*173.31;
    var speed=44+(c%5)*13;
@@ -10004,17 +10397,6 @@ function drawNewYearSky(){
    if(c%4===0){ctx.beginPath();ctx.arc(0,0,2.6,0,Math.PI*2);ctx.fill()}
    else ctx.fillRect(-3.6,-1.8,7.2,3.6);
    ctx.restore();
-  }
-  /* Gentle snow mixed in */
-  ctx.fillStyle='#ffffff';
-  var flakes=touchDevice?50:90;
-  for(var f=0;f<flakes;f++){
-   var fseed=f*211.7;
-   var fspeed=24+(f%5)*8;
-   var fxp=((fseed*5.3+t*(5+(f%3)*3)+Math.sin(t*.8+f)*12)%(viewW+30)+viewW+30)%(viewW+30)-15;
-   var fyp=((fseed*2.9+t*fspeed)%(viewH+30)+viewH+30)%(viewH+30)-15;
-   ctx.globalAlpha=.45+((f*29)%45)/100;
-   ctx.beginPath();ctx.arc(fxp,fyp,1.1+(f%4)*.65,0,Math.PI*2);ctx.fill();
   }
   ctx.globalAlpha=1;
  }
@@ -10238,14 +10620,14 @@ var NEWS_POSTS=[
   subtitle:'Dec 31 – Jan 4 · The special New Year map is here — 2027 everywhere!',
   date:'31 December 2026 – 4 January 2027',
   startsAt:'2026-12-31',endsAt:'2027-01-03',
-  intro:'Happy New Year, Trainer! For <b>Dec 31 to Jan 4</b>, the <b>whole Singapore map</b> (not just Marina Bay!) turns into <b>countdown night</b> — a special New Year map with a soft purple background, toned down with less colour so <b>every road, station and label stays clear to see</b>, with 2027 snowmen and 2027 signs all across the island. Here is everything on the new map:',
+  intro:'Happy New Year, Trainer! For <b>Dec 31 to Jan 4</b>, the <b>whole Singapore map</b> (not just Marina Bay!) turns into <b>countdown night</b> — a special New Year map with a soft purple background, toned down with less colour so <b>every road, station and label stays clear to see</b>, with <b>2027 signs, party balloons and bunting</b> all across the island — and no snow or snowmen, Christmas is over! Here is everything on the new map:',
   sections:[
-   {icon:'🎆',title:'The special New Year map',body:'The sea turns <b>deep countdown purple</b>, the land is covered in <b>snowy lavender snow</b> with icy roads, and the whole island glows under a <b>purple night sky</b>. <b>Fireworks burst over the top of the screen</b> in gold, purple, pink and blue while <b>confetti and snow fall</b> together. Even the <b>minimap turns purple with a 🎆 2027 label</b>.'},
-   {icon:'⛄',title:'2027 snowmen everywhere',body:'<b>Party snowmen are standing all over the map</b> — every one wears a <b>purple party hat with gold stars</b>, a purple-and-gold scarf, waves one stick arm at you, and holds a <b>glowing 2027 sign</b>. Confetti and gold stars are sprinkled all over the snow too.'},
+   {icon:'🎆',title:'The special New Year map',body:'The sea turns <b>deep countdown purple</b>, the land goes <b>toned-down purple with less colour so every road stays clear to see</b>, and the whole island glows under a <b>purple night sky</b>. A <b>party bunting banner with countdown lights</b> hangs across the top of the screen, <b>fireworks burst</b> in gold, purple, pink and blue, and <b>confetti falls</b> through the air. Even the <b>minimap turns purple with a 🎆 2027 label</b>.'},
+   {icon:'🎈',title:'2027 signs, balloons & bunting everywhere',body:'<b>Glowing 2027 signs with party balloons are standing all over the map</b> — scattered across the whole island, at landmarks, and at every station with <b>string lights and party bunting</b>. Confetti and gold stars are sprinkled all over the ground, and <b>2027 is painted on the floor</b> all over the island like the poster. <b>Marina Bay / CBD goes crazy</b> with light beams, a glowing promenade, reflections on the bay water and fireworks — look for the <b>dashed gold ring and 🎆 marker</b> on the map and minimap. <b>No snow and no snowmen</b> — this is New Year, not Christmas!'},
    {icon:'🪧',title:'Giant 2027 signs at stations & landmarks',body:'Every <b>MRT/MTR station</b> gets a <b>big glowing 2027 sign with party balloons</b> and <b>purple-and-gold string lights</b> twinkling over it, and <b>landmarks get 2027 signs</b> as well — so wherever you walk, <b>2027 is everywhere</b>.'},
-   {icon:'🌌',title:'Special purple battle background',body:'Battles during the event happen under the <b>special New Year background</b>: deep purple night, <b>fireworks in the sky</b>, a <b>giant glowing 2027</b> behind the Pokémon and a snowy floor. Pokémon you catch during the event keep a <b>🎆 New Year 2027 catch card</b> in Storage forever.'},
+   {icon:'🌌',title:'Special purple battle background',body:'Battles during the event happen under the <b>special New Year background</b>: deep purple night, <b>fireworks in the sky</b>, a <b>giant glowing 2027</b> behind the Pokémon and a purple party floor. Pokémon you catch during the event keep a <b>🎆 New Year 2027 catch card</b> in Storage forever.'},
    {icon:'🎩',title:'10 New Year costumes — official sprites, normal + shiny',body:'All <b>10 costumes</b> spawn in the wild, plus <b>🚂 Train Falinks</b> and <b>🔥 Entei Hat Pikachu</b> (red Entei hood, grey mask with red-ringed eyes, green spiral cape) as <b>research-only</b> rewards, every one fitted neatly over the <b>official Souls sprite</b> (the Pokémon itself is never redrawn), with a <b>shiny version at 1 in 30</b>: <b>🎉 Party Pichu</b> (purple-and-gold party hat) · <b>🎩 Top Hat Hoothoot</b> and <b>🎩 Top Hat Noctowl</b> (gold top hats, Noctowl with a gold bow tie) · <b>🎆 2027 Hat Blacephalon</b> (colourful 2027 hat + black bow tie) · <b>👘 Kimono Pikachu</b> (black haori, white crests and cord, striped hakama) · <b>🪭 Festival Pikachu</b> (light blue kimono, dark hakama, red flame headband, green and orange fans) · <b>🐺 Lucario Hat Pikachu</b> · <b>🐉 Rayquaza Hat Pikachu</b> · <b>🐸 Greninja Hat Pikachu</b> (blue hood, pink tongue scarf, Poké Ball pendant) · <b>😴 Snorlax Pikachu</b> (teal hood with cream face frame, claw paws, cream belly, blue buttons). Nicknames show on the purple map label; battle, Pokédex and Storage use the real official name, and caught costumes keep their outfit forever.'},
-   {icon:'🎇',title:'Every costume has its OWN firework show!',body:'No Santa sleigh this time — when a New Year costume Pokémon appears near you, <b>its own themed firework show lights up the sky first and it spawns out of the firework</b>: <b>Party Pichu</b> gets a <b>Pikachu lightning</b> burst, <b>Snorlax Pikachu</b> a sleepy <b>Zzz burst</b>, <b>Rayquaza Hat Pikachu</b> a <b>dragon-sky</b> swirl, <b>2027 Hat Blacephalon</b> an <b>Ultra Beast portal</b>, <b>Top Hat Noctowl</b> glowing <b>owl-eye rings</b>, <b>Top Hat Hoothoot</b> a <b>clock burst</b>, <b>Kimono Pikachu</b> <b>sakura petals</b>, <b>Festival Pikachu</b> twin <b>festival fans</b>, <b>Lucario Hat Pikachu</b> a blue <b>aura sphere</b> and <b>Greninja Hat Pikachu</b> a spinning <b>water shuriken</b>. You are guaranteed <b>at least 1 costume Pokémon and 3 event Pokémon near you</b>, event Pokémon have <b>boosted IVs and CP ×1.25</b> with a purple-and-gold sparkle ring, a costume Pokémon <b>on your screen cannot despawn</b>, and non-legendary costumes <b>never flee</b> (costume Blacephalon can flee 50% after breaking out of a ball — bring your best balls!).'},
+   {icon:'🎇',title:'Every costume has its OWN firework show!',body:'No Santa sleigh this time — when a New Year costume Pokémon appears near you, a <b>super big, bright, sky-filling drone + firework show</b> lights up first: rockets fan into the sky, <b>hundreds of drone lights form the actual Pokémon shape</b> with a glowing <b>2027</b> above it, star, heart and spiral bursts join in, and it <b>spawns out of the giant finale burst</b> so you cannot miss it: <b>Party Pichu</b> gets a <b>Pikachu lightning</b> burst, <b>Snorlax Pikachu</b> a sleepy <b>Zzz burst</b>, <b>Rayquaza Hat Pikachu</b> a <b>dragon-sky</b> swirl, <b>2027 Hat Blacephalon</b> an <b>Ultra Beast portal</b>, <b>Top Hat Noctowl</b> glowing <b>owl-eye rings</b>, <b>Top Hat Hoothoot</b> a <b>clock burst</b>, <b>Kimono Pikachu</b> <b>sakura petals</b>, <b>Festival Pikachu</b> twin <b>festival fans</b>, <b>Lucario Hat Pikachu</b> a blue <b>aura sphere</b> and <b>Greninja Hat Pikachu</b> a spinning <b>water shuriken</b>. You are guaranteed <b>at least 1 costume Pokémon and 3 event Pokémon near you</b>, event Pokémon have <b>boosted IVs and CP ×1.25</b> with a purple-and-gold sparkle ring, a costume Pokémon <b>on your screen cannot despawn</b>, and non-legendary costumes <b>never flee</b> (costume Blacephalon can flee 50% after breaking out of a ball — bring your best balls!).'},
    {icon:'🐺',title:'NEW — Lucario New Year Ball (same buff as the Christmas Ball!)',body:'Meet the <b>New Year Ball</b>: a 3D Lucario ball with <b>blue ears, black side spikes, a black-and-blue top, cream bottom and a white button</b>. It has <b>exactly the same buff the Christmas Ball had: ×12 catch power against event and costume Pokémon, ×10 against everything else</b> — stronger than a Safari Ball either way. <b>Every Christmas Ball in your bag has become a New Year Ball</b> (same count, nothing lost), and the Christmas Ball is gone from the bag. Earn more from <b>station Poké Ball fireworks</b> and <b>New Year Research</b> below!'},
    {icon:'✉',title:'New Year Research — 5 stages, Lucario Balls at every stage',body:'Timed research in the <b>Research menu</b> for <b>Dec 31 – Jan 4</b>: catch New Year event Pokémon to complete each stage. <b>Catch 5</b> → Party Pichu encounter + <b>New Year Ball ×10</b>. <b>Catch 15</b> → Kimono Pikachu + <b>New Year Ball ×10</b> + Rare Candy ×5. <b>Catch 25</b> → <b>research-only 🚂 Train Falinks</b> (black steam train formation with brass front and carriages) + <b>New Year Ball ×15</b>. <b>Catch 35</b> → <b>research-only 🔥 Entei Hat Pikachu</b> (red Entei hood, grey mask, green spiral cape, with its own Entei sacred-fire show) + <b>New Year Ball ×15</b>. <b>Catch 50</b> → <b>FINAL: guaranteed SHINY ENTEI + New Year Ball ×20 + Rare Candy ×10</b>. Every research Pokémon is <b>guaranteed 2★ or better and will not flee</b>.'},
    {icon:'🎆',title:'Station Poké Ball fireworks — drops 5 balls!',body:'Walk up to any <b>MRT/MTR station</b> with a glowing <b>🎆 ×5</b> sign and a <b>Poké Ball firework bursts over the station</b>. The firework shows a <b>random ball type from all 9 ball types</b> — Poké, Great, Ultra, Net, Safari, <b>New Year (Lucario) Ball</b>, Quick, Beast and even <b>Master Ball</b> — with the real ball icon and its name written out, and it <b>drops exactly 5 of that ball</b> into your bag. Each station firework <b>comes back 30 minutes</b> after it bursts, so tour the stations and collect them all!'},
