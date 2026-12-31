@@ -988,6 +988,63 @@ button:active{transform:scale(.94)}
 @media(max-width:640px){.train-window-row{left:104px;gap:6px}.train-window-row i{width:25px}.train-door.d3{left:40%}.train-door.d4{left:calc(40% + 28px)}.train-door-light.dl2{left:calc(40% + 23px)}.train-psd{display:none}}
 @media(prefers-reduced-motion:reduce){.train-travel .train-unit,.train-travel .tv-window,.train-travel .tv-straps i,.train-travel .tv-skyline,.train-travel .tv-buildings,.train-travel .tv-nylights,.train-travel .tv-posts,.train-travel .tv-lights,.train-travel .tv-pass,.train-travel .train-door-light{animation:none!important;transition:none!important}}
 
+
+/* ===== Real Singapore MRT train (Hayden, Dec 31) =====
+   Silver SMRT/SBS body, dark window band, line-colour stripe, plug
+   doors with windows, cab windshield, LED destination display,
+   operator logo, headlights + tail light, roof AC boxes, bogies.
+   Platform screen doors align exactly with both door pairs and slide
+   with them. Front of the train is the LEFT (it arrives from the
+   right, brakes, then departs left into the ride view). */
+.train-scene{background:linear-gradient(180deg,#8ec9ee 0 46%,#cfe6f2 46% 58%,#7fae8d 58% 74%,#59665f 74% 84%,#39423e 84%)}
+.train-travel.ny .train-scene{background:linear-gradient(180deg,#1d0b42 0 46%,#34156e 46% 62%,#24104d 62% 84%,#170a33 84%)}
+.train-unit{width:84%;left:5%;height:118px;bottom:44px;border-radius:16px 12px 8px 8px;background:linear-gradient(180deg,#f7f9fa 0 30%,#e3e9ec 30% 62%,#c7d1d6 62% 86%,#9fb0b8 86%);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(30,45,55,.35),0 12px 24px rgba(0,0,0,.42)}
+.train-unit::before{top:72px;height:11px;background:var(--mrt-travel,#d94736);box-shadow:0 2px 0 rgba(20,35,45,.45),0 -2px 0 rgba(255,255,255,.7);z-index:1}
+.train-unit::after{content:"";position:absolute;left:2%;right:2%;bottom:0;height:12px;border-radius:0 0 7px 7px;background:linear-gradient(180deg,#4a565e,#2e383e);z-index:1}
+.train-roof{left:13%;right:13%;top:-8px;height:9px;border-radius:6px 6px 2px 2px;background:repeating-linear-gradient(90deg,#d3dde1 0 58px,#93a5ad 58px 66px);box-shadow:inset 0 2px 0 #fff}
+.train-cab{left:0;top:0;width:8.5%;height:60%;border-radius:16px 8px 6px 0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0 18%,transparent 34%),linear-gradient(165deg,#41687e,#122c3c 72%);box-shadow:inset 0 0 0 2px rgba(15,35,48,.55);z-index:2}
+.train-dest{left:10%;top:6px;max-width:34%;background:#10151a;color:#ffb347;border:1px solid rgba(255,179,71,.5);border-radius:4px;padding:2px 9px;font:800 .72rem "Azeret Mono",monospace;letter-spacing:.05em;z-index:3}
+.train-logo{position:absolute;right:2.2%;top:7px;font:900 .78rem "Nunito Sans",sans-serif;letter-spacing:.04em;z-index:3}
+.train-gangway{position:absolute;left:48.6%;top:0;bottom:12px;width:3px;background:rgba(35,50,60,.4);z-index:1}
+.train-window-row{left:0;right:0;top:0;gap:0;z-index:1}
+.train-window-row::before{content:"";position:absolute;left:9.5%;right:1.8%;top:31px;height:35px;border-radius:7px;background:linear-gradient(180deg,#263b47,#16262f);box-shadow:inset 0 0 0 2px rgba(15,35,48,.5)}
+.train-window-row i{position:absolute;top:36px;width:5.4%;height:25px;border-radius:4px;background:radial-gradient(circle at 50% 82%,rgba(18,30,40,.92) 0 6px,transparent 7px),linear-gradient(165deg,#b9ddef,#33596e 74%);box-shadow:inset 0 0 0 2px rgba(15,35,48,.4)}
+.train-window-row i:nth-child(1){left:11%}.train-window-row i:nth-child(2){left:17.5%}.train-window-row i:nth-child(3){left:24%}
+.train-window-row i:nth-child(4){left:40%}.train-window-row i:nth-child(5){left:46.5%}.train-window-row i:nth-child(6){left:53%}.train-window-row i:nth-child(7){left:59.5%}
+.train-window-row i:nth-child(8){left:76%}.train-window-row i:nth-child(9){left:82.5%}.train-window-row i:nth-child(10){left:89%}
+.train-travel.ny .train-window-row i{background:radial-gradient(circle at 50% 82%,rgba(30,20,10,.9) 0 6px,transparent 7px),linear-gradient(165deg,#ffeec0,#d99a45 78%)}
+.train-door{top:12px;width:clamp(16px,3.6%,28px);height:102px;border-radius:4px;background:linear-gradient(180deg,#dde6ea,#b4c3ca 70%,#93a7b0);box-shadow:inset 0 0 0 2px rgba(70,92,104,.75);transition:transform .6s cubic-bezier(.35,.7,.25,1);z-index:2}
+.train-door::before{left:4px;right:4px;top:24px;height:36px;border-radius:4px;background:linear-gradient(165deg,#a9d2e8,#2c5a72 75%);box-shadow:inset 0 0 0 2px rgba(20,40,52,.4)}
+.train-door.d3{left:30%;right:auto}.train-door.d4{left:calc(30% + clamp(16px,3.6%,28px));right:auto}
+.train-door.d1{left:66%;right:auto}.train-door.d2{left:calc(66% + clamp(16px,3.6%,28px));right:auto}
+.train-travel.doors-open .train-door.d1,.train-travel.doors-open .train-door.d3{transform:translateX(-100%)}
+.train-travel.doors-open .train-door.d2,.train-travel.doors-open .train-door.d4{transform:translateX(100%)}
+.train-door-light{top:3px;z-index:3}
+.train-door-light.dl2{left:calc(30% + clamp(16px,3.6%,28px) - 4px);right:auto}
+.train-door-light.dl1{left:calc(66% + clamp(16px,3.6%,28px) - 4px);right:auto}
+.train-headlight{left:7px;bottom:36px;width:11px;height:11px;z-index:3}
+.train-headlight.h2{bottom:20px}
+.train-taillight{position:absolute;right:7px;bottom:28px;width:9px;height:9px;border-radius:50%;background:#ff4b3e;box-shadow:0 0 12px 4px rgba(255,60,45,.65);z-index:3}
+.train-bogie{bottom:-14px;width:76px;height:15px;background:#242e33}
+.train-track{bottom:22px}
+.train-platform{height:26px;background:repeating-linear-gradient(90deg,#a7b2b8 0 34px,#8b979e 34px 36px);box-shadow:inset 0 4px 0 #ffd94d,inset 0 7px 0 rgba(60,70,76,.55)}
+/* Platform screen doors: glass wall over the train, sliding panels
+   exactly over both door pairs (same % geometry as the train unit). */
+.train-psd{left:5%;right:auto;width:84%;bottom:26px;height:110px;z-index:4;background:linear-gradient(180deg,rgba(175,218,238,.20),rgba(175,218,238,.08)),repeating-linear-gradient(90deg,transparent 0 62px,rgba(200,228,240,.5) 62px 65px);border-top:3px solid rgba(210,235,245,.8);border-radius:6px 6px 0 0}
+.train-psd i{bottom:0;width:clamp(16px,3.6%,28px);height:110px;border:2px solid rgba(205,232,244,.9);border-bottom:0;border-radius:5px 5px 0 0;background:linear-gradient(180deg,rgba(190,226,242,.42),rgba(190,226,242,.20));transition:transform .6s cubic-bezier(.35,.7,.25,1);opacity:1}
+.train-psd i:nth-child(1){left:30%;right:auto}.train-psd i:nth-child(2){left:calc(30% + clamp(16px,3.6%,28px));right:auto}
+.train-psd i:nth-child(3){left:66%;right:auto}.train-psd i:nth-child(4){left:calc(66% + clamp(16px,3.6%,28px));right:auto}
+.train-travel.doors-open .train-psd i:nth-child(1),.train-travel.doors-open .train-psd i:nth-child(3){transform:translateX(-100%)}
+.train-travel.doors-open .train-psd i:nth-child(2),.train-travel.doors-open .train-psd i:nth-child(4){transform:translateX(100%)}
+/* Phase fixes: station sign + PSD stay while the train departs;
+   they only go away for the interior ride view. */
+.train-travel.ph-depart .train-psd,.train-travel.ph-depart .train-sign{opacity:1}
+.train-travel.ph-ride .train-psd,.train-travel.ph-ride .train-sign,.train-travel.ph-ride .train-track,.train-travel.ph-ride .train-platform{opacity:0}
+/* Interior: window pillars + seat backs over the parallax */
+.tv-window::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 32.5%,rgba(16,29,36,.92) 32.5% 34%,transparent 34% 65.5%,rgba(16,29,36,.92) 65.5% 67%,transparent 67%)}
+.tv-interior::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13%;background:repeating-linear-gradient(90deg,#31556b 0 64px,#24414f 64px 72px);border-top:4px solid #7fb6c9;border-radius:10px 10px 0 0}
+@media(max-width:640px){.train-psd{display:block}.train-dest{font-size:.58rem;max-width:42%}.train-logo{font-size:.62rem}.train-window-row i{height:22px}}
+
 </style>
 </head>
 <body>
@@ -1060,7 +1117,7 @@ button:active{transform:scale(.94)}
 </div>
 
 <div class="overlay hidden" id="mrtOverlay" role="dialog" aria-modal="true" aria-labelledby="mrtTitle"><div class="modal mrt-modal"><div class="drawer-head"><div><h2 id="mrtTitle">Ride the MRT</h2><p class="mrt-origin" id="mrtOrigin"><span class="mrt-dot"></span><span>Choose a destination</span></p></div><button class="close" id="closeMrt" type="button" aria-label="Close">×</button></div><div class="mrt-lines" id="mrtDestinations"></div></div></div>
-<div class="train-travel hidden" id="trainTravel" aria-live="polite"><strong id="trainRouteText">Boarding…</strong><div class="train-scene"><div class="train-skyline" aria-hidden="true"></div><div class="train-sign" aria-hidden="true"><span id="trainSignText">Station</span><b class="train-sign-ny">🎆 2027</b></div><div class="train-view"><div class="tv-window"><span class="tv-skyline"></span><span class="tv-buildings"></span><span class="tv-nylights"></span><span class="tv-posts"></span><span class="tv-lights"></span><span class="tv-pass"><b id="tvPassText">Station</b></span><span class="tv-glass"></span></div><div class="tv-interior" aria-hidden="true"><span class="tv-route-strip"><i></i><i></i><i></i><i></i><i></i></span><span class="tv-straps"><i></i><i></i><i></i><i></i></span><span class="tv-pole"></span></div></div><div class="train-unit"><span class="train-roof" aria-hidden="true"></span><span class="train-cab" aria-hidden="true"></span><span class="train-dest" id="trainDestText">—</span><span class="train-window-row"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="train-door-light dl1" aria-hidden="true"></span><span class="train-door-light dl2" aria-hidden="true"></span><span class="train-door d3"></span><span class="train-door d4"></span><span class="train-door d1"></span><span class="train-door d2"></span><span class="train-headlight" aria-hidden="true"></span><span class="train-bogie b1" aria-hidden="true"></span><span class="train-bogie b2" aria-hidden="true"></span></div><div class="train-psd" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="train-track" aria-hidden="true"></div><div class="train-platform"></div><p class="train-stop" id="trainStopText"></p></div><div class="train-route"><span></span></div><small id="trainLineText">Fast travel · tap to skip</small></div>
+<div class="train-travel hidden" id="trainTravel" aria-live="polite"><strong id="trainRouteText">Boarding…</strong><div class="train-scene"><div class="train-skyline" aria-hidden="true"></div><div class="train-sign" aria-hidden="true"><span id="trainSignText">Station</span><b class="train-sign-ny">🎆 2027</b></div><div class="train-view"><div class="tv-window"><span class="tv-skyline"></span><span class="tv-buildings"></span><span class="tv-nylights"></span><span class="tv-posts"></span><span class="tv-lights"></span><span class="tv-pass"><b id="tvPassText">Station</b></span><span class="tv-glass"></span></div><div class="tv-interior" aria-hidden="true"><span class="tv-route-strip"><i></i><i></i><i></i><i></i><i></i></span><span class="tv-straps"><i></i><i></i><i></i><i></i></span><span class="tv-pole"></span></div></div><div class="train-unit"><span class="train-roof" aria-hidden="true"></span><span class="train-cab" aria-hidden="true"></span><span class="train-dest" id="trainDestText">—</span><span class="train-logo" id="trainOperator" aria-hidden="true">SMRT</span><span class="train-gangway" aria-hidden="true"></span><span class="train-window-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="train-door-light dl1" aria-hidden="true"></span><span class="train-door-light dl2" aria-hidden="true"></span><span class="train-door d3"></span><span class="train-door d4"></span><span class="train-door d1"></span><span class="train-door d2"></span><span class="train-headlight" aria-hidden="true"></span><span class="train-headlight h2" aria-hidden="true"></span><span class="train-taillight" aria-hidden="true"></span><span class="train-bogie b1" aria-hidden="true"></span><span class="train-bogie b2" aria-hidden="true"></span></div><div class="train-psd" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="train-track" aria-hidden="true"></div><div class="train-platform"></div><p class="train-stop" id="trainStopText"></p></div><div class="train-route"><span></span></div><small id="trainLineText">Fast travel · tap to skip</small></div>
 <div class="overlay hidden" id="battleOverlay" role="dialog" aria-modal="true" aria-labelledby="battleWildName">
   <div class="modal battle-modal"><div class="battle-stage"><div class="battle-scenery" aria-hidden="true"><span class="stadium-light left"></span><span class="stadium-light right"></span></div><span class="scene-label" id="sceneLabel">Singapore</span><span class="raid-timer hidden" id="raidTimer">TIME 5:00</span><div class="encounter-intro" id="encounterIntro" aria-hidden="true"><span class="ei-rays"></span><span class="ei-flash"></span><strong id="eiTitle"></strong><small id="eiSub"></small></div><div class="cine-bar top" aria-hidden="true"></div><div class="cine-bar bottom" aria-hidden="true"></div><div class="shiny-burst" id="shinyBurst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="catch-celebration" id="catchCelebration" aria-hidden="true"><div class="cc-card"><span class="ui-sprite cc-sprite" id="ccSprite"></span><strong id="ccTitle">Gotcha!</strong><span id="ccName"></span><span class="cc-new hidden" id="ccNew">New Pokédex entry!</span><span class="cc-stars hidden" id="ccStars"></span><span id="ccMeta"></span></div></div><div class="move-fx" id="moveFx" aria-hidden="true"><i></i><i></i><i></i></div><div class="transform-fx" id="transformFx" aria-hidden="true"><span class="transform-sky"></span><span class="transform-column"></span><span class="transform-sigil"></span><span class="transform-ring ring-a"></span><span class="transform-ring ring-b"></span><span class="mega-helix"><svg viewBox="0 0 100 200" aria-hidden="true"><line x1="50.0" y1="6.0" x2="50.0" y2="6.0" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="78.5" y1="24.8" x2="21.5" y2="24.8" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="67.6" y1="43.6" x2="32.4" y2="43.6" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="32.4" y1="62.4" x2="67.6" y2="62.4" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="21.5" y1="81.2" x2="78.5" y2="81.2" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="50.0" y1="100.0" x2="50.0" y2="100.0" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="78.5" y1="118.8" x2="21.5" y2="118.8" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="67.6" y1="137.6" x2="32.4" y2="137.6" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="32.4" y1="156.4" x2="67.6" y2="156.4" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="21.5" y1="175.2" x2="78.5" y2="175.2" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><line x1="50.0" y1="194.0" x2="50.0" y2="194.0" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><path d="M50.0 6.0 L59.3 10.7 L67.6 15.4 L74.3 20.1 L78.5 24.8 L80.0 29.5 L78.5 34.2 L74.3 38.9 L67.6 43.6 L59.3 48.3 L50.0 53.0 L40.7 57.7 L32.4 62.4 L25.7 67.1 L21.5 71.8 L20.0 76.5 L21.5 81.2 L25.7 85.9 L32.4 90.6 L40.7 95.3 L50.0 100.0 L59.3 104.7 L67.6 109.4 L74.3 114.1 L78.5 118.8 L80.0 123.5 L78.5 128.2 L74.3 132.9 L67.6 137.6 L59.3 142.3 L50.0 147.0 L40.7 151.7 L32.4 156.4 L25.7 161.1 L21.5 165.8 L20.0 170.5 L21.5 175.2 L25.7 179.9 L32.4 184.6 L40.7 189.3 L50.0 194.0" fill="none" stroke="#7df3ff" stroke-width="5" stroke-linecap="round"/><path d="M50.0 6.0 L40.7 10.7 L32.4 15.4 L25.7 20.1 L21.5 24.8 L20.0 29.5 L21.5 34.2 L25.7 38.9 L32.4 43.6 L40.7 48.3 L50.0 53.0 L59.3 57.7 L67.6 62.4 L74.3 67.1 L78.5 71.8 L80.0 76.5 L78.5 81.2 L74.3 85.9 L67.6 90.6 L59.3 95.3 L50.0 100.0 L40.7 104.7 L32.4 109.4 L25.7 114.1 L21.5 118.8 L20.0 123.5 L21.5 128.2 L25.7 132.9 L32.4 137.6 L40.7 142.3 L50.0 147.0 L59.3 151.7 L67.6 156.4 L74.3 161.1 L78.5 165.8 L80.0 170.5 L78.5 175.2 L74.3 179.9 L67.6 184.6 L59.3 189.3 L50.0 194.0" fill="none" stroke="#ff7ad9" stroke-width="5" stroke-linecap="round"/><circle cx="50.0" cy="6.0" r="5" fill="#dffaff"/><circle cx="78.5" cy="24.8" r="5" fill="#dffaff"/><circle cx="67.6" cy="43.6" r="5" fill="#dffaff"/><circle cx="32.4" cy="62.4" r="5" fill="#dffaff"/><circle cx="21.5" cy="81.2" r="5" fill="#dffaff"/><circle cx="50.0" cy="100.0" r="5" fill="#dffaff"/><circle cx="78.5" cy="118.8" r="5" fill="#dffaff"/><circle cx="67.6" cy="137.6" r="5" fill="#dffaff"/><circle cx="32.4" cy="156.4" r="5" fill="#dffaff"/><circle cx="21.5" cy="175.2" r="5" fill="#dffaff"/><circle cx="50.0" cy="194.0" r="5" fill="#dffaff"/><circle cx="50.0" cy="6.0" r="5" fill="#ffe3f6"/><circle cx="21.5" cy="24.8" r="5" fill="#ffe3f6"/><circle cx="32.4" cy="43.6" r="5" fill="#ffe3f6"/><circle cx="67.6" cy="62.4" r="5" fill="#ffe3f6"/><circle cx="78.5" cy="81.2" r="5" fill="#ffe3f6"/><circle cx="50.0" cy="100.0" r="5" fill="#ffe3f6"/><circle cx="21.5" cy="118.8" r="5" fill="#ffe3f6"/><circle cx="32.4" cy="137.6" r="5" fill="#ffe3f6"/><circle cx="67.6" cy="156.4" r="5" fill="#ffe3f6"/><circle cx="78.5" cy="175.2" r="5" fill="#ffe3f6"/><circle cx="50.0" cy="194.0" r="5" fill="#ffe3f6"/></svg></span><span class="transform-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong id="transformTitle">TERASTALLIZE</strong><small id="transformSubtitle">Crystalline energy unleashed</small></div><div class="fighter wild" id="wildFighter"><span class="raid-crown hidden" id="raidCrown"></span><span class="max-clouds hidden" id="maxClouds"><i></i><i></i><i></i></span><div class="battle-tag"><div class="tag-row"><span id="battleWildName">Wild Pokémon</span><span id="wildHpText">100 HP</span></div><div class="battle-cp-row"><span id="wildCp">CP 10</span><span id="wildShiny" class="shiny-label hidden">SHINY</span></div><div class="type-badges" id="wildTypes"></div><div class="hp-track"><span class="hp-fill" id="wildHp"></span></div><div class="shield-track hidden" id="shieldTrack"><span id="shieldFill"></span></div></div><div class="battle-sprite" id="wildSprite"></div><span class="catch-difficulty" id="catchDifficulty" aria-label="Catch difficulty"></span></div><div class="fighter ally" id="allyFighter"><div class="battle-sprite" id="allySprite"></div><div class="battle-tag"><div class="tag-row"><span id="battleBuddyName">Buddy</span><span id="allyHpText">100 HP</span></div><div class="battle-cp-row"><span id="allyCp">CP 10</span><span id="allyShiny" class="shiny-label hidden">SHINY</span></div><div class="type-badges" id="allyTypes"></div><div class="hp-track"><span class="hp-fill" id="allyHp"></span></div></div></div><div class="capture-fx" id="captureFx" aria-hidden="true"><span class="catch-beam"></span><span class="catch-vortex"></span><span class="catch-ring"></span><span class="catch-flash"></span><span class="catch-ground-shadow"></span><span class="catch-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="catch-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong class="catch-gotcha">Gotcha!</strong><span class="catch-ball"><img id="thrownBallImage" src="assets/90ef5ef26755.png" alt="" loading="lazy" decoding="async"></span></div></div><div class="battle-controls"><div class="battle-tabs" id="battleTabs" role="tablist" aria-label="Battle panels"><button type="button" class="btab active" data-btab="moves" role="tab" id="btabMoves">Moves</button><button type="button" class="btab" data-btab="balls" role="tab" id="btabBalls">Balls <span class="btab-count" id="battleBallCount"></span></button></div><p class="battle-message" id="battleMessage">A wild Pokémon appeared!</p><div class="battle-actions"><div class="style-set" role="group" aria-label="Battle style — Legends style"><span>STYLE</span><button class="style-btn" data-style="agile" type="button">Agile<small>weaker · dodges counters</small></button><button class="style-btn active" data-style="standard" type="button">Standard<small>balanced</small></button><button class="style-btn" data-style="strong" type="button">Strong<small>+50% dmg · harder counters</small></button></div><div class="attack-set" id="attackSet"></div><div class="catch-set" id="catchSet"></div><div class="form-set hidden" id="formSet"><button class="form-btn" data-form="tera" type="button">Terastallize</button><button class="form-btn" data-form="dmax" type="button">Dynamax</button><button class="form-btn" data-form="special" type="button">Special Form</button></div><div class="item-set" id="itemSet"><button class="item-btn" id="battlePotionBtn" type="button">Potion</button><button class="item-btn" id="battleReviveBtn" type="button">Revive</button></div><button class="cheer-btn hidden" id="cheerBtn" type="button">Cheer · 3 left</button><button class="flee-btn" id="fleeBattle" type="button" aria-label="Run away from this battle">Run Away</button></div></div></div>
 </div>
@@ -1127,10 +1184,10 @@ var forms=[{"path":"abomasnow-mega.webp","name":"Abomasnow Mega","dex":460,"type
 var evo={"1":[2],"10":[11],"100":[101],"1011":[1019],"1012":[1013],"102":[103],"104":[105],"108":[463],"109":[110],"11":[12],"111":[112],"112":[464],"114":[465],"116":[117],"118":[119],"120":[121],"122":[866],"123":[212,900],"125":[466],"126":[467],"129":[130],"13":[14],"133":[134,135,136,196,197,470,471,700],"138":[139],"14":[15],"140":[141],"147":[148],"148":[149],"152":[153],"153":[154],"155":[156],"156":[157],"158":[159],"159":[160],"16":[17],"161":[162],"163":[164],"165":[166],"167":[168],"17":[18],"170":[171],"172":[25],"173":[35],"174":[39],"175":[176],"176":[468],"177":[178],"179":[180],"180":[181],"183":[184],"187":[188],"188":[189],"19":[20],"190":[424],"191":[192],"193":[469],"194":[195,980],"198":[430],"2":[3],"200":[429],"203":[981],"204":[205],"206":[982],"207":[472],"209":[210],"21":[22],"211":[904],"215":[461,903],"216":[217],"217":[901],"218":[219],"220":[221],"221":[473],"222":[864],"223":[224],"23":[24],"231":[232],"233":[474],"234":[899],"236":[106,107,237],"238":[124],"239":[125],"240":[126],"246":[247],"247":[248],"25":[26],"252":[253],"253":[254],"255":[256],"256":[257],"258":[259],"259":[260],"261":[262],"263":[264],"264":[862],"265":[266,268],"266":[267],"268":[269],"27":[28],"270":[271],"271":[272],"273":[274],"274":[275],"276":[277],"278":[279],"280":[281],"281":[282,475],"283":[284],"285":[286],"287":[288],"288":[289],"29":[30],"290":[291,292],"293":[294],"294":[295],"296":[297],"30":[31],"300":[301],"304":[305],"305":[306],"307":[308],"309":[310],"315":[407],"316":[317],"318":[319],"32":[33],"320":[321],"322":[323],"325":[326],"328":[329],"329":[330],"33":[34],"331":[332],"333":[334],"339":[340],"341":[342],"343":[344],"345":[346],"347":[348],"349":[350],"35":[36],"353":[354],"355":[356],"356":[477],"361":[362,478],"363":[364],"364":[365],"366":[367,368],"37":[38],"371":[372],"372":[373],"374":[375],"375":[376],"387":[388],"388":[389],"39":[40],"390":[391],"391":[392],"393":[394],"394":[395],"396":[397],"397":[398],"399":[400],"4":[5],"401":[402],"403":[404],"404":[405],"406":[315],"408":[409],"41":[42],"410":[411],"412":[413,414],"415":[416],"418":[419],"42":[169],"420":[421],"422":[423],"425":[426],"427":[428],"43":[44],"431":[432],"433":[358],"434":[435],"436":[437],"44":[45,182],"443":[444],"444":[445],"447":[448],"449":[450],"451":[452],"453":[454],"456":[457],"459":[460],"46":[47],"48":[49],"495":[496],"496":[497],"498":[499],"499":[500],"5":[6],"50":[51],"501":[502],"502":[503],"504":[505],"506":[507],"507":[508],"509":[510],"511":[512],"513":[514],"515":[516],"517":[518],"519":[520],"52":[53,863],"520":[521],"522":[523],"524":[525],"525":[526],"527":[528],"529":[530],"532":[533],"533":[534],"535":[536],"536":[537],"54":[55],"540":[541],"541":[542],"543":[544],"544":[545],"546":[547],"548":[549],"551":[552],"552":[553],"554":[555],"557":[558],"559":[560],"56":[57],"562":[563,867],"564":[565],"566":[567],"568":[569],"57":[979],"570":[571],"572":[573],"574":[575],"575":[576],"577":[578],"578":[579],"58":[59],"580":[581],"582":[583],"583":[584],"585":[586],"588":[589],"590":[591],"592":[593],"595":[596],"597":[598],"599":[600],"60":[61],"600":[601],"602":[603],"603":[604],"605":[606],"607":[608],"608":[609],"61":[62,186],"610":[611],"611":[612],"613":[614],"616":[617],"619":[620],"622":[623],"624":[625],"625":[983],"627":[628],"629":[630],"63":[64],"633":[634],"634":[635],"636":[637],"64":[65],"650":[651],"651":[652],"653":[654],"654":[655],"656":[657],"657":[658],"659":[660],"66":[67],"661":[662],"662":[663],"664":[665],"665":[666],"667":[668],"669":[670],"67":[68],"670":[671],"672":[673],"674":[675],"677":[678],"679":[680],"680":[681],"682":[683],"684":[685],"686":[687],"688":[689],"69":[70],"690":[691],"692":[693],"694":[695],"696":[697],"698":[699],"7":[8],"70":[71],"704":[705],"705":[706],"708":[709],"710":[711],"712":[713],"714":[715],"72":[73],"722":[723],"723":[724],"725":[726],"726":[727],"728":[729],"729":[730],"731":[732],"732":[733],"734":[735],"736":[737],"737":[738],"739":[740],"74":[75],"742":[743],"744":[745],"747":[748],"749":[750],"75":[76],"751":[752],"753":[754],"755":[756],"757":[758],"759":[760],"761":[762],"762":[763],"767":[768],"769":[770],"77":[78],"772":[773],"782":[783],"783":[784],"789":[790],"79":[80,199],"790":[791,792],"8":[9],"803":[804],"808":[809],"81":[82],"810":[811],"811":[812],"813":[814],"814":[815],"816":[817],"817":[818],"819":[820],"82":[462],"821":[822],"822":[823],"824":[825],"825":[826],"827":[828],"829":[830],"83":[865],"831":[832],"833":[834],"835":[836],"837":[838],"838":[839],"84":[85],"840":[841,842,1011],"843":[844],"846":[847],"848":[849],"850":[851],"852":[853],"854":[855],"856":[857],"857":[858],"859":[860],"86":[87],"860":[861],"868":[869],"872":[873],"878":[879],"88":[89],"884":[1018],"885":[886],"886":[887],"891":[892],"90":[91],"906":[907],"907":[908],"909":[910],"910":[911],"912":[913],"913":[914],"915":[916],"917":[918],"919":[920],"92":[93],"921":[922],"922":[923],"924":[925],"926":[927],"928":[929],"929":[930],"93":[94],"932":[933],"933":[934],"935":[936,937],"938":[939],"940":[941],"942":[943],"944":[945],"946":[947],"948":[949],"951":[952],"953":[954],"955":[956],"957":[958],"958":[959],"96":[97],"960":[961],"963":[964],"965":[966],"969":[970],"971":[972],"974":[975],"98":[99],"996":[997],"997":[998],"999":[1000]};
 var $=function(id){return document.getElementById(id)};
 var WORLD_SCALE=10,CAR_SPEED=120,CAMERA_ZOOM=1.45,WORLD_EXPAND=(5/6)*WORLD_SCALE,MAP_SCALE=1.5*WORLD_EXPAND;
-var canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false,desynchronized:true}),fullMapCanvas=$('fullMapCanvas'),fullMapCtx=fullMapCanvas.getContext('2d'),fullMapTransform=null,atlas=new Image(),shinyAtlas=new Image(),WORLD_W=14400*WORLD_EXPAND,WORLD_H=8100*WORLD_EXPAND,dpr=1,viewW=0,viewH=0,cameraX=0,cameraY=0,running=false,last=0,selectedBuddy=null,nearWild=null,currentBattle=null,busy=false,muted=false,traveling=false,mapTrackIndex=0,resumeMapTime=0,spawnRoadLabel='',spawnRoadLabelUntil=0;
+var canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false}) /* no desynchronized: it presents a black canvas on some Windows GPU drivers (Hayden PC, Dec 31) */,fullMapCanvas=$('fullMapCanvas'),fullMapCtx=fullMapCanvas.getContext('2d'),fullMapTransform=null,atlas=new Image(),shinyAtlas=new Image(),WORLD_W=14400*WORLD_EXPAND,WORLD_H=8100*WORLD_EXPAND,dpr=1,viewW=0,viewH=0,cameraX=0,cameraY=0,running=false,last=0,selectedBuddy=null,nearWild=null,currentBattle=null,busy=false,muted=false,traveling=false,mapTrackIndex=0,resumeMapTime=0,spawnRoadLabel='',spawnRoadLabelUntil=0;
 /* The detailed map is cached with overscan. Movement frames only composite that cache and redraw nearby dynamic actors. */
 var staticMapCanvas=document.createElement('canvas'),staticMapCtx=staticMapCanvas.getContext('2d',{alpha:false}),staticMapValid=false,staticMapOriginX=0,staticMapOriginY=0,staticMapCssW=0,staticMapCssH=0,staticMapDpr=1,staticMapMargin=0,nextWorldCheckAt=0,lastDistrictName='',animationFrameId=0,lastSpawnSfxAt=0;
-var mobileMode=matchMedia('(max-width:700px)').matches,coarsePointer=matchMedia('(pointer:coarse)').matches,touchDevice=coarsePointer||navigator.maxTouchPoints>0,compactAtlas=mobileMode||touchDevice,atlasCell=compactAtlas?128:256,atlasSrc=compactAtlas?'assets/a14b299119eb.webp':'assets/1b1162987398.webp',shinyAtlasCell=128,shinyAtlasSrc='assets/04b7d8bb8476.webp';
+var mobileMode=matchMedia('(max-width:700px)').matches,coarsePointer=matchMedia('(pointer:coarse)').matches,touchDevice=coarsePointer||navigator.maxTouchPoints>0,compactAtlas=mobileMode||coarsePointer /* a touchscreen PC (fine pointer) gets the 256px HD atlas, not the 128px mobile one */,atlasCell=compactAtlas?128:256,atlasSrc=compactAtlas?'assets/a14b299119eb.webp':'assets/1b1162987398.webp',shinyAtlasCell=128,shinyAtlasSrc='assets/04b7d8bb8476.webp';
 /* Hi-res shiny artwork (Dec 22): shiny Pokémon used to come from a single
    128px-per-species HOME-render atlas, so at battle size (up to ~390px) they
    were upscaled 3x+ and looked pixelated next to normal Pokémon. Now shiny
@@ -2458,7 +2515,7 @@ function setBuddyFormFromEntry(entry){buddy.form=!!(entry&&entry.form);buddy.pat
    (safe cap that keeps the Dec 21 iPad load fix intact), desktop up to
    2.5x. Touch classes also get a backing-store pixel budget so a big
    tablet screen cannot blow up canvas memory. */
-function renderDeviceClass(){if(!touchDevice)return'desktop';return Math.min(innerWidth,innerHeight)<=700?'phone':'tablet'}
+function renderDeviceClass(){if(!coarsePointer)return'desktop'; /* touchscreen laptops are desktops */return Math.min(innerWidth,innerHeight)<=700?'phone':'tablet'}
 
 /* ===== 60 FPS governor + meter =====
    Watches real frame times on the map. If frames run long (weak GPU,
@@ -2475,12 +2532,18 @@ function perfTier(){return perfStepIdx}
 var perfWinFrames=0,perfWinMs=0,perfWinWorkMs=0,perfBadWins=0,perfGoodWins=0;
 var perfLastChange=0,perfIgnoreUntil=0,perfFpsShown=0,fpsMeterEl=null,fpsMeterText='';
 function perfApplyScale(now){
+  /* Resolution is NEVER cut (Hayden, Dec 31: 480p pixelation). The
+     governor only thins effects/decor via perfTier(); the canvas stays
+     at full device resolution, supersampled toward 4K on desktop.
+     Resizing the canvas here also cleared it to black, so only touch
+     the backing store when its size genuinely changes. */
   perfScale=perfSteps[perfStepIdx];
-  dpr=Math.max(1,adaptiveDpr(viewW,viewH)*perfScale);
-  canvas.width=Math.round(viewW*dpr);canvas.height=Math.round(viewH*dpr);
+  dpr=adaptiveDpr(viewW,viewH);
+  var bw=Math.round(viewW*dpr),bh=Math.round(viewH*dpr);
+  if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh}
   canvas.style.width=viewW+'px';canvas.style.height=viewH+'px';
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=touchDevice?'medium':'high';
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   /* Keep the static map cache: it does not depend on canvas DPR, and
      invalidating it on every governor step caused refresh storms and
      black-map frames at Marina Bay (Hayden, Dec 31). */
@@ -2551,9 +2614,14 @@ function cachedTextWidth(text){
   return w;
 }
 
-function adaptiveDpr(w,h){var cls=renderDeviceClass(),cap=cls==='phone'?2:cls==='tablet'?1.5:2.5,budget=cls==='phone'?2600000:cls==='tablet'?3400000:8500000,d=Math.min(devicePixelRatio||1,cap);if(budget&&w>0&&h>0)d=Math.min(d,Math.sqrt(budget/(w*h)));return Math.max(1,d)}
-function mapCacheDpr(cssW,cssH){var cls=renderDeviceClass(),cap=cls==='phone'?1.5:cls==='tablet'?1.35:1.5,budget=cls==='phone'?2600000:cls==='tablet'?4200000:7200000,full=adaptiveDpr(viewW,viewH);return Math.max(1,Math.min(full,cap,Math.sqrt(budget/Math.max(1,cssW*cssH))))} /* Crisp cache (Dec 31): sized from the FULL adaptive DPR, never the governor-degraded live dpr — a cache baked at 0.75x while the governor was down stayed pixelated forever because nothing refreshed it. Budget stays well under the old 16M px that came back black at Bayfront. */
-function resize(){viewW=innerWidth;viewH=innerHeight;dpr=Math.max(1,adaptiveDpr(viewW,viewH)*perfScale);perfIgnoreUntil=performance.now()+700;canvas.width=Math.round(viewW*dpr);canvas.height=Math.round(viewH*dpr);canvas.style.width=viewW+'px';canvas.style.height=viewH+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=touchDevice?'medium':'high'}addEventListener('resize',resize);resize();
+function adaptiveDpr(w,h){var cls=renderDeviceClass(),cap=cls==='phone'?3.5:3,budget=cls==='phone'?6500000:cls==='tablet'?9500000:12500000,d=Math.min(devicePixelRatio||1,cap);if(cls==='desktop'&&w>0)d=Math.max(d,Math.min(2,3840/w)); /* supersample low-DPR desktops toward a 4K-wide backing store */if(w>0&&h>0)d=Math.min(d,Math.sqrt(budget/(w*h)),7680/Math.max(w,h));return Math.max(1,d)}
+var staticMapDprCap=Infinity; /* lowered only if a cache ever comes back black: cache steps down, live canvas never does */
+function mapCacheDpr(cssW,cssH){var cls=renderDeviceClass(),budget=cls==='phone'?7500000:cls==='tablet'?10000000:12500000,full=adaptiveDpr(viewW,viewH);return Math.max(1,Math.min(full,staticMapDprCap,Math.sqrt(budget/Math.max(1,cssW*cssH))))} /* cache matches the live full-resolution canvas (same DPR), sized by pixel budget over its overscan area */ /* Crisp cache (Dec 31): sized from the FULL adaptive DPR, never the governor-degraded live dpr — a cache baked at 0.75x while the governor was down stayed pixelated forever because nothing refreshed it. Budget stays well under the old 16M px that came back black at Bayfront. */
+function resize(force){viewW=innerWidth;viewH=innerHeight;dpr=adaptiveDpr(viewW,viewH);perfIgnoreUntil=performance.now()+700;var bw=Math.round(viewW*dpr),bh=Math.round(viewH*dpr);if(force||canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh;staticMapValid=false}canvas.style.width=viewW+'px';canvas.style.height=viewH+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}addEventListener('resize',function(){resize()});resize();
+/* Never black: if the GPU drops the 2D context (memory pressure at 4K),
+   ask for it back and rebuild everything instead of staying black. */
+canvas.addEventListener('contextlost',function(e){e.preventDefault();staticMapValid=false;console.warn('Canvas context lost; recovering')});
+canvas.addEventListener('contextrestored',function(){staticMapDprCap=Infinity;resize(true);if(typeof paletteCache!=='undefined')paletteCache=null;console.warn('Canvas context restored')});
 var colorSchemeQuery=matchMedia('(prefers-color-scheme:dark)');if(colorSchemeQuery.addEventListener)colorSchemeQuery.addEventListener('change',function(){staticMapValid=false;if(typeof paletteCache!=='undefined')paletteCache=null});
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var speciesBaseStrength=[0,64,142,236,62,142,240,63,142,239,39,72,178,39,72,178,50,122,216,51,145,52,155,58,157,112,218,60,158,55,128,227,55,128,227,113,217,60,177,95,196,49,159,64,138,221,57,142,61,158,53,149,58,154,64,175,61,159,70,194,60,135,230,62,140,225,61,142,227,60,137,221,67,180,60,137,223,82,175,63,172,65,163,132,62,165,65,166,65,175,61,184,62,142,225,77,66,169,65,166,66,172,65,186,64,149,159,159,77,68,172,69,170,395,87,172,59,154,64,158,68,182,161,100,159,172,173,175,172,40,189,187,101,65,184,184,184,79,71,173,71,173,180,189,261,261,261,60,147,270,306,270,64,142,236,62,142,240,63,142,239,43,145,52,158,53,137,50,140,241,66,161,41,44,42,49,142,64,165,56,128,230,221,88,189,144,225,50,119,207,72,36,149,78,42,151,184,184,81,172,87,118,142,159,58,163,145,86,179,60,158,88,175,177,175,86,66,175,50,151,50,158,144,60,168,116,170,163,66,175,243,66,175,180,163,88,42,159,61,72,73,172,608,261,261,261,60,144,270,306,306,270,62,142,239,62,142,239,62,142,241,56,147,56,147,56,72,178,72,173,44,119,216,44,119,216,54,159,54,154,40,97,233,54,159,59,161,56,154,252,53,160,83,48,126,221,47,166,38,75,52,140,133,133,66,151,239,56,144,59,166,142,142,151,151,140,60,163,61,161,80,175,61,161,165,66,165,126,58,119,234,67,166,62,172,160,160,161,161,58,164,62,164,60,175,71,173,71,173,40,189,147,154,59,159,59,159,161,159,163,52,60,168,58,144,239,69,170,170,170,116,60,147,270,60,147,270,261,261,261,270,270,302,302,306,270,270,64,142,236,62,142,240,63,142,239,49,119,218,50,144,39,134,53,127,235,56,232,70,173,70,173,45,148,148,49,166,142,66,173,55,158,65,166,169,70,174,70,168,173,177,62,158,57,66,168,60,175,58,62,110,144,170,60,144,270,78,57,184,66,184,66,175,60,172,159,66,161,69,67,173,179,241,180,241,187,243,243,245,180,184,184,179,239,241,233,184,236,168,154,261,261,261,306,306,270,302,306,270,216,270,270,270,324,270,62,145,238,62,146,238,62,145,238,51,147,55,130,225,56,156,63,174,63,174,63,174,58,170,53,125,220,59,174,56,137,232,65,149,66,178,390,61,142,227,59,134,229,163,163,62,133,225,52,126,218,56,168,56,168,161,58,123,234,63,168,161,65,170,70,171,172,61,169,71,173,71,177,66,166,66,179,60,165,58,137,221,58,130,221,61,166,61,138,241,67,166,150,63,173,59,162,67,168,165,64,165,61,171,60,154,234,55,142,232,67,170,55,130,234,64,144,243,61,177,180,61,173,165,70,179,170,61,169,68,172,172,70,179,74,179,169,169,60,147,270,72,248,261,261,261,261,261,306,306,270,297,261,270,270,63,142,239,61,143,240,63,142,239,47,148,56,134,175,40,75,185,74,177,61,130,248,70,186,70,173,165,71,163,65,157,234,68,162,68,168,58,169,61,175,64,173,66,100,58,168,72,182,72,104,184,175,151,100,60,158,270,165,62,166,67,173,61,180,49,187,306,306,270,270,270,270,64,147,239,64,147,239,64,147,239,53,124,218,51,146,60,140,225,68,167,167,61,162,56,170,61,61,173,77,175,54,159,50,168,57,142,64,168,68,175,42,102,230,170,172,172,46,186,64,168,144,107,257,154,168,170,152,167,166,170,181,60,147,270,257,257,257,257,40,140,306,306,257,257,257,257,257,257,257,270,270,270,189,243,257,257,270,135,270,62,147,265,62,147,265,62,147,265,55,161,49,128,248,36,117,253,49,159,50,161,122,172,57,170,54,172,48,144,255,52,170,170,63,179,166,56,172,48,176,61,184,62,168,62,178,53,130,255,53,130,255,260,154,179,177,182,169,54,173,165,152,37,166,165,165,166,153,66,175,177,177,177,177,187,54,144,300,335,335,345,77,275,300,290,290,290,290,250,263,175,275,265,102,179,116,62,144,265,62,144,265,62,144,265,51,171,42,141,42,158,48,123,245,61,165,62,167,52,124,255,146,56,124,250,51,263,263,54,173,56,172,68,177,58,170,55,168,67,180,158,61,170,54,165,51,168,59,133,253,49,149,243,63,160,60,175,175,240,70,184,58,171,175,67,182,167,265,166,268,151,260,182,275,285,285,285,285,285,285,285,285,285,285,285,285,64,148,300,60,275,285,285,285,285,295,295,335,335,295,295,170,62,178,278,278,278,275,300,270,295,295,295,295,90,300];
@@ -2886,7 +2954,7 @@ if(w.temperament==='bold'&&distP<130&&now>=w.calmUntil&&!aggroTaken){w.state='al
 if(now>=w.pauseUntil){var thx=w.tx-w.x,thy=w.ty-w.y;if(Math.hypot(thx,thy)<10){var ang=Math.random()*Math.PI*2,rad=25+Math.random()*60;w.tx=w.homeX+Math.cos(ang)*rad;w.ty=w.homeY+Math.sin(ang)*rad;w.pauseUntil=now+2600+Math.random()*4800}else{moveWild(w,Math.atan2(thy,thx),Math.round((w.temperament==='bold'?9:7.5)*pm*10)/10,wdt);moved=true}}}
 if(moved)wildMovedDirty=true}}
 var paletteCache=null;function palette(){if(typeof newyearActive==='function'&&newyearActive())return{sea:'#2e2a4a',sea2:'#1b1833',ocean:'#3a3560',wave:'#cfc8e8',land:'#c6bede',land2:'#d5cdea',land3:'#a79cc6',road:'#37344a',line:'#ffffff',text:'#241f3d',hdb:'#e0daee',hawker:'#c9a86a',condo:'#c2b9de',mark:'#f2ecd8'} /* toned down (Hayden, Dec 31): less colour so roads stay easy to see */;if(paletteCache)return paletteCache;var dark=matchMedia('(prefers-color-scheme:dark)').matches;paletteCache=dark?{sea:'#175263',sea2:'#0d3040',ocean:'#1f6a86',wave:'#9fd4de',land:'#47824a',land2:'#549157',land3:'#38693c',road:'#666c68',line:'#9cc7a0',text:'#f2f8ef',hdb:'#dde0d8',hawker:'#e2b45c',condo:'#a9cfda',mark:'#f2e9cb'}:{sea:'#57b8d6',sea2:'#2f8fb0',ocean:'#2f86a8',wave:'#eafaf5',land:'#8fce62',land2:'#a5d977',land3:'#74b34e',road:'#8f9296',line:'#4c7a4e',text:'#17302c',hdb:'#eae4d3',hawker:'#e0a83e',condo:'#a5d2e0',mark:'#f6eed2'};return paletteCache}
-var staticMapJob=null;
+var staticMapJob=null,staticMapSpare=null;
 function drawStaticMapScene(p){
  var sea=ctx.createLinearGradient(0,0,viewW,viewH);
  sea.addColorStop(0,p.sea);sea.addColorStop(1,p.sea2);
@@ -2933,23 +3001,24 @@ function staticMapCanvasLooksBlack(c,g){
     come back black (Hayden's Bayfront screenshot, Dec 31) — reject it
     and fall back to the simple land map instead of showing black. */
  try{
-  var pts=[[.5,.5],[.25,.25],[.75,.25],[.25,.75],[.75,.75]],dark=0;
+  var pts=[[.5,.5],[.25,.25],[.75,.25],[.25,.75],[.75,.75],[.5,.18],[.5,.82],[.18,.5],[.82,.5]],dark=0;
   for(var i=0;i<pts.length;i++){
    var px=Math.max(0,Math.min(c.width-1,Math.floor(c.width*pts[i][0]))),py=Math.max(0,Math.min(c.height-1,Math.floor(c.height*pts[i][1])));
    var d=g.getImageData(px,py,1,1).data;
-   if(d[0]<4&&d[1]<4&&d[2]<4)dark++;
+   if(d[0]<8&&d[1]<8&&d[2]<8)dark++;
   }
-  return dark>=4;
+  return dark>=7; /* real map palettes are never near-black at 7 of 9 points */
  }catch(ignored){return false}
 }
 function commitStaticMapCache(job){
  if(staticMapCanvasLooksBlack(job.canvas,job.ctx)){
   console.warn('Static map cache came back black; using simple map');
-  staticMapValid=false;staticMapRetryAt=performance.now()+4000;
-  job.canvas.width=job.canvas.height=1; /* release the bad surface */
+  staticMapValid=false;staticMapRetryAt=performance.now()+800;
+  staticMapDprCap=Math.max(1,job.dpr*.72); /* fallback MUST trigger: retry cache smaller; live canvas stays full-res, simple map covers meanwhile */
+  staticMapSpare=job.canvas; /* reuse surface, no GPU allocation churn */
   return false;
  }
- staticMapCanvas=job.canvas;staticMapCtx=job.ctx;
+ staticMapSpare=staticMapCanvas;staticMapCanvas=job.canvas;staticMapCtx=job.ctx;
  staticMapMargin=job.margin;staticMapCssW=job.cssW;staticMapCssH=job.cssH;
  staticMapOriginX=job.originX;staticMapOriginY=job.originY;staticMapDpr=job.dpr;
  staticMapZoom=job.zoom;staticMapRegion=job.region;
@@ -2965,8 +3034,9 @@ function renderStaticMapCache(p){
  var originX=Math.max(0,Math.min(Math.max(0,WORLD_W-cacheWorldW),liveCameraX-margin/CAMERA_ZOOM));
  var originY=Math.max(0,Math.min(Math.max(0,WORLD_H-cacheWorldH),liveCameraY-margin/CAMERA_ZOOM));
  var cacheDpr=mapCacheDpr(cssW,cssH);
- var jobCanvas=document.createElement('canvas');
- jobCanvas.width=Math.max(2,Math.ceil(cssW*cacheDpr));jobCanvas.height=Math.max(2,Math.ceil(cssH*cacheDpr));
+ var jobCanvas=staticMapSpare||document.createElement('canvas');staticMapSpare=null;
+  var jw=Math.max(2,Math.ceil(cssW*cacheDpr)),jh=Math.max(2,Math.ceil(cssH*cacheDpr));
+  if(jobCanvas.width!==jw||jobCanvas.height!==jh){jobCanvas.width=jw;jobCanvas.height=jh}
  var job={
    canvas:jobCanvas,ctx:jobCanvas.getContext('2d',{alpha:false}),
    margin:margin,cssW:cssW,cssH:cssH,originX:originX,originY:originY,dpr:cacheDpr,
@@ -2976,7 +3046,7 @@ function renderStaticMapCache(p){
  function step(){
    if(staticMapJob!==job)return;
    if(job.zoom!==CAMERA_ZOOM||job.region!==regionId){
-     staticMapJob=null;job.canvas.width=job.canvas.height=1;return;
+     staticMapJob=null;staticMapSpare=job.canvas;return;
    }
    var liveCtx2=ctx,liveViewW2=viewW,liveViewH2=viewH,liveCameraX2=cameraX,liveCameraY2=cameraY;
    try{
@@ -2992,8 +3062,7 @@ function renderStaticMapCache(p){
         back off. The old code resized the live cache first, so one
         failed refresh left a permanent black map. */
      console.warn('Static map render failed; using simple map',error);
-     staticMapJob=null;staticMapRetryAt=performance.now()+3000;
-     job.canvas.width=job.canvas.height=1;
+     staticMapJob=null;staticMapRetryAt=performance.now()+1200;staticMapSpare=job.canvas;
      return;
    }finally{
      ctx=liveCtx2;viewW=liveViewW2;viewH=liveViewH2;cameraX=liveCameraX2;cameraY=liveCameraY2;
@@ -3017,18 +3086,22 @@ function staticMapNeedsRefresh(){
  var safety=Math.min(120/CAMERA_ZOOM,staticMapMargin/CAMERA_ZOOM*.55),visibleW=viewW/CAMERA_ZOOM,visibleH=viewH/CAMERA_ZOOM,cacheRight=staticMapOriginX+staticMapCssW/CAMERA_ZOOM,cacheBottom=staticMapOriginY+staticMapCssH/CAMERA_ZOOM;
  return cameraX<staticMapOriginX+safety||cameraY<staticMapOriginY+safety||cameraX+visibleW>cacheRight-safety||cameraY+visibleH>cacheBottom-safety;
 }
-function draw(){spriteTileFrame++;spriteTilesThisFrame=0;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=touchDevice?'medium':'high';var p=palette();markerBoost=CAMERA_ZOOM>=1.1?1:Math.min(1.8,Math.pow(1.1/CAMERA_ZOOM,0.62));var visibleW=viewW/CAMERA_ZOOM,visibleH=viewH/CAMERA_ZOOM;cameraX=Math.max(0,Math.min(WORLD_W-visibleW,player.x-visibleW/2));cameraY=Math.max(0,Math.min(WORLD_H-visibleH,player.y-visibleH/2));var xmasNow=(typeof xmasActive==='function'&&xmasActive());var nyNow=(typeof newyearActive==='function'&&newyearActive());if(xmasNow!==draw._xmasGround||nyNow!==draw._nyGround){draw._xmasGround=xmasNow;draw._nyGround=nyNow;staticMapValid=false}if(staticMapNeedsRefresh()&&!(staticMapValid&&(typeof nyFirework!=='undefined'&&nyFirework||typeof nyStationFirework!=='undefined'&&nyStationFirework)))renderStaticMapCache(p); /* never rebuild the map cache mid-firework: the band spike during a show read as a crash */
+function draw(){spriteTileFrame++;spriteTilesThisFrame=0;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';var p=palette();markerBoost=CAMERA_ZOOM>=1.1?1:Math.min(1.8,Math.pow(1.1/CAMERA_ZOOM,0.62));var visibleW=viewW/CAMERA_ZOOM,visibleH=viewH/CAMERA_ZOOM;cameraX=Math.max(0,Math.min(WORLD_W-visibleW,player.x-visibleW/2));cameraY=Math.max(0,Math.min(WORLD_H-visibleH,player.y-visibleH/2));var xmasNow=(typeof xmasActive==='function'&&xmasActive());var nyNow=(typeof newyearActive==='function'&&newyearActive());if(xmasNow!==draw._xmasGround||nyNow!==draw._nyGround){draw._xmasGround=xmasNow;draw._nyGround=nyNow;staticMapValid=false}if(staticMapNeedsRefresh()&&!(staticMapValid&&(typeof nyFirework!=='undefined'&&nyFirework||typeof nyStationFirework!=='undefined'&&nyStationFirework)))renderStaticMapCache(p); /* never rebuild the map cache mid-firework: the band spike during a show read as a crash */
 var staticDrawn=false;
-if(staticMapValid&&staticMapZoom===CAMERA_ZOOM&&staticMapRegion===regionId){
+/* Opaque sea under everything, every frame: whatever happens to the
+   cache, the map can never present black (Hayden PC, Dec 31). */
+ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0;ctx.fillStyle=p.sea2;ctx.fillRect(0,0,viewW,viewH);
+if(staticMapValid&&staticMapZoom===CAMERA_ZOOM&&staticMapRegion===regionId&&staticMapCanvas.width>2){
  var sx=(cameraX-staticMapOriginX)*CAMERA_ZOOM*staticMapDpr,sy=(cameraY-staticMapOriginY)*CAMERA_ZOOM*staticMapDpr,sw=viewW*staticMapDpr,sh=viewH*staticMapDpr;
- /* Only composite a cache whose source rectangle is real. A stale or
-    out-of-bounds rectangle used to draw nothing over a black canvas,
-    leaving only New Year dashes/bunting visible (Bayfront, Dec 31).
-    Partial coverage gets the simple land map underneath first. */
- if(sx<staticMapCanvas.width&&sy<staticMapCanvas.height&&sx+sw>0&&sy+sh>0){
-  if(sx<0||sy<0||sx+sw>staticMapCanvas.width||sy+sh>staticMapCanvas.height)drawSimpleMap(p);
+ /* Blit only the exact intersection with the cache: an out-of-bounds
+    source rectangle clips/stretches differently per browser and was
+    part of the black-map regression. Partial coverage gets the simple
+    land map underneath first. */
+ var ix0=Math.max(0,sx),iy0=Math.max(0,sy),ix1=Math.min(staticMapCanvas.width,sx+sw),iy1=Math.min(staticMapCanvas.height,sy+sh);
+ if(ix1>ix0&&iy1>iy0){
+  if(ix0>sx||iy0>sy||ix1<sx+sw||iy1<sy+sh)drawSimpleMap(p);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.drawImage(staticMapCanvas,sx,sy,sw,sh,0,0,viewW,viewH);
+  ctx.drawImage(staticMapCanvas,ix0,iy0,ix1-ix0,iy1-iy0,(ix0-sx)/staticMapDpr,(iy0-sy)/staticMapDpr,(ix1-ix0)/staticMapDpr,(iy1-iy0)/staticMapDpr);
   staticDrawn=true;
  }
 }
@@ -3514,7 +3587,8 @@ function fastTravel(from,to,line){
  $('trainRouteText').textContent=from.name+' → '+to.name;
  $('trainLineText').textContent=line.name+(regionId==='hk'?' · MTR':' · MRT')+' · tap to skip';
  var sign=$('trainSignText');if(sign)sign.textContent=from.name;
- var dest=$('trainDestText');if(dest)dest.textContent=to.name;
+ var dest=$('trainDestText');if(dest)dest.textContent=line.id+' \u2192 '+to.name;
+ var oper=$('trainOperator');if(oper){var sbs=(line.id==='NEL'||line.id==='DTL'||line.id==='SPLRT');oper.textContent=regionId==='hk'?'MTR':(sbs?'SBS Transit':'SMRT');oper.style.color=regionId==='hk'?'#a71e32':(sbs?'#6a2a91':'#c8102e')}
  var pass=$('tvPassText');if(pass)pass.textContent=(stopsLabelForRide(line,from,to)||to.name);
  var ny=(typeof newyearActive==='function'&&newyearActive());
  var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -9109,8 +9183,8 @@ function startNewYearFirework(w){
  if(Math.abs(w.x-player.x)>viewW/CAMERA_ZOOM*.62||Math.abs(w.y-player.y)>viewH/CAMERA_ZOOM*.62)return false;
  w.nyPending=true;
  w.pauseUntil=performance.now()+9000;w.calmUntil=performance.now()+9000;w.state='roam';
- nyFirework={w:w,t0:performance.now(),type:w.costume,x:w.x,y:w.y-238,revealed:false};
- try{nyPokemonDronePoints(w)}catch(ignored){} /* precompute drones now, not mid-finale */
+ nyFirework={w:w,t0:performance.now(),type:w.costume,x:w.x,y:w.y-238,revealed:false,pts:null};
+ try{nyQueuePokemonDrones(w,function(pts){if(nyFirework&&nyFirework.w===w)nyFirework.pts=pts})}catch(ignored){} /* chunked across frames, never blocks */
  try{sfxTone(880,.3,'sine',.03,0,660);sfxTone(1318,.22,'sine',.026,.55);sfxTone(1760,.22,'sine',.024,1.15);sfxTone(2093,.3,'sine',.028,1.75);sfxTone(2637,.42,'sine',.03,2.35)}catch(ignored){}
  return true;
 }
@@ -9270,6 +9344,67 @@ function nyBallDronePoints(type){
  var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
  return nyDronePoints('ball-'+type,img,0,0,iw,ih);
 }
+/* Drone points are computed in 4-row slices across frames, starting
+   when the show launches, so the shape is ready by the finale and the
+   player/map keep updating the whole time (Hayden, Dec 31: the game
+   froze until the firework ended). Source is the already-cached sprite
+   tile when there is one, never a synchronous read of the huge atlas. */
+var nyDroneQueue=[];
+function nyQueueDronePoints(key,img,sx,sy,sw,sh,cb){
+ if(nyDroneCache[key]){cb(nyDroneCache[key]);return}
+ if(!img||!(img.naturalWidth||img.width)){cb(null);return}
+ var N=coarsePointer?16:20,c=document.createElement('canvas');c.width=c.height=N;
+ nyDroneQueue.push({key:key,img:img,sx:sx,sy:sy,sw:sw,sh:sh,cb:cb,N:N,c:c,yy:0,pts:[],data:null});
+ if(nyDroneQueue.length===1)requestAnimationFrame(nyDroneStep);
+}
+function nyDroneStep(){
+ var job=nyDroneQueue[0];if(!job)return;
+ try{
+  if(!job.data){var g=job.c.getContext('2d',{willReadFrequently:true});g.drawImage(job.img,job.sx,job.sy,job.sw,job.sh,0,0,job.N,job.N);job.data=g.getImageData(0,0,job.N,job.N).data}
+  var end=Math.min(job.N,job.yy+4),d=job.data,N=job.N;
+  for(var yy=job.yy;yy<end;yy++)for(var xx=0;xx<N;xx++){
+   var idx=(yy*N+xx)*4;
+   if(d[idx+3]>110){
+    var r=Math.min(255,Math.round(d[idx]*.62+255*.38)),gg=Math.min(255,Math.round(d[idx+1]*.62+255*.38)),b=Math.min(255,Math.round(d[idx+2]*.62+255*.38));
+    job.pts.push({x:xx/(N-1)-.5,y:yy/(N-1)-.5,c:'rgb('+r+','+gg+','+b+')',i:job.pts.length});
+   }
+  }
+  job.yy=end;
+  if(job.yy<N){requestAnimationFrame(nyDroneStep);return}
+  var pts=job.pts,capPts=coarsePointer?110:170; /* strict cap: fewer, bigger, brighter drones */
+  if(pts.length>capPts){var thin=[],strideP=pts.length/capPts;for(var ti=0;ti<capPts;ti++)thin.push(pts[Math.floor(ti*strideP)]);pts=thin}
+  pts.forEach(function(pt){var a=pt.i*2.39996;pt.ca=Math.cos(a);pt.sa=Math.sin(a)});
+  pts.sort(function(a,b){return a.c<b.c?-1:a.c>b.c?1:0});
+  if(pts.length){if(Object.keys(nyDroneCache).length>24)nyDroneCache={};nyDroneCache[job.key]=pts}
+  nyDroneQueue.shift();job.cb(pts.length?pts:null);
+ }catch(err){nyDroneQueue.shift();try{job.cb(null)}catch(ignored){}}
+ if(nyDroneQueue.length)requestAnimationFrame(nyDroneStep);
+}
+function nyQueuePokemonDrones(w,cb){
+ try{
+  var tile=(typeof cachedPokemonSprite==='function')?cachedPokemonSprite(w.dex,!!w.shiny):null;
+  if(tile){nyQueueDronePoints('pk'+w.dex+(w.shiny?'s':'n'),tile,0,0,tile.width,tile.height,cb);return}
+ }catch(ignored){}
+ var p=spritePos(w.dex);
+ if(w.shiny){ensureShinyAtlas();nyQueueDronePoints('pk'+w.dex+'s',shinyAtlas,p.col*shinyAtlasCell,p.row*shinyAtlasCell,shinyAtlasCell,shinyAtlasCell,cb)}
+ else nyQueueDronePoints('pk'+w.dex+'n',atlas,p.col*atlasCell,p.row*atlasCell,atlasCell,atlasCell,cb);
+}
+function nyQueueBallDrones(type,cb){
+ var img=ensureBallImage(type);
+ if(!img){cb(null);return}
+ nyQueueDronePoints('ball-'+type,img,0,0,img.naturalWidth||img.width,img.naturalHeight||img.height,cb);
+}
+/* Fit the WHOLE show inside the screen (Hayden, Dec 31: too big to
+   admire). Scales the show down when needed and clamps its centre so
+   the full Pokemon/ball drone shape is visible, still grand + bright. */
+function nyShowFit(cx,cy,bw,bh){
+ var s=Math.min(1,(viewW*.88/CAMERA_ZOOM)/bw,(viewH*.82/CAMERA_ZOOM)/bh);
+ var halfW=bw*s*CAMERA_ZOOM/2,halfH=bh*s*CAMERA_ZOOM/2;
+ var scx=(cx-cameraX)*CAMERA_ZOOM,scy=(cy-cameraY)*CAMERA_ZOOM;
+ scx=halfW*2+16>=viewW?viewW/2:Math.max(halfW+8,Math.min(viewW-halfW-8,scx));
+ scy=halfH*2+16>=viewH?viewH/2:Math.max(halfH+8,Math.min(viewH-halfH-8,scy));
+ return{s:s,cx:cameraX+scx/CAMERA_ZOOM,cy:cameraY+scy/CAMERA_ZOOM};
+}
 function drawNyDrones(pts,cx,cy,size,formK,alpha,now){
  if(!pts||alpha<=.02)return;
  var ease=1-Math.pow(1-Math.max(0,Math.min(1,formK)),3);
@@ -9277,7 +9412,7 @@ function drawNyDrones(pts,cx,cy,size,formK,alpha,now){
  /* Big and bright, but capped: points are colour-sorted so fillStyle
     only changes between colour runs, trig is precomputed, and one
     globalAlpha replaces a state change per drone. Twinkle is dot size. */
- var dot=touchDevice?5.8:6.2,lastC='';
+ var dot=coarsePointer?8.5:8,lastC=''; /* fewer drones, bigger dots: same readable shape, far less fill */
  for(var i=0;i<pts.length;i++){
   var pt=pts[i];
   var sx=cx+pt.ca*size*.95,sy=cy+pt.sa*size*.95-size*.25;
@@ -9302,13 +9437,14 @@ function drawNewYearFirework(){
  if(e>3.5){if(!f.revealed)revealNewYearPokemon(f);nyFirework=null;return}
  var w=f.w;
  var cols=NY_FW_COLORS[f.type]||['#ffd94d','#ff8ac2','#57c8e8'];
+ var fit=nyShowFit(f.x,f.y,760,560);
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  try{
  if(e<.55){
   /* Three rockets fan up from the spawn point into the sky */
   var k=e/.55;
   for(var rk=-1;rk<=1;rk++){
-   var rx=w.x+rk*54*k,ry=(w.y-14)+(f.y-(w.y-14))*k*k+Math.abs(rk)*26*k;
+   var rx=w.x+(fit.cx-w.x)*k+rk*54*k,ry=(w.y-14)+(fit.cy-(w.y-14))*k*k+Math.abs(rk)*26*k;
    ctx.strokeStyle=rk===0?'rgba(255,217,77,.95)':'rgba(255,138,194,.9)';ctx.lineWidth=4;ctx.shadowColor='#ffd94d';ctx.shadowBlur=nyGlow(14);
    ctx.beginPath();ctx.moveTo(rx-rk*10,ry+44);ctx.lineTo(rx,ry);ctx.stroke();
    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(rx,ry,5.6,0,Math.PI*2);ctx.fill();
@@ -9323,6 +9459,7 @@ function drawNewYearFirework(){
   var R=36+162*Math.min(1,t*1.55);
   var alpha=Math.max(0,Math.min(1,(3.45-e)/.95))*.98*Math.min(1,(e-.55)/.1);
   var cx=f.x,cy=f.y;
+   ctx.translate(fit.cx,fit.cy);ctx.scale(fit.s,fit.s);ctx.translate(-cx,-cy); /* whole shape fits the screen */
   /* white flash core as the main burst opens */
   if(e<.95)nyFwDots(cx,cy,10+(e-.55)*150,10,e*2,'#ffffff',4.5,Math.max(0,.95-(e-.55)*2.2));
   /* side bursts join in, left then right then high centre */
@@ -9461,15 +9598,15 @@ function drawNewYearFirework(){
      costume Pokémon spawns out of it. */
   /* Drone light show: drones form the actual Pokémon shape in the sky */
   if(e>1.12){
-   var dronePts=nyPokemonDronePoints(w);
+   var dronePts=f.pts; /* computed in slices since launch; null = shape still forming, bursts carry the show */
    var droneAlpha=alpha*(e>2.95?Math.max(0,1-(e-2.95)/.5):1);
    drawNyDrones(dronePts,cx,cy-6,372,Math.min(1,(e-1.12)/.8),droneAlpha,now/1000);
    if(e>1.7&&e<2.95)nyFwShape('2027',cx,cy-252,54,'#ffd94d',alpha*.95,0,t);
   }
   if(e>2.35){
    var fk=Math.min(1,(e-2.35)/.6),fa=alpha;
-   for(var fb=0;fb<5;fb++){
-    var fx4=cx+(fb-2)*R*.95,fy4=cy-R*(.55+Math.sin(fb/4*Math.PI)*.75);
+   for(var fb=0;fb<3;fb++){ /* strict cap: 3 finale bursts, inside the fitted frame */
+    var fx4=cx+(fb-1)*R*1.15,fy4=cy-R*(.55+Math.sin(fb/2*Math.PI)*.75);
     nyFwShape(NY_FW_KINDS[(fb+2)%NY_FW_KINDS.length],fx4,fy4,20+86*fk,cols[fb%cols.length],fa,fb*1.1+e,t);
    }
    nyFwRing(cx,cy,R*(.7+fk*.85),'#ffd94d',6,fa*.9);
@@ -9555,8 +9692,8 @@ function checkNewYearStationFirework(){
  /* Set the show state FIRST so cleanup is always consistent, and keep
     every side effect guarded: if any one of them hiccups on a phone,
     the +5 balls, the show and the map all carry on regardless. */
- nyStationFirework={x:best.x,y:best.y-248,stationY:best.y,type:type,t0:performance.now()};
- try{nyBallDronePoints(type)}catch(ignored){} /* precompute drones now, not mid-finale */
+ nyStationFirework={x:best.x,y:best.y-248,stationY:best.y,type:type,t0:performance.now(),pts:null};
+ try{nyQueueBallDrones(type,function(pts){if(nyStationFirework&&nyStationFirework.type===type)nyStationFirework.pts=pts})}catch(ignored){}
  try{renderInventory();updateHud()}catch(ignored){}
  try{spawnParticles(best.x,best.y-40,'stars',20);
  addFloatText(best.x,best.y-96,'🎆 '+ballDefs[type].name+' ×5','#ffd94d');
@@ -9651,21 +9788,23 @@ function drawNewYearStationFirework(){
  var f=nyStationFirework,e=(performance.now()-f.t0)/1000;
  if(!(e>=0)||e>3.4||!ballDefs[f.type]||!isFinite(f.x)||!isFinite(f.y)){nyStationFirework=null;return}
  var color=NY_BALL_FIREWORK_COLORS[f.type]||'#ffd94d';
+ var fit=nyShowFit(f.x,f.y,790,600);
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  try{
  if(e<.5){
-  var k=e/.5,ry=f.stationY-16+(f.y-(f.stationY-16))*k*k;
+  var k=e/.5,rx=f.x+(fit.cx-f.x)*k,ry=f.stationY-16+(fit.cy-(f.stationY-16))*k*k;
   ctx.strokeStyle=color;ctx.lineWidth=4.6;ctx.shadowColor=color;ctx.shadowBlur=nyGlow(15);
-  ctx.beginPath();ctx.moveTo(f.x,ry+48);ctx.lineTo(f.x,ry);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(rx,ry+48);ctx.lineTo(rx,ry);ctx.stroke();
   var rocket=ensureBallImage(f.type);
-  if(rocket&&(rocket.naturalWidth||rocket.width))ctx.drawImage(rocket,f.x-24,ry-24,48,48);
-  nyFwDots(f.x,ry+26,14+k*22,9,k*3,color,2.6,.9);
+  if(rocket&&(rocket.naturalWidth||rocket.width))ctx.drawImage(rocket,rx-24,ry-24,48,48);
+  nyFwDots(rx,ry+26,14+k*22,9,k*3,color,2.6,.9);
  }else{
   /* SUPER BIG ball-shaped burst (Hayden, Dec 31): giant glowing ball
      outline with its band + button, drone lights forming the exact ball,
      variety bursts around it, real ball icon + name in the middle.
      Still drops exactly 5 of that ball (granted when it launched). */
   ctx.globalCompositeOperation='lighter';
+  ctx.translate(fit.cx,fit.cy);ctx.scale(fit.s,fit.s);ctx.translate(-f.x,-f.y); /* whole ball shape fits the screen */
   var t=Math.min(1,(e-.5)/2.2),R=44+178*Math.min(1,t*1.6);
   var alpha=Math.max(0,Math.min(1,(3.35-e)/.8))*.98*Math.min(1,(e-.5)/.1);
   if(e<.95)nyFwDots(f.x,f.y,12+(e-.5)*170,12,e*2,'#ffffff',4.5,Math.max(0,.95-(e-.5)*2.1));
@@ -9686,7 +9825,7 @@ function drawNewYearStationFirework(){
   if(e>1.85){var b3=Math.min(1,(e-1.85)/.5);nyFwShape('2027',f.x,f.y-R*1.32,26+52*b3,'#ffd94d',alpha*Math.max(0,1.1-b3),0,t)}
   /* drone lights form the exact ball shape */
   if(e>.95){
-   var ballPts=nyBallDronePoints(f.type);
+   var ballPts=f.pts;
    var ballDroneAlpha=alpha*(e>2.9?Math.max(0,1-(e-2.9)/.45):1);
    drawNyDrones(ballPts,f.x,f.y,352,Math.min(1,(e-.95)/.8),ballDroneAlpha,performance.now()/1000);
   }
@@ -10757,7 +10896,7 @@ function drawNewYearSky(){
  }
  ctx.restore();ctx.globalAlpha=1;
  /* Fireworks along the top */
- var bursts=(nyStationFirework||nyFirework)?0:(touchDevice?1:(perfTier()>=1?2:3)); /* one show at a time: ambient bursts pause during a grand show */
+ var bursts=0; /* NO ambient sky fireworks during gameplay (Hayden, Dec 31: they crashed/froze the game). Only the costume + station shows exist, one at a time, strictly capped. */
  for(var i=0;i<bursts;i++){
   var cycle=touchDevice?4.6:3.4,phase=((t+i*(cycle/bursts)+i*i*.37)%cycle)/cycle;
   var fx=viewW*(.1+.8*((i*.618)%1)),fy=viewH*(.1+.13*((i*.37)%1));
@@ -10775,7 +10914,7 @@ function drawNewYearSky(){
  ctx.globalAlpha=1;
  if(!reduced){
   /* Falling confetti */
-  var confetti=(nyStationFirework||nyFirework)?4:(touchDevice?(perfTier()>=3?0:6):(perfTier()>=1?8:14));
+  var confetti=(nyStationFirework||nyFirework)?0:(coarsePointer?(perfTier()>=3?0:4):(perfTier()>=1?5:8));
   for(var c=0;c<confetti;c++){
    var seed=c*173.31;
    var speed=44+(c%5)*13;
@@ -11106,6 +11245,7 @@ $('newsOverlay').addEventListener('pointerdown',function(e){if(e.target===$('new
 $('newsBtn').onclick=function(){var menu=$('moreMenu');if(menu)menu.classList.add('hidden');$('moreBtn').setAttribute('aria-expanded','false');openNewsQueue(NEWS_POSTS.slice())};
 updateNewsBadge();
 
-})();</script>
+})();
+</script>
 </body>
 </html>
