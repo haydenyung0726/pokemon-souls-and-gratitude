@@ -2832,6 +2832,137 @@ function randomCbdPoint(){
  }
  return null;
 }
+
+/* ===== 🎆 MARINA BAY INSANE SPAWNS + INSANE LIGHTS (Hayden, Jan 1) =====
+   The zone is now MUCH bigger than the bay itself: one huge ellipse over
+   Marina Bay + CBD/Raffles Place + Esplanade + Gardens by the Bay +
+   Marina South + the Kallang edge (radii 3600x2700 world px, about 3x the
+   area of the old dashed ring). Inside it, during the New Year event:
+   - an extra capped pool of Pokémon is packed in (denser in the core),
+   - while you are inside, spawns top up every 2 seconds toward a big
+     nearby target, so catches refill almost immediately,
+   - more Pokémon are drawn on screen at once (still hard-capped, and the
+     cap steps down automatically if frames run long — never pixelated),
+   - the lights cover the whole expanded ellipse: outer light ring,
+     denser promenade string lights, longer search beams, more water
+     reflections and fireworks across the whole zone.
+   Everything is capped by device/perf tier and culled off-screen; no
+   shadowBlur is added. Original map, MRT, save and spawns outside the
+   zone are untouched. */
+var MARINA_INSANE={lat:1.2848,lon:103.8572,rx:3600,ry:2700};
+var marinaInsaneCenterCache=null,marinaInsaneToastIn=false;
+function marinaInsaneCenter(){
+ if(!marinaInsaneCenterCache)marinaInsaneCenterCache=geoToMap(MARINA_INSANE.lat,MARINA_INSANE.lon);
+ return marinaInsaneCenterCache;
+}
+function marinaInsaneScale(x,y){
+ var c=marinaInsaneCenter(),dx=(x-c.x)/MARINA_INSANE.rx,dy=(y-c.y)/MARINA_INSANE.ry;
+ return Math.sqrt(dx*dx+dy*dy);
+}
+function inMarinaInsane(x,y,pad){return regionId==='sg'&&marinaInsaneScale(x,y)<=(pad||1)}
+function marinaInsaneActive(){return regionId==='sg'&&typeof newyearActive==='function'&&newyearActive()}
+function marinaInsanePoint(){
+ var c=marinaInsaneCenter();
+ for(var t=0;t<26;t++){
+  var ang=Math.random()*Math.PI*2;
+  /* 68% packed into the bay/CBD core, 32% spread over the bigger area */
+  var r=Math.sqrt(Math.random())*(Math.random()<.68?.55:1);
+  var x=c.x+Math.cos(ang)*MARINA_INSANE.rx*r,y=c.y+Math.sin(ang)*MARINA_INSANE.ry*r;
+  if(isWorldLand(x,y,16))return{x:x,y:y};
+ }
+ var spots=[[1.2852,103.8546],[1.2834,103.8588],[1.2897,103.8552],[1.2821,103.8637],[1.2840,103.8515],[1.2931,103.8520]];
+ var s=spots[Math.floor(Math.random()*spots.length)],p=geoToMap(s[0],s[1]);
+ return{x:p.x,y:p.y};
+}
+function marinaInsaneNearPoint(){
+ for(var t=0;t<26;t++){
+  var ang=Math.random()*Math.PI*2,dist=250+Math.random()*580;
+  var x=player.x+Math.cos(ang)*dist,y=player.y+Math.sin(ang)*dist;
+  if(inMarinaInsane(x,y,1.02)&&isWorldLand(x,y,16))return{x:x,y:y};
+ }
+ /* Near the edge: aim back toward the bay so refills stay in the zone. */
+ var c=marinaInsaneCenter(),base=Math.atan2(c.y-player.y,c.x-player.x);
+ for(var t2=0;t2<26;t2++){
+  var a2=base+(Math.random()-.5)*1.7,d2=230+Math.random()*520;
+  var x2=player.x+Math.cos(a2)*d2,y2=player.y+Math.sin(a2)*d2;
+  if(inMarinaInsane(x2,y2,1.05)&&isWorldLand(x2,y2,16))return{x:x2,y:y2};
+ }
+ return marinaInsanePoint();
+}
+function makeMarinaInsaneWild(x,y,id){
+ /* About 1 in 6 is a New Year costume/featured Pokémon (research counts
+    those as before); the rest are a huge mix of normal wild species. */
+ if(Math.random()<.16&&typeof NEWYEAR_SPAWNS!=='undefined'&&NEWYEAR_SPAWNS.length){
+  var spec=NEWYEAR_SPAWNS[Math.floor(Math.random()*NEWYEAR_SPAWNS.length)];
+  var cw=makeNewYearWild(spec,x,y,id);
+  if(cw){cw.marinaInsane=true;cw.habitat='Marina Bay · INSANE SPAWNS';return cw}
+ }
+ var species=null;
+ for(var t=0;t<24&&!species;t++){
+  var cand=pokemon[Math.floor(Math.random()*1025)];
+  if(cand&&!legendaryDexSet.has(cand.dex)&&!isMythical(cand.dex)&&!isBeast(cand.dex)&&!isParadox(cand.dex))species=cand;
+ }
+ if(!species)species=pokemon[24];
+ var level=12+Math.floor(Math.random()*34),alpha=Math.random()<1/80;
+ var ivs=alpha?alphaIVs():rollIVs();
+ if(alpha)level=Math.min(50,level+6);
+ var w={kind:'species',id:id,dex:species.dex,name:species.name,type:species.type,types:species.types,
+  stage:species.stage||0,x:x,y:y,habitat:'Marina Bay · INSANE SPAWNS',caught:false,form:false,
+  path:undefined,region:'',formKind:'',costume:'',shadow:false,newyear:false,xmas:false,
+  marinaInsane:true,level:level,cp:Math.round(wildPokemonCP(species.dex,species.stage||0,level,ivs)*1.1),
+  shiny:null,shinyOdds:1/60,ivs:ivs,homeX:x,homeY:y,
+  temperament:Math.random()<.88?'calm':temperamentFor(species),state:'roam',alpha:alpha,faceX:1,tx:x,ty:y,
+  pauseUntil:0,alertUntil:0,calmUntil:0,fleeUntil:0,bornAt:Date.now()};
+ wilds.push(w);
+ return w;
+}
+function setupMarinaInsaneSpawns(){
+ wilds=wilds.filter(function(w){return String(w.id).indexOf('marina-')!==0});
+ if(!marinaInsaneActive())return 0;
+ var total=touchDevice?300:460,made=0;
+ for(var i=0;i<total;i++){
+  var q=marinaInsanePoint();
+  if(makeMarinaInsaneWild(q.x,q.y,'marina-insane-'+i))made++;
+ }
+ wilds.sort(function(a,b){return a.x-b.x});
+ return made;
+}
+/* INSANE spawn rate: every 2s inside the zone, top up toward a big nearby
+   crowd. Batch + total caps keep it fast; far top-ups recycle so Pokémon
+   never pile up in a trail behind you. */
+function ensureMarinaInsaneNearby(){
+ if(!marinaInsaneActive()||!running||currentBattle||traveling||worldGenJob)return;
+ if(!inMarinaInsane(player.x,player.y,1.06)){marinaInsaneToastIn=false;return}
+ if(!marinaInsaneToastIn){
+  marinaInsaneToastIn=true;
+  toast('🎆 MARINA BAY INSANE SPAWNS — Pokémon everywhere, refilling fast!');
+ }
+ wilds=wilds.filter(function(w){
+  if(String(w.id).indexOf('marina-near-')!==0||w.caught||w.nyPending||w===nearWild)return true;
+  var dx=w.x-player.x,dy=w.y-player.y;
+  return dx*dx+dy*dy<=2400*2400||protectedNearPlayer(w,2600)||costumeOnScreen(w);
+ });
+ var R=950,near=0,marinaTotal=0;
+ for(var n=lowerBoundX(wilds,player.x-R);n<wilds.length&&wilds[n].x<=player.x+R;n++){
+  var w=wilds[n];
+  if(w.caught||w.nyPending||w.santaPending)continue;
+  var dx=w.x-player.x,dy=w.y-player.y;
+  if(dx*dx+dy*dy<=R*R)near++;
+ }
+ for(var m=0;m<wilds.length;m++)if(wilds[m].marinaInsane&&!wilds[m].caught)marinaTotal++;
+ var target=touchDevice?34:50;
+ var batchCap=touchDevice?5:9;
+ var totalCap=touchDevice?420:640;
+ var spawned=0;
+ while(near<target&&spawned<batchCap&&marinaTotal<totalCap){
+  var q=marinaInsaneNearPoint();
+  if(!makeMarinaInsaneWild(q.x,q.y,'marina-near-'+Date.now()+'-'+Math.floor(Math.random()*999999)))break;
+  spawned++;near++;marinaTotal++;
+ }
+ if(spawned)wilds.sort(function(a,b){return a.x-b.x});
+}
+setInterval(ensureMarinaInsaneNearby,2000);
+
 function randomWildPoint(){
  var roll=Math.random();
  if(roll<.45){var rp=randomRoadPoint();if(rp)return rp}
@@ -2898,7 +3029,7 @@ function regenerateWorldSpawns(showNotice,options){
  function publishItems(){if(!job.batchItems.length)return;for(var i=0;i<job.batchItems.length;i++)items.push(job.batchItems[i]);job.batchItems=[];items.sort(function(a,b){return a.x-b.x})}
  function progressLabel(){return job.phase==='wilds'?'Wild Pokémon appearing':job.phase==='items'?'Items appearing':'Mass outbreaks forming'}
  function finish(){
-   publishWilds();publishItems();setupOutbreaks();setupChristmasSpawns();setupNewYearSpawns();preservedWilds.forEach(function(w){if(wilds.indexOf(w)===-1){w.id=String(w.id)+'-kept-'+seq;wilds.push(w)}});wilds.sort(function(a,b){return a.x-b.x});items.sort(function(a,b){return a.x-b.x});
+   publishWilds();publishItems();setupOutbreaks();setupChristmasSpawns();setupNewYearSpawns();setupMarinaInsaneSpawns();preservedWilds.forEach(function(w){if(wilds.indexOf(w)===-1){w.id=String(w.id)+'-kept-'+seq;wilds.push(w)}});wilds.sort(function(a,b){return a.x-b.x});items.sort(function(a,b){return a.x-b.x});
    if(worldGenJob===job)worldGenJob=null;
    updateWorldLoading(100,'World ready');
    var wasInitial=job.initial;
@@ -3846,7 +3977,7 @@ function drawCostumeFlare(w,size,drawY,now){
  ctx.drawImage(costumeFlareSprite,w.x-fw/2,drawY+size*.34-fh,fw,fh);
  ctx.restore();
 }
-function drawWilds(camX,camY){var maxMargin=180,maxX=camX+viewW/CAMERA_ZOOM+maxMargin,centerX=camX+viewW/CAMERA_ZOOM/2,centerY=camY+viewH/CAMERA_ZOOM/2,visible=[];for(var n=lowerBoundX(wilds,camX-maxMargin);n<wilds.length&&wilds[n].x<=maxX;n++){var w=wilds[n],size=mapPokemonSize(isDittoDisguise(w)?buddy.dex:w.dex)*(w.form?1.06:1)*(w.alpha?1.4:1)*markerBoost,margin=Math.max(100,size);if(w.shiny==null)w.shiny=Math.random()<(w.shinyOdds||1/120);if(sneakFx&&sneakFx.w===w&&(performance.now()-sneakFx.t0)>sneakFx.tA)continue;if(w.caught||w.santaPending||w.nyPending||w.x<camX-margin||w.x>camX+viewW/CAMERA_ZOOM+margin||w.y<camY-margin||w.y>camY+viewH/CAMERA_ZOOM+margin)continue;visible.push({w:w,size:size,d:(w.x-centerX)*(w.x-centerX)+(w.y-centerY)*(w.y-centerY)})}visible.forEach(function(e){e.prev=e.w._shownFrame===spriteTileFrame-1});visible.sort(function(a,b){if(a.w===nearWild)return-1;if(b.w===nearWild)return 1;var ra=(a.w.form||a.w.shiny||a.w.alpha)?0:1,rb=(b.w.form||b.w.shiny||b.w.alpha)?0:1;if(ra!==rb)return ra-rb;if(a.prev!==b.prev)return a.prev?-1:1;return a.d-b.d});var wildCap=perfTier()>=4?Math.min(MAX_VISIBLE_WILDS,12):perfTier()>=3?Math.min(MAX_VISIBLE_WILDS,16):perfTier()>=2?Math.min(MAX_VISIBLE_WILDS,20):MAX_VISIBLE_WILDS;var uncluttered=[];for(var v=0;v<visible.length&&uncluttered.length<wildCap;v++){var candidate=visible[v],overlaps=false;for(var u=0;u<uncluttered.length;u++){var shown=uncluttered[u],minimumGap=Math.max(58,(candidate.size+shown.size)*.4)*(candidate.prev?.62:1);if(Math.hypot(candidate.w.x-shown.w.x,candidate.w.y-shown.w.y)<minimumGap){overlaps=true;break}}if(!overlaps){candidate.w._shownFrame=spriteTileFrame;uncluttered.push(candidate)}}visible=uncluttered;visible.sort(function(a,b){return a.w.y-b.w.y});var now=performance.now();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=(touchDevice||perfTier()>=2)?'medium':'high';for(var i=0;i<visible.length;i++){var entry=visible[i],w=entry.w,size=entry.size,loco=locoFor(isDittoDisguise(w)?{dex:buddy.dex,types:(selectedBuddy&&selectedBuddy.types)||''}:w),moving=now-(w.movedAt||0)<150,phase=w.phase||0,bob=Math.sin(now*.002+(w.dex||0)*.73)*1.4-(((w.xmas||w.newyear)&&w.costume!=='canditto')?Math.abs(Math.sin(now*.0032+(w.dex||0)*1.7))*2.2:0),drawY=w.y+bob,rot=0,sq=1,spawnK=1;
+function drawWilds(camX,camY){var maxMargin=180,maxX=camX+viewW/CAMERA_ZOOM+maxMargin,centerX=camX+viewW/CAMERA_ZOOM/2,centerY=camY+viewH/CAMERA_ZOOM/2,visible=[];for(var n=lowerBoundX(wilds,camX-maxMargin);n<wilds.length&&wilds[n].x<=maxX;n++){var w=wilds[n],size=mapPokemonSize(isDittoDisguise(w)?buddy.dex:w.dex)*(w.form?1.06:1)*(w.alpha?1.4:1)*markerBoost,margin=Math.max(100,size);if(w.shiny==null)w.shiny=Math.random()<(w.shinyOdds||1/120);if(sneakFx&&sneakFx.w===w&&(performance.now()-sneakFx.t0)>sneakFx.tA)continue;if(w.caught||w.santaPending||w.nyPending||w.x<camX-margin||w.x>camX+viewW/CAMERA_ZOOM+margin||w.y<camY-margin||w.y>camY+viewH/CAMERA_ZOOM+margin)continue;visible.push({w:w,size:size,d:(w.x-centerX)*(w.x-centerX)+(w.y-centerY)*(w.y-centerY)})}visible.forEach(function(e){e.prev=e.w._shownFrame===spriteTileFrame-1});visible.sort(function(a,b){if(a.w===nearWild)return-1;if(b.w===nearWild)return 1;var ra=(a.w.form||a.w.shiny||a.w.alpha)?0:1,rb=(b.w.form||b.w.shiny||b.w.alpha)?0:1;if(ra!==rb)return ra-rb;if(a.prev!==b.prev)return a.prev?-1:1;return a.d-b.d});var marinaInsaneView=(typeof marinaInsaneActive==='function'&&marinaInsaneActive()&&inMarinaInsane(centerX,centerY,1.12));var wildCap=marinaInsaneView?(perfTier()>=4?16:perfTier()>=3?22:perfTier()>=2?30:(touchDevice?34:48)):(perfTier()>=4?Math.min(MAX_VISIBLE_WILDS,12):perfTier()>=3?Math.min(MAX_VISIBLE_WILDS,16):perfTier()>=2?Math.min(MAX_VISIBLE_WILDS,20):MAX_VISIBLE_WILDS);var uncluttered=[];for(var v=0;v<visible.length&&uncluttered.length<wildCap;v++){var candidate=visible[v],overlaps=false;for(var u=0;u<uncluttered.length;u++){var shown=uncluttered[u],minimumGap=Math.max(marinaInsaneView?34:58,(candidate.size+shown.size)*(marinaInsaneView?.24:.4))*(candidate.prev?.62:1);if(Math.hypot(candidate.w.x-shown.w.x,candidate.w.y-shown.w.y)<minimumGap){overlaps=true;break}}if(!overlaps){candidate.w._shownFrame=spriteTileFrame;uncluttered.push(candidate)}}visible=uncluttered;visible.sort(function(a,b){return a.w.y-b.w.y});var now=performance.now();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=(touchDevice||perfTier()>=2)?'medium':'high';for(var i=0;i<visible.length;i++){var entry=visible[i],w=entry.w,size=entry.size,loco=locoFor(isDittoDisguise(w)?{dex:buddy.dex,types:(selectedBuddy&&selectedBuddy.types)||''}:w),moving=now-(w.movedAt||0)<150,phase=w.phase||0,bob=Math.sin(now*.002+(w.dex||0)*.73)*1.4-(((w.xmas||w.newyear)&&w.costume!=='canditto')?Math.abs(Math.sin(now*.0032+(w.dex||0)*1.7))*2.2:0),drawY=w.y+bob,rot=0,sq=1,spawnK=1;
 if(loco==='fly'||loco==='hover'){drawY=w.y-size*.34+Math.sin(now*.0032+(w.dex||0)*1.3)*2.6;if(moving)rot=Math.sin(phase*.6)*.06}
 else if(loco==='swim'){drawY=w.y+Math.sin(now*.004+(w.dex||0)*1.7)*2.2;if(moving)rot=Math.sin(phase*.7)*.09}
 else if(loco==='hop'){drawY=w.y-(moving?Math.abs(Math.sin(phase))*size*.16:Math.abs(Math.sin(now*.004+(w.dex||0)))*1.2)}
@@ -3874,7 +4005,7 @@ function drawYouMarker(){fmMarkerRaf=0;var overlay=document.getElementById('full
 function drawFullMap(){var rect=fullMapCanvas.getBoundingClientRect();if(!rect.width||!rect.height){requestAnimationFrame(drawFullMap);return}var w=rect.width,h=rect.height,mapDpr=Math.min(2,adaptiveDpr(w,h)),p=palette();var fbw=Math.round(w*mapDpr),fbh=Math.round(h*mapDpr);if(fullMapCanvas.width!==fbw||fullMapCanvas.height!==fbh){fullMapCanvas.width=fbw;fullMapCanvas.height=fbh} /* resetting width every redraw blanked the MRT map */fullMapCtx.setTransform(mapDpr,0,0,mapDpr,0,0);fullMapCtx.imageSmoothingEnabled=true;fullMapCtx.imageSmoothingQuality='high';fullMapCtx.clearRect(0,0,w,h);var sea=fullMapCtx.createLinearGradient(0,0,w,h);sea.addColorStop(0,p.sea);sea.addColorStop(1,p.sea2);fullMapCtx.fillStyle=sea;fullMapCtx.fillRect(0,0,w,h);var minX=100*MAP_SCALE,maxX=9800*MAP_SCALE,minY=520*MAP_SCALE,maxY=5050*MAP_SCALE,pad=Math.max(18,Math.min(w,h)*.045),scale=Math.min((w-pad*2)/(maxX-minX),(h-pad*2)/(maxY-minY)),ox=(w-(maxX-minX)*scale)/2-minX*scale,oy=(h-(maxY-minY)*scale)/2-minY*scale;var fitScale=scale,fitOx=ox,fitOy=oy;fmPanX=Math.max(-w*.8,Math.min(w*.8,fmPanX));fmPanY=Math.max(-h*.8,Math.min(h*.8,fmPanY));scale=fitScale*fmZoom;ox=w/2-(w/2-fitOx)*fmZoom+fmPanX;oy=h/2-(h/2-fitOy)*fmZoom+fmPanY;var fmDot=Math.min(1+(fmZoom-1)*.4,2.1);fullMapTransform={scale:scale,ox:ox,oy:oy,fitScale:fitScale,fitOx:fitOx,fitOy:fitOy,w:w,h:h};var rd=REGIONS[mapViewRegion]||REGIONS.sg,viewCurrent=mapViewRegion===regionId;function mx(v){return ox+v*scale}function my(v){return oy+v*scale}function fmPos(s){if(mapViewRegion==='hk'&&HK_SCHEMATIC[s.name]){var hp=HK_SCHEMATIC[s.name];return{x:hp[0]*MAP_SCALE,y:hp[1]*MAP_SCALE}}return s}fullMapCtx.fillStyle=p.land;fullMapCtx.strokeStyle='rgba(255,255,255,.72)';fullMapCtx.lineWidth=2;rd.polys.forEach(function(poly){fullMapCtx.beginPath();poly.forEach(function(pt,i){var x=mx(pt[0]*MAP_SCALE),y=my(pt[1]*MAP_SCALE);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.closePath();fullMapCtx.fill();fullMapCtx.stroke()});fullMapCtx.beginPath();rd.extraWorld.forEach(function(pt,i){var x=mx(pt[0]),y=my(pt[1]);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.closePath();fullMapCtx.fill();fullMapCtx.stroke();fullMapCtx.save();fullMapCtx.globalAlpha=.45;fullMapCtx.lineCap='round';fullMapCtx.lineJoin='round';rd.roads.forEach(function(road){if(road.kind!=='expressway'&&road.kind!=='arterial')return;fullMapCtx.beginPath();road.points.forEach(function(pt,i){var x=mx(pt[0]*MAP_SCALE),y=my(pt[1]*MAP_SCALE);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.strokeStyle=p.road;fullMapCtx.lineWidth=road.kind==='expressway'?2:1;fullMapCtx.stroke()});fullMapCtx.restore();fullMapCtx.lineCap='round';fullMapCtx.lineJoin='round';rd.lines.forEach(function(line){var paths=line.paths||[line.stations.map(function(s,i){return i})];paths.forEach(function(path){fullMapCtx.beginPath();path.forEach(function(index,i){var s=line.stations[index],sp=fmPos(s),x=mx(sp.x),y=my(sp.y);i?fullMapCtx.lineTo(x,y):fullMapCtx.moveTo(x,y)});fullMapCtx.strokeStyle='rgba(255,255,255,.94)';fullMapCtx.lineWidth=(isLightRail(line)?4.5:7)*fmDot;fullMapCtx.stroke();fullMapCtx.strokeStyle=line.color;fullMapCtx.lineWidth=(isLightRail(line)?2.4:4)*fmDot;fullMapCtx.stroke()});line.stations.forEach(function(s){var sp=fmPos(s),x=mx(sp.x),y=my(sp.y);fullMapCtx.fillStyle=s.closed?'#aeb5ae':'#fff';fullMapCtx.strokeStyle=s.closed?'#687068':line.color;fullMapCtx.lineWidth=1.7;fullMapCtx.beginPath();fullMapCtx.arc(x,y,(isLightRail(line)?2.5:3.2)*fmDot,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.stroke()})});var airport=mapViewRegion==='hk'?((rd.airports&&rd.airports[0])||{x:0,y:0}):geoToMap(1.41465,103.87144),ax=mx(airport.x),ay=my(airport.y),airportLabel=mapViewRegion==='hk'?'Hong Kong International Airport':'Seletar Airport';fullMapCtx.font='850 10px "Nunito Sans"';var airportLabelW=fullMapCtx.measureText(airportLabel).width;fullMapCtx.fillStyle='#f8f6ee';fullMapCtx.strokeStyle='#d26b36';fullMapCtx.lineWidth=2;fullMapCtx.beginPath();fullMapCtx.arc(ax,ay,4,0,Math.PI*2);fullMapCtx.fill();fullMapCtx.stroke();fullMapCtx.fillStyle='rgba(8,28,31,.88)';fullMapCtx.beginPath();fullMapCtx.roundRect(ax+8,ay-10,airportLabelW+12,20,5);fullMapCtx.fill();fullMapCtx.fillStyle='#fff';fullMapCtx.textAlign='left';fullMapCtx.textBaseline='middle';fullMapCtx.fillText(airportLabel,ax+14,ay);
 if(mapViewRegion==='sg'&&typeof newyearActive==='function'&&newyearActive()){
  var mbp=geoToMap(1.2848,103.8572),mbx2=mx(mbp.x),mby2=my(mbp.y);
- var mbrx=Math.max(17,1650*scale),mbry=Math.max(12,1050*scale);
+ var mbrx=Math.max(17,3600*scale),mbry=Math.max(12,2700*scale);
  fullMapCtx.save();
  fullMapCtx.strokeStyle='#ffd94d';fullMapCtx.lineWidth=2.4;fullMapCtx.setLineDash([7,5]);
  fullMapCtx.shadowColor='#ffd94d';fullMapCtx.shadowBlur=8;
@@ -3882,7 +4013,7 @@ if(mapViewRegion==='sg'&&typeof newyearActive==='function'&&newyearActive()){
  fullMapCtx.strokeStyle='#b388ff';fullMapCtx.lineWidth=1.6;fullMapCtx.setLineDash([3,4]);
  fullMapCtx.beginPath();fullMapCtx.ellipse(mbx2,mby2,mbrx*1.14,mbry*1.18,0,0,Math.PI*2);fullMapCtx.stroke();
  fullMapCtx.setLineDash([]);fullMapCtx.shadowBlur=0;
- var mbLabel='🎆 MARINA BAY / CBD · 2027 LIGHTS';
+ var mbLabel='🎆 MARINA BAY INSANE SPAWNS · 2027 LIGHTS';
  fullMapCtx.font='900 '+(w<500?9:11)+'px "Nunito Sans",sans-serif';
  var mbw=fullMapCtx.measureText(mbLabel).width+18;
  fullMapCtx.fillStyle='rgba(43,16,84,.95)';fullMapCtx.strokeStyle='#ffd94d';fullMapCtx.lineWidth=2;
@@ -3939,11 +4070,11 @@ function drawMiniMap(p){var b=miniMapBounds(),w=b.w,h=b.h,x=b.x,y=b.y;
  if(ny&&regionId==='sg'){
   /* Marina Bay / CBD highlight: dashed ring + 🎆 so it is not colour alone */
   var mb=geoToMap(1.2848,103.8572),mbx=x+mb.x/WORLD_W*w,mby=y+mb.y/WORLD_H*h;
-  var pulse=6.5+Math.sin(performance.now()*.005)*1.8;
+  var pulse=10.5+Math.sin(performance.now()*.005)*1.8;
   ctx.strokeStyle='#ffd94d';ctx.lineWidth=1.8;ctx.setLineDash([3.4,2.6]);
-  ctx.beginPath();ctx.arc(mbx,mby,pulse+3.4,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.ellipse(mbx,mby,pulse+4.6,(pulse+4.6)*.75,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
   ctx.strokeStyle='#b388ff';ctx.lineWidth=1.4;
-  ctx.beginPath();ctx.arc(mbx,mby,pulse,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(mbx,mby,pulse,pulse*.75,0,0,Math.PI*2);ctx.stroke();
   ctx.font='10px "Nunito Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillText('🎆',mbx,mby);
  }
@@ -10993,7 +11124,8 @@ function nyLandmarkPoint(name,lat,lon){
 function drawMarinaBayLights(camX,camY,vw,vh){
  if(regionId!=='sg')return;
  var bay=nyBayPoints();
- if(bay.maxX<camX-700||bay.minX>camX+vw+700||bay.maxY<camY-700||bay.minY>camY+vh+700)return;
+ var zoneC=marinaInsaneCenter();
+ if(zoneC.x+MARINA_INSANE.rx<camX-500||zoneC.x-MARINA_INSANE.rx>camX+vw+500||zoneC.y+MARINA_INSANE.ry<camY-500||zoneC.y-MARINA_INSANE.ry>camY+vh+500)return;
  var now=performance.now()/1000,reduced=xmasReducedMotion;
  var t=reduced?0:now;
  ctx.save();
@@ -11007,15 +11139,36 @@ function drawMarinaBayLights(camX,camY,vw,vh){
  ctx.strokeStyle='rgba(179,136,255,.75)';ctx.lineWidth=2.4;ctx.setLineDash([10,14]);
  ctx.beginPath();ctx.ellipse(bay.cx,bay.cy,(bay.maxX-bay.minX)*.76,(bay.maxY-bay.minY)*.83,0,0,Math.PI*2);ctx.stroke();
  ctx.restore();
+ /* INSANE outer light ring around the whole expanded zone */
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ ctx.strokeStyle='rgba(255,217,77,.95)';ctx.lineWidth=5;ctx.setLineDash([34,20]);
+ ctx.lineDashOffset=reduced?0:-t*70;ctx.shadowBlur=0;
+ ctx.beginPath();ctx.ellipse(zoneC.x,zoneC.y,MARINA_INSANE.rx,MARINA_INSANE.ry,0,0,Math.PI*2);ctx.stroke();
+ ctx.strokeStyle='rgba(179,136,255,.8)';ctx.lineWidth=3;ctx.setLineDash([14,16]);
+ ctx.lineDashOffset=reduced?0:t*52;
+ ctx.beginPath();ctx.ellipse(zoneC.x,zoneC.y,MARINA_INSANE.rx*1.035,MARINA_INSANE.ry*1.045,0,0,Math.PI*2);ctx.stroke();
+ ctx.setLineDash([]);
+ var ringDots=perfTier()>=3?28:perfTier()>=2?40:(touchDevice?48:76);
+ for(var rd=0;rd<ringDots;rd++){
+  var ra=rd/ringDots*Math.PI*2;
+  var rlx=zoneC.x+Math.cos(ra)*MARINA_INSANE.rx,rly=zoneC.y+Math.sin(ra)*MARINA_INSANE.ry;
+  if(rlx<camX-60||rlx>camX+vw+60||rly<camY-60||rly>camY+vh+60)continue;
+  ctx.fillStyle=nyLightCols[rd%nyLightCols.length];
+  ctx.globalAlpha=reduced?.95:.65+.35*Math.sin(t*4.2+rd*1.35);
+  ctx.beginPath();ctx.arc(rlx,rly,6.4,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.95)';
+  ctx.beginPath();ctx.arc(rlx,rly,2.4,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore();
  /* Water reflections: shimmering gold/purple/pink streaks on the bay */
  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
  var refl=0;
  var showOn=(typeof nyFirework!=='undefined'&&nyFirework)||(typeof nyStationFirework!=='undefined'&&nyStationFirework);
- var maxRefl=showOn?10:(touchDevice?(perfTier()>=2?10:18):(perfTier()>=2?16:perfTier()>=1?28:40));
- for(var rx=bay.minX+70;rx<bay.maxX-40&&refl<maxRefl;rx+=92){
-  for(var ry=bay.minY+64;ry<bay.maxY-30&&refl<maxRefl;ry+=76){
+ var maxRefl=showOn?12:(touchDevice?(perfTier()>=3?8:perfTier()>=2?14:28):(perfTier()>=3?14:perfTier()>=2?24:perfTier()>=1?42:64));
+ for(var rx=bay.minX+40;rx<bay.maxX-20&&refl<maxRefl;rx+=68){
+  for(var ry=bay.minY+36;ry<bay.maxY-16&&refl<maxRefl;ry+=56){
    if(rx<camX-90||rx>camX+vw+90||ry<camY-60||ry>camY+vh+60)continue;
-   var h=xmasHash(Math.round(rx/92),Math.round(ry/76));
+   var h=xmasHash(Math.round(rx/68),Math.round(ry/56));
    var jx=rx+(h-.5)*54,jy=ry+((h*7)%1-.5)*34;
    var len=22+h*44,tw=reduced?.6:.35+.55*Math.abs(Math.sin(t*1.8+h*17));
    ctx.strokeStyle=nyLightCols[Math.floor(h*11)%nyLightCols.length];
@@ -11040,13 +11193,13 @@ function drawMarinaBayLights(camX,camY,vw,vh){
  var dotIndex=0;
  for(var seg=0;seg<bay.pts.length;seg++){
   var a=bay.pts[seg],b=bay.pts[(seg+1)%bay.pts.length];
-  var segLen=Math.hypot(b.x-a.x,b.y-a.y),steps=Math.max(1,Math.floor(segLen/(touchDevice?192:108)));
+  var segLen=Math.hypot(b.x-a.x,b.y-a.y),steps=Math.max(1,Math.floor(segLen/(perfTier()>=2?170:(touchDevice?124:72))));
   for(var st2=0;st2<steps;st2++){
    var lx=a.x+(b.x-a.x)*st2/steps,ly=a.y+(b.y-a.y)*st2/steps;
    if(lx<camX-50||lx>camX+vw+50||ly<camY-50||ly>camY+vh+50){dotIndex++;continue}
    ctx.fillStyle=nyLightCols[dotIndex%nyLightCols.length];
    ctx.globalAlpha=reduced?.9:.6+.4*Math.sin(t*3.6+dotIndex*1.25);
-   ctx.beginPath();ctx.arc(lx,ly,4.8,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.arc(lx,ly,5.8,0,Math.PI*2);ctx.fill();
    dotIndex++;
   }
  }
@@ -11059,7 +11212,11 @@ function drawMarinaBayLights(camX,camY,vw,vh){
   {p:nyLandmarkPoint('Esplanade',1.2897,103.8552),c:'#57c8e8',big:0},
   {p:nyLandmarkPoint('Merlion Park',1.28671,103.85422),c:'#ffffff',big:1},
   {p:nyLandmarkPoint('Singapore Flyer',1.28943,103.86343),c:'#ff8ac2',big:0},
-  {p:nyLandmarkPoint('Gardens by the Bay',1.28213,103.86372),c:'#7ee787',big:0}
+  {p:nyLandmarkPoint('Gardens by the Bay',1.28213,103.86372),c:'#7ee787',big:1},
+  {p:geoToMap(1.28400,103.85150),c:'#ffd94d',big:1}, /* Raffles Place / CBD */
+  {p:geoToMap(1.29310,103.85200),c:'#57c8e8',big:0}, /* City Hall */
+  {p:geoToMap(1.29300,103.86600),c:'#ff8ac2',big:0}, /* Kallang edge */
+  {p:geoToMap(1.27450,103.85700),c:'#b388ff',big:0} /* Marina South */
   ];
  var anchors=nyBayAnchors;
  ctx.save();ctx.globalCompositeOperation='lighter';
@@ -11068,8 +11225,8 @@ function drawMarinaBayLights(camX,camY,vw,vh){
   if(ax<camX-760||ax>camX+vw+760||ay<camY-760||ay>camY+vh+760)return;
   for(var beam=0;beam<(showOn?1:(touchDevice?(perfTier()>=3?1:2):(perfTier()>=2?1:perfTier()>=1?2:3)));beam++){
    var ba=-Math.PI/2+Math.sin(t*.55+ai*1.7+beam*2.1)*.85+(beam-1)*.5;
-   var bl=an.big?640:470;
-   ctx.globalAlpha=reduced?.09:.13; /* softer searchlight wedges, no hard beam edges */
+   var bl=an.big?980:720;
+   ctx.globalAlpha=reduced?.10:.16; /* softer searchlight wedges, no hard beam edges */
     if(touchDevice){ctx.fillStyle=an.c;ctx.globalAlpha*=.55}
     else{var grad=ctx.createLinearGradient(ax,ay,ax+Math.cos(ba)*bl,ay+Math.sin(ba)*bl);grad.addColorStop(0,an.c);grad.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=grad}
    ctx.beginPath();ctx.moveTo(ax,ay);
@@ -11084,18 +11241,18 @@ function drawMarinaBayLights(camX,camY,vw,vh){
  });
  ctx.restore();
  /* Painted 2027 on the plaza floor around the bay */
- [[1.2852,103.8546,80],[1.2834,103.8588,84]] /* keep two painted 2027 at Marina Bay */.forEach(function(q,qi){
+ [[1.2852,103.8546,80],[1.2834,103.8588,84],[1.2840,103.8515,72],[1.2821,103.8637,76],[1.2931,103.8520,64],[1.2745,103.8570,64]] /* painted 2027 across the expanded Marina Bay zone */.forEach(function(q,qi){
   var fp=geoToMap(q[0],q[1]);
   if(fp.x<camX-260||fp.x>camX+vw+260||fp.y<camY-200||fp.y>camY+vh+200)return;
   drawFloor2027(fp.x,fp.y,q[2],.82,(qi-2)*.09);
  });
  /* Variety fireworks over the bay (paused during a grand show) */
  if(!reduced&&!nyStationFirework&&!nyFirework){
-  var fwSpots=[[bay.cx,bay.cy-430],[bay.minX+360,bay.minY-260],[bay.maxX-360,bay.minY-300]];
-   if(touchDevice)fwSpots=fwSpots.slice(0,perfTier()>=2?1:2);
+  var fwSpots=[[bay.cx,bay.cy-430],[bay.minX+360,bay.minY-260],[bay.maxX-360,bay.minY-300],[zoneC.x-MARINA_INSANE.rx*.62,zoneC.y-MARINA_INSANE.ry*.42],[zoneC.x+MARINA_INSANE.rx*.62,zoneC.y+MARINA_INSANE.ry*.30],[zoneC.x-MARINA_INSANE.rx*.30,zoneC.y+MARINA_INSANE.ry*.62]];
+   fwSpots=fwSpots.slice(0,perfTier()>=3?2:perfTier()>=2?3:(touchDevice?3:6));
    fwSpots.forEach(function(sp,fi){
     if(sp[0]<camX-320||sp[0]>camX+vw+320||sp[1]<camY-320||sp[1]>camY+vh+320)return;
-    var cyc=touchDevice?4.4:3.1,phase=((t+fi*1.13)%cyc)/cyc;
+    var cyc=touchDevice?3.6:2.6,phase=((t+fi*1.13)%cyc)/cyc;
     if(phase>.8)return; /* rest gap between bursts */
    var kind=NY_FW_KINDS[(fi+Math.floor((t+fi*1.13)/cyc))%NY_FW_KINDS.length];
    nyFwShape(kind,sp[0],sp[1],36+128*Math.min(1,phase*1.7),nyLightCols[(fi+2)%nyLightCols.length],Math.max(0,1-phase)*.95,t*.7+fi,phase);
@@ -11105,7 +11262,7 @@ function drawMarinaBayLights(camX,camY,vw,vh){
  if(bay.cx>camX-320&&bay.cx<camX+vw+320&&bay.cy>camY-160&&bay.cy<camY+vh+160){
   ctx.save();
   ctx.font='900 27px "Nunito Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  var zoneLabel='🎆 MARINA BAY / CBD · 2027 LIGHTS';
+  var zoneLabel='🎆 MARINA BAY INSANE SPAWNS · 2027 LIGHTS';
   if(!nyBayLabelW)nyBayLabelW=ctx.measureText(zoneLabel).width+44;var zw=nyBayLabelW;
   ctx.fillStyle='rgba(43,16,84,.94)';ctx.strokeStyle='#ffd94d';ctx.lineWidth=3;
   ctx.shadowColor='#b388ff';ctx.shadowBlur=nyGlow(16);
@@ -11720,6 +11877,22 @@ function renderChristmasResearch(){
    Each post pops up once per device after the world loads; players can re-read
    everything anytime with the NEWS button in the ☰ menu. */
 var NEWS_POSTS=[
+{
+  id:'newyear-2027-marina-insane-v1',
+  kind:'event',
+  title:'🎆 MARINA BAY INSANE SPAWNS',
+  subtitle:'The Marina Bay zone is now HUGE — insane spawns, insane refill rate, insane lights!',
+  date:'1 – 4 January 2027',
+  startsAt:'2026-12-31',endsAt:'2027-01-03',
+  intro:'Trainer, Marina Bay just went <b>INSANE</b> for the rest of the New Year event — and the area is <b>much bigger</b> now:',
+  sections:[
+   {icon:'🗺️',title:'A much bigger zone',body:'The dashed gold ring now covers a <b>huge area</b>: <b>Marina Bay, the CBD and Raffles Place, Esplanade, Gardens by the Bay, Marina South and the Kallang edge</b> — about <b>3× the area</b> of the old ring. Find it on the <b>full map and minimap</b> by the dashed ring and 🎆 marker, and on the ground by the giant light ring.'},
+   {icon:'🐾',title:'INSANE spawns + INSANE spawn rate',body:'Hundreds of extra Pokémon are packed into the zone, densest around the bay and CBD, with <b>New Year costumes mixed in</b> and <b>shiny odds of 1 in 60</b> on the zone spawns. While you are inside, the game <b>tops up the crowd around you every 2 seconds</b>, so what you catch <b>refills almost immediately</b> — and far more Pokémon show on screen at once. This is the place to finish your <b>New Year Research</b>!'},
+   {icon:'💡',title:'INSANE lights over the whole zone',body:'A <b>giant ring of coloured lights</b> now circles the whole expanded area, the promenade string lights are denser and brighter, <b>searchlight beams sweep longer</b> from Marina Bay Sands, the Merlion, Esplanade, Gardens by the Bay, Raffles Place, City Hall and Kallang, the bay water shimmers with more reflections, and <b>fireworks burst all across the zone</b> — not just over the water.'},
+   {icon:'⚡',title:'Still smooth, still crisp',body:'Every spawn and light is <b>hard-capped</b> and steps down by itself if frames run long, so the zone stays playable on phones and PC <b>without dropping resolution</b>. The original map, MRT, your save and spawns outside the zone are untouched.'}
+  ]
+},
+
 {
   id:'eternamax-gmax-fps-v1',
   kind:'update',
